@@ -11,7 +11,7 @@ const NOTIFICATION = "atlas.focus.notification.v1";
 export const timerStore = {
   async snapshot(): Promise<TimerSnapshot | null> { return parseTimerSnapshot(await AsyncStorage.getItem(TIMER)); },
   saveSnapshot: (snap: TimerSnapshot) => AsyncStorage.setItem(TIMER, JSON.stringify(snap)),
-  async pending(): Promise<FocusOp[]> { return parseQueue(await AsyncStorage.getItem(PENDING)); },
+  async pending(): Promise<FocusOp[]> { return parseQueue<FocusOp>(await AsyncStorage.getItem(PENDING)); },
   savePending: (ops: FocusOp[]) => (ops.length ? AsyncStorage.setItem(PENDING, JSON.stringify(ops)) : AsyncStorage.removeItem(PENDING)),
   notificationId: () => AsyncStorage.getItem(NOTIFICATION),
   saveNotificationId: (id: string | null) => (id ? AsyncStorage.setItem(NOTIFICATION, id) : AsyncStorage.removeItem(NOTIFICATION))

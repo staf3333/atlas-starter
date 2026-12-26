@@ -4,6 +4,9 @@ const TOKEN = "atlas.device-token";
 const EXPIRES = "atlas.device-token-expires";
 
 /** iOS Keychain. Items are readable only while the device is unlocked and never leave this device. */
+/** Development builds only: lets the simulator skip the sign-in sheet with a token the server issued. */
+const devToken = __DEV__ ? process.env.EXPO_PUBLIC_DEV_TOKEN : undefined;
+
 const options: SecureStore.SecureStoreOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
 
 export const tokenStore = {
@@ -12,6 +15,7 @@ export const tokenStore = {
     await SecureStore.setItemAsync(EXPIRES, String(expiresAt), options);
   },
   async token(now = Date.now() / 1000): Promise<string | null> {
+    if (devToken) return devToken;
     const token = await SecureStore.getItemAsync(TOKEN, options);
     const expires = Number(await SecureStore.getItemAsync(EXPIRES, options));
     return token && expires > now ? token : null;

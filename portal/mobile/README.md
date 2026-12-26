@@ -1,7 +1,7 @@
 # Atlas mobile (iOS)
 
 Expo + React Native + TypeScript client for Atlas. It talks to the `/api/native/*` routes in `portal/web`
-using a device token, never Easy Auth cookies. Only Focus is wired so far.
+using a device token, never Easy Auth cookies. Focus and Life are wired so far.
 
 ## Focus timer
 
@@ -31,6 +31,23 @@ First launch shows **Sign in**: it opens `/native/enroll` in the system web-auth
 
 Local mode only accepts loopback, so it works in the simulator but not on a physical device. For a device or a
 hosted server, set `EXPO_PUBLIC_ATLAS_ORIGIN=https://<your-atlas-host>`.
+
+## Life
+
+Two tabs, **Focus** and **Life**. Life shows the Top 3 (today / this week), roots (tap to water; Focus- and review-fed
+roots are automatic), tasks due today, a quick-task bar, each branch's next action, and people follow-ups. Pinning
+Top 3 tasks, the tree, the weekly review and editing branches or roots stay in the web app for now.
+
+The Life rules are the web app's own `portal/web/lib/life/*`, shared through Metro as `atlas-life/*`, so the mobile app
+validates and applies changes exactly as the server will. Changes apply to the screen immediately, wait in a queue
+(AsyncStorage, same key as the web app) and are sent in order. The server dedupes by `request_id`, so a retry is safe.
+A change the server would reject (for example, its task was deleted elsewhere) is shown instead of queued.
+
+## Simulator without the sign-in sheet
+
+For simulator checks you can skip pairing: pair once with curl (or the sheet), then start Metro with
+`EXPO_PUBLIC_DEV_TOKEN=<token> npm run ios`. It is read only when `__DEV__` is true, so release builds ignore it, and it
+must be a token the server issued.
 
 ## Tests
 

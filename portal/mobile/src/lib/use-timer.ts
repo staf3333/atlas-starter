@@ -3,7 +3,7 @@ import { AppState } from "react-native";
 import { randomUUID } from "expo-crypto";
 import { completeTimerPhase, createInitialTimerSnapshot, hydrateTimerSnapshot, type CompletePhaseResult } from "atlas-focus/timer";
 import type { FocusOp, FocusSettings, TimerSnapshot } from "atlas-focus/types";
-import { AuthError } from "./api";
+import { AuthError, isRejection } from "./api";
 import { saveOps, type FocusState } from "./focus";
 import { cancelScheduled, ensurePermission, scheduleEnd } from "./notify";
 import { endNotification, notifyAt } from "./notify-core";
@@ -56,7 +56,7 @@ export function useTimer(settings: FocusSettings, onSaved: (state: FocusState) =
       try { return await saveOps(batch); }
       catch (error) { signedOut ||= error instanceof AuthError; throw error; }
     };
-    const outcome = await flush(queue, send);
+    const outcome = await flush(queue, send, isRejection);
     await timerStore.savePending(outcome.pending);
     setWaiting(outcome.pending.length);
     if (outcome.last) onSavedRef.current(outcome.last);

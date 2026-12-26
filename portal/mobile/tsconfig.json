@@ -11,6 +11,9 @@
       ],
       "atlas-focus/*": [
         "../web/lib/focus/*"
+      ],
+      "atlas-life/*": [
+        "../web/lib/life/*"
       ]
     },
     "types": [

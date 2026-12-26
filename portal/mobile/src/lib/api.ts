@@ -1,7 +1,8 @@
 import { ORIGIN } from "./config";
+import { AuthError, HttpError } from "./http-errors";
 import { tokenStore } from "./token-store";
 
-export class AuthError extends Error {}
+export { AuthError, HttpError, isRejection } from "./http-errors";
 
 /** Calls `/api/native/<path>` with the device token. A 401/403 means the token is missing, expired or revoked. */
 export async function native<T>(path: string, init: { method?: "GET" | "POST"; body?: unknown } = {}): Promise<T> {
@@ -17,6 +18,6 @@ export async function native<T>(path: string, init: { method?: "GET" | "POST"; b
     await tokenStore.clear();
     throw new AuthError("Not signed in");
   }
-  if (!response.ok) throw new Error(`Request failed (${response.status})`);
+  if (!response.ok) throw new HttpError(response.status);
   return response.json() as Promise<T>;
 }
