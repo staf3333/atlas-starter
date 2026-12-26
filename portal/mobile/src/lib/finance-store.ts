@@ -1,0 +1,20 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+const CACHE = "atlas.finance.core.v1";
+const HIDDEN = "atlas.finance.hidden.v1";
+
+/** The last payload, kept raw so it is re-parsed by the current decoder on every launch. */
+export const financeStore = {
+  async cached(): Promise<{ raw: unknown; savedAt: number } | null> {
+    try {
+      const value = JSON.parse((await AsyncStorage.getItem(CACHE)) ?? "null");
+      return value && typeof value.savedAt === "number" ? value : null;
+    } catch {
+      return null;
+    }
+  },
+  saveCache: (raw: unknown) => AsyncStorage.setItem(CACHE, JSON.stringify({ raw, savedAt: Date.now() })),
+  clearCache: () => AsyncStorage.removeItem(CACHE),
+  async hidden(): Promise<boolean> { return (await AsyncStorage.getItem(HIDDEN)) === "1"; },
+  saveHidden: (hidden: boolean) => AsyncStorage.setItem(HIDDEN, hidden ? "1" : "0")
+};

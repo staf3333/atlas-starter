@@ -2,6 +2,7 @@ import { ActivityIndicator, View } from "react-native";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SignIn } from "@/components/sign-in";
+import { PrivacyProvider } from "@/lib/privacy";
 import { SessionProvider, useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
 
@@ -18,7 +19,7 @@ export default function Layout() {
   return (
     <SessionProvider>
       <StatusBar style="auto" />
-      <Gate />
+      <PrivacyProvider><Gate /></PrivacyProvider>
     </SessionProvider>
   );
 }

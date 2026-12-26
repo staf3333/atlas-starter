@@ -1,7 +1,7 @@
 # Atlas mobile (iOS)
 
 Expo + React Native + TypeScript client for Atlas. It talks to the `/api/native/*` routes in `portal/web`
-using a device token, never Easy Auth cookies. Focus, Life, Drills and Learn are wired so far.
+using a device token, never Easy Auth cookies. Focus, Life, Drills and Learn are wired, and Finance is read-only so far.
 
 ## Focus timer
 
@@ -59,6 +59,19 @@ exactly as the server does (https only, a title is required) and detects video v
 handed to the OS only if the server's own URL check accepts them. Rules come from `portal/web/lib/learn/*`
 (`atlas-learn/*`); changes apply instantly and sync through the same ordered, retry-safe queue as the other tabs.
 Editing an item's title, URL or topic stays in the web app.
+
+## Finance (read-only so far)
+
+**Spending** shows the month's pace against its target (prior-month average, else identified net pay), the category
+breakdown in the web app's palette, and recent spending, with month stepping. **Accounts** shows net worth, a 90-day
+trend, and assets and liabilities. Everything is computed by the web app's own `portal/web/lib/finance/*`
+(`atlas-finance/*`) from the lightweight `core` section only (about 24 KB on the demo, a fraction of the full report),
+parsed with the same strict decoder. If the server's schema changes, the app says it needs an update instead of
+showing wrong numbers. The last payload is cached for offline use.
+
+Privacy: **Hide** masks every amount and is remembered; the screen is covered whenever the app is not active, so
+balances never appear in the iOS app switcher. Not yet here: transactions and review (with category edits), the Plan
+and Flows views, manual balances and Plaid connections, and the Face ID lock the web app uses on phones.
 
 ## Simulator without the sign-in sheet
 
