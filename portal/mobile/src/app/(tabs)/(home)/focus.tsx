@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
+import { LoadState } from "@/components/load-state";
 import { Text } from "@/components/text";
 import { TimerCard } from "@/components/timer-card";
 import { Button, Card, Eyebrow, Headline, Meter, Notice, Num, Screen, ScreenHeader, Section } from "@/components/ui";
@@ -23,11 +24,7 @@ export default function Home() {
   return (
     <Screen>
       <ScreenHeader title="Focus" back />
-      {!state && loading && <ActivityIndicator color={t.accent} />}
-      {!state && !loading && offline && <>
-        <Notice tone="bad">Could not reach the Atlas server.</Notice>
-        <Button label="Retry" onPress={refresh} />
-      </>}
+      {!state && <LoadState what="Focus data" loading={loading} onRetry={refresh} />}
       {state && (() => {
         const done = todayMinutes(state.data.sessions), goal = state.data.settings.daily_goal_minutes;
         return <>

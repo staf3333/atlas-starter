@@ -48,9 +48,14 @@ test("every workspace store is mounted by AppData", () => {
 
 test("every root screen is built on Screen, so the mini timer shows above the tab bar everywhere", () => {
   const app = new URL("../src/app/(tabs)/", import.meta.url).pathname;
-  for (const file of ["(home)/index.tsx", "(home)/focus.tsx", "(home)/learn.tsx", "(home)/finance.tsx", "drills.tsx", "life.tsx", "account.tsx"]) {
+  for (const file of ["(home)/index.tsx", "(home)/focus.tsx", "(home)/learn.tsx", "drills.tsx", "life.tsx", "account.tsx"]) {
     assert.match(readFileSync(join(app, file), "utf8"), /<Screen[ >]/, `${file} uses <Screen>`);
   }
+  // Every Finance screen goes through the shared frame, which is built on Screen.
+  for (const file of ["index", "spending", "accounts", "transactions", "plan", "flows"]) {
+    assert.match(readFileSync(join(app, `(home)/finance/${file}.tsx`), "utf8"), /<FinanceScreen /, `finance/${file} uses <FinanceScreen>`);
+  }
+  assert.match(readFileSync(new URL("../src/components/finance/finance-screen.tsx", import.meta.url), "utf8"), /<Screen /);
   const ui = readFileSync(new URL("../src/components/ui.tsx", import.meta.url), "utf8");
   assert.match(ui, /\{mini && <MiniTimer \/>\}/);
   assert.match(ui, /<QuickButton \/>/);

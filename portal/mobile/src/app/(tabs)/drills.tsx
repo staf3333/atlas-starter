@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { LoadState } from "@/components/load-state";
 import { Text } from "@/components/text";
 import { formatCategoryLabel, getDeckCategories, loadBundledDeck, type DrillCard } from "atlas-drills/deck";
 import { answerCurrentCard, createDrillSession, getSessionProgress, summarizeSession, type DrillSessionSize, type DrillSessionState } from "atlas-drills/engine";
@@ -29,7 +30,7 @@ export default function Drills() {
   if (!stats) {
     return shell(<>
       <ScreenHeader title="Drills" />
-      {loading ? <ActivityIndicator color={t.accent} /> : <><Notice tone="bad">Could not reach the Atlas server.</Notice><Button label="Retry" onPress={refresh} /></>}
+      <LoadState what="drill stats" loading={loading} onRetry={refresh} />
     </>);
   }
 

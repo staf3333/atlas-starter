@@ -16,11 +16,12 @@ export const MOBILE_PORTALS: readonly QuickJumpItem[] = [
   go("portal:life-people", "Life — People", "/life?tab=people", ["relationships", "follow up", "contacts", "reach out", "waiting on"]),
   go("portal:drills", "Drills", "/drills", ["flashcards", "prep", "interview", "study", "practice"]),
   go("portal:learn", "Learn — Learning Queue", "/learn", ["learn", "queue", "youtube", "videos", "articles", "watch", "read", "meal pick"]),
-  go("portal:finance-spending", "Finance — Spending", "/finance?tab=spending", ["money", "budget", "categories", "expenses", "cash", "pace"]),
-  go("portal:finance-accounts", "Finance — Accounts", "/finance?tab=accounts", ["net worth", "balances", "banks", "credit", "assets"]),
-  go("portal:finance-transactions", "Finance — Transactions", "/finance?tab=transactions", ["ledger", "purchases", "charges", "review", "triage", "unclassified"]),
-  go("portal:finance-plan", "Finance — Plan", "/finance?tab=plan", ["cash readiness", "payroll", "stock", "travel", "planning"]),
-  go("portal:finance-flows", "Finance — Flows", "/finance?tab=flows", ["income", "cashflow", "comparison", "where the money goes"]),
+  go("portal:finance", "Finance", "/finance", ["money", "overview", "summary", "at a glance"]),
+  go("portal:finance-spending", "Finance — Spending", "/finance/spending", ["money", "budget", "categories", "expenses", "cash", "pace"]),
+  go("portal:finance-accounts", "Finance — Accounts", "/finance/accounts", ["net worth", "balances", "banks", "credit", "assets"]),
+  go("portal:finance-transactions", "Finance — Transactions", "/finance/transactions", ["ledger", "purchases", "charges", "review", "triage", "unclassified"]),
+  go("portal:finance-plan", "Finance — Plan", "/finance/plan", ["cash readiness", "payroll", "stock", "travel", "planning"]),
+  go("portal:finance-flows", "Finance — Flows", "/finance/flows", ["income", "cashflow", "comparison", "where the money goes"]),
   go("portal:account", "Account", "/account", ["settings", "server", "pairing", "appearance", "sign out", "notifications", "cache", "settings"])
 ];
 

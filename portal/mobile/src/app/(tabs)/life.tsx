@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, RefreshControl, View } from "react-native";
+import { RefreshControl, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { localDateKey, peopleCounts } from "atlas-life/analytics";
 import { BranchesView } from "@/components/life/branches-view";
 import { PeopleView } from "@/components/life/people-view";
 import { TreeView } from "@/components/life/tree-view";
 import { Text } from "@/components/text";
-import { Button, Notice, Screen, ScreenHeader, TabStrip } from "@/components/ui";
+import { LoadState } from "@/components/load-state";
+import { Screen, ScreenHeader, TabStrip } from "@/components/ui";
 import { useLifeStore } from "@/stores";
 import { useTheme } from "@/theme";
 
@@ -27,10 +28,7 @@ export default function Life() {
     return (
       <Screen>
         <ScreenHeader title="Life" />
-        {loading ? <ActivityIndicator color={t.accent} /> : <>
-          <Notice tone="bad">Could not reach the Atlas server.</Notice>
-          <Button label="Retry" onPress={refresh} />
-        </>}
+        <LoadState what="Life data" loading={loading} onRetry={refresh} />
       </Screen>
     );
   }

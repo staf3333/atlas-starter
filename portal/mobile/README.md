@@ -50,6 +50,22 @@ quick follow-up dates. Reordering, editing and deleting tasks, people and roots 
 - **Haptics** on checking things off (a firmer tap on completing), starting or pausing the timer, finishing a session, and Drills answers.
   Not on every button.
 
+## Loading, empty and error states
+
+Every screen that waits for data uses one `LoadState`: calm still placeholders while loading, then either "this version of the app can't read
+the server's data. Update the app." or "Could not reach the Atlas server." with Retry. Empty lists say what to do next ("Nothing needs review.
+Every transaction has a category.", "Nothing pinned yet. Pin a task from Life → Branches").
+
+## Accessibility
+
+- **VoiceOver.** Every pressable declares a role (a test fails otherwise); text inputs are named by their placeholder unless given a label;
+  section titles are headings; tabs read their badge ("Transactions, 2"); the mini timer and tree state their meaning, and the Life tree's
+  branches and roots are also a plain list below it, since individual limbs in the drawing can't be focused one by one.
+- **Dynamic Type.** Text follows iOS's size setting up to 1.5x, headline numerals and labels to tighter caps (`src/components/text.tsx`), so a
+  very large setting can't push fixed-size layouts apart. Checked at the largest accessibility size on Focus.
+- **Reduce Motion** switches off the tree's growth effects, and the loading placeholders never animate.
+- Contrast is tested for both themes, and every touch target is at least 44pt (chips have an expanded hit area).
+
 ## Data stores
 
 Each workspace's data lives in an **app-level store** (`src/stores/`), mounted once by `AppData` for the signed-in app:
@@ -145,6 +161,12 @@ Editing an item's title, URL or topic stays in the web app.
 
 ## Finance (read-only so far)
 
+`/finance` is an **overview**: this month's spending pace, net worth with its trend, a prompt when transactions need a category,
+and a list into five detail screens that open on top of it, each with a "‹ Finance" control: `/finance/spending`, `/accounts`,
+`/transactions`, `/plan` and `/flows`. They share one frame (`FinanceScreen`) that handles loading, the offline and "update the app"
+states, pull to refresh, Hide, and the cover that keeps balances out of the app switcher. The older single-screen addresses still
+work: `/finance?tab=plan` redirects to `/finance/plan`, and `?tab=flows&open=bank` keeps its `open` option.
+
 **Spending** shows the month's pace against its target (prior-month average, else identified net pay), the category
 breakdown in the web app's palette, and recent spending, with month stepping. **Accounts** shows net worth, a 90-day
 trend, and assets and liabilities. Everything is computed by the web app's own `portal/web/lib/finance/*`
@@ -160,14 +182,13 @@ allowance, and the wealth-milestone trajectory. Saving a cash plan stays in the 
 web app's staged "where the money goes" cards (a phone-sized alternative to the Sankey), the year-over-year spending
 comparison, and bank cash routing. The web app refuses to assume a zero for a payroll figure it cannot verify, and so
 does the app: it shows the web's own explanation instead of a breakdown (the bundled demo period lacks an "Employee HSA"
-channel, so the demo shows that message). `/finance?tab=plan|flows&open=bank` deep-links to a view.
+channel, so the demo shows that message). 
 
 **Transactions** lists everything from the `review` section (loaded the first time you open it, then cached), newest
 first by day, with the web app's own filters (Needs review, Spending, All) and search. The chip shows how many rows
 need a category. It is read-only: changing a category stays in the web app, because finance writes are hosted-only
 (local mode answers 409), go through the Python worker with a receipt to poll, and `transactions/save` is a form post.
-A mobile write path needs a JSON variant of that route and a hosted environment to test against. `/finance?tab=`
-(`spending`, `accounts`, `transactions`) opens a view directly.
+A mobile write path needs a JSON variant of that route and a hosted environment to test against. 
 
 Privacy: **Hide** masks every amount and is remembered; the screen is covered whenever the app is not active, so
 balances never appear in the iOS app switcher. Not yet here: category edits, the Plan

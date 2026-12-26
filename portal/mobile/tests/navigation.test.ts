@@ -22,7 +22,7 @@ function urlOf(file: string): string | null {
 const routes = walk(app).map(urlOf).filter((url): url is string => url !== null).sort();
 
 test("every screen is still reachable at its old address", () => {
-  assert.deepEqual(routes, ["/", "/account", "/drills", "/finance", "/focus", "/learn", "/life"]);
+  assert.deepEqual(routes, ["/", "/account", "/drills", "/finance", "/finance/accounts", "/finance/flows", "/finance/plan", "/finance/spending", "/finance/transactions", "/focus", "/learn", "/life"]);
 });
 
 test("the tab bar has the four planned tabs, in order, and never more than five", () => {

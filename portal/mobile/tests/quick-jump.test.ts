@@ -9,7 +9,7 @@ const branch = (id: string, archived = false): LifeBranch => ({ id, name: `Branc
 
 test("every destination in quick jump is a real screen, and every ?tab= value is one the screen accepts", () => {
   const known = routes();
-  const accepts: Record<string, string[]> = { "/life": ["tree", "branches", "people"], "/finance": ["spending", "accounts", "transactions", "plan", "flows"] };
+  const accepts: Record<string, string[]> = { "/life": ["tree", "branches", "people"] };
   for (const item of [...MOBILE_PORTALS, ...mobileJumpItems([branch("work")], "idle")].filter(i => i.href)) {
     const url = new URL(item.href!, "https://atlas.local");
     assert.ok(known.includes(url.pathname), `${item.href} is a route`);
@@ -18,7 +18,6 @@ test("every destination in quick jump is a real screen, and every ?tab= value is
   }
   // the screens really do read those values
   assert.match(readFileSync(new URL("../src/app/(tabs)/life.tsx", import.meta.url), "utf8"), /"tree", "branches", "people"/);
-  assert.match(readFileSync(new URL("../src/app/(tabs)/(home)/finance.tsx", import.meta.url), "utf8"), /const TABS: Tab\[\] = \["spending", "accounts", "transactions", "plan", "flows"\]/);
 });
 
 test("the list has actions first, then destinations, then only the active branches", () => {

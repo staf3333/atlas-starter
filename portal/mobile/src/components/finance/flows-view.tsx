@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, View, useColorScheme } from "react-native";
+import { ScrollView, StyleSheet, View, useColorScheme } from "react-native";
+import { LoadState } from "@/components/load-state";
 import { Text } from "@/components/text";
 import type { FinanceData } from "atlas-finance/data";
 import { FlowStages } from "@/components/flow-stages";
@@ -24,9 +25,7 @@ export function FlowsView({ data, enabled, onSignedOut, openBank = false }: { da
   const meta = { color: t.inkMuted, fontSize: 12 };
 
   if (!section.value) {
-    return section.loading ? <ActivityIndicator color={t.accent} />
-      : section.unreadable ? <Notice tone="bad">This version of the app can't read the server's flow data. Update the app.</Notice>
-      : <><Notice tone="bad">Could not load flows.</Notice><Button label="Retry" onPress={section.refresh} /></>;
+    return <LoadState what="flow data" loading={section.loading} unreadable={section.unreadable} onRetry={section.refresh} />;
   }
   if (!history || !model) return <Text style={{ color: t.inkMuted, fontSize: 16 }}>Historical exports have not been imported.</Text>;
 

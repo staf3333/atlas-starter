@@ -9,18 +9,19 @@ import { Text } from "@/components/text";
 import { radius, space, text as type, TOUCH, useTheme } from "@/theme";
 
 /**
- * Page title with the web app's heavy rule underneath (`.nf-view-heading`). `back` adds a "Back to Home" control above it,
- * for screens that open on top of Home; it goes back if it can, and to Home if the screen was opened directly.
+ * Page title with the web app's heavy rule underneath (`.nf-view-heading`). `back` adds a control above it for screens that open on top
+ * of another: `true` means "Home"; an object names the screen it returns to and where to go if this one was opened directly.
  */
-export function ScreenHeader({ title, right, back }: { title: string; right?: ReactNode; back?: boolean }) {
+export function ScreenHeader({ title, right, back }: { title: string; right?: ReactNode; back?: boolean | { label: string; fallback: string } }) {
   const t = useTheme();
-  const goBack = () => (router.canGoBack() ? router.back() : router.replace("/"));
+  const target = back === true ? { label: "Home", fallback: "/" } : back || null;
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace((target?.fallback ?? "/") as never));
   return (
     <View>
-      {back && (
-        <Pressable accessibilityRole="button" accessibilityLabel="Back to Home" onPress={goBack} hitSlop={8} style={s.back}>
+      {target && (
+        <Pressable accessibilityRole="button" accessibilityLabel={`Back to ${target.label}`} onPress={goBack} hitSlop={8} style={s.back}>
           <Text style={{ color: t.accent, fontSize: 22, lineHeight: 24 }}>‹</Text>
-          <Text style={{ color: t.accent, fontSize: type.row, fontWeight: "600" }}>Home</Text>
+          <Text style={{ color: t.accent, fontSize: type.row, fontWeight: "600" }}>{target.label}</Text>
         </Pressable>
       )}
       <View style={[s.header, { borderBottomColor: t.ruleHeavy }]}>
@@ -46,13 +47,13 @@ export function Screen({ children, refreshControl, keyboard }: { children: React
 /** Mono, uppercase, tracked label (`.eyebrow`). */
 export function Eyebrow({ children, color }: { children: ReactNode; color?: string }) {
   const t = useTheme();
-  return <Text mono style={{ fontSize: 11, fontWeight: "600", letterSpacing: 1.3, textTransform: "uppercase", color: color ?? t.inkMuted }}>{children}</Text>;
+  return <Text mono maxFontSizeMultiplier={1.3} style={{ fontSize: 11, fontWeight: "600", letterSpacing: 1.3, textTransform: "uppercase", color: color ?? t.inkMuted }}>{children}</Text>;
 }
 
 /** Big mono numerals (`.nf-headline`). */
 export function Headline({ children, size = 34, color }: { children: ReactNode; size?: number; color?: string }) {
   const t = useTheme();
-  return <Text mono style={{ fontSize: size, fontWeight: "600", letterSpacing: -size * 0.04, lineHeight: size * 1.1, color: color ?? t.ink }}>{children}</Text>;
+  return <Text mono maxFontSizeMultiplier={1.15} style={{ fontSize: size, fontWeight: "600", letterSpacing: -size * 0.04, lineHeight: size * 1.1, color: color ?? t.ink }}>{children}</Text>;
 }
 
 /** Numbers and amounts in running text: mono, tabular, same size as the surrounding text. */
@@ -72,7 +73,7 @@ export function Section({ title, children, hint }: { title: string; children: Re
   return (
     <View style={{ gap: space.sm }}>
       <View style={[s.sectionHead, { borderBottomColor: t.border }]}>
-        <Eyebrow>{title}</Eyebrow>
+        <View accessibilityRole="header"><Eyebrow>{title}</Eyebrow></View>
         {hint ? <Text mono style={{ color: t.inkMuted, fontSize: 11 }}>{hint}</Text> : null}
       </View>
       {children}
@@ -143,7 +144,7 @@ export function TabStrip<K extends string>({ tabs, active, onChange }: { tabs: {
       {tabs.map(tab => {
         const on = tab.key === active;
         return (
-          <Pressable key={tab.key} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChange(tab.key)} style={s.tab}>
+          <Pressable key={tab.key} accessibilityRole="tab" accessibilityLabel={tab.badge ? `${tab.label}, ${tab.badge}` : tab.label} accessibilityState={{ selected: on }} onPress={() => onChange(tab.key)} style={s.tab}>
             <View style={s.tabInner}>
               <Text style={{ color: on ? t.ink : t.inkMuted, fontSize: type.row, fontWeight: on ? "600" : "500" }}>{tab.label}</Text>
               {tab.badge ? (

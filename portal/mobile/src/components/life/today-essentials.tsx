@@ -47,7 +47,7 @@ export function TodayEssentials() {
           <Chip label="Today" selected={scope === "daily"} onPress={() => setScope("daily")} />
           <Chip label="This week" selected={scope === "weekly"} onPress={() => setScope("weekly")} />
         </View>
-        {top3.length === 0 && <Text style={{ color: t.inkMuted }}>Nothing pinned. Pin tasks from the web app.</Text>}
+        {top3.length === 0 && <Text style={{ color: t.inkMuted }}>Nothing pinned yet. Pin a task from Life → Branches and it shows up here.</Text>}
         {top3.map(item => (
           <CheckRow key={item.task_id} label={item.task.title} detail={item.branch?.name} accent={item.branch ? tint(item.branch.color) : undefined}
             done={item.task.done} onPress={() => run({ action: "toggle_top3", id: item.task_id, done: !item.task.done, date: today })} />

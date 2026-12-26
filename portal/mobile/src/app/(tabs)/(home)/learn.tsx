@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, View } from "react-native";
+import { Alert, Linking, Pressable, StyleSheet, View } from "react-native";
+import { LoadState } from "@/components/load-state";
 import { Text, TextInput } from "@/components/text";
 import { pickMealItem } from "atlas-learn/picker";
 import { TOPIC_PRESETS, type LearningItem, type LearningPriority } from "atlas-learn/types";
@@ -31,7 +32,7 @@ export default function Learn() {
   if (!items) {
     return shell(<>
       <ScreenHeader title="Learn" back />
-      {loading ? <ActivityIndicator color={t.accent} /> : <><Notice tone="bad">Could not reach the Atlas server.</Notice><Button label="Retry" onPress={refresh} /></>}
+      <LoadState what="learning queue" loading={loading} onRetry={refresh} />
     </>);
   }
 
