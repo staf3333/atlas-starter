@@ -8,11 +8,11 @@ const CHALLENGE = /^[A-Za-z0-9_-]{43}$/;
 const VERIFIER = /^[A-Za-z0-9._~-]{43,128}$/;
 const MAX_AUTH_HEADER_LENGTH = 1024;
 
-export function nativeSecret(raw = process.env.ATLAS_NATIVE_SECRET): string | null {
+export function nativeSecret(raw: string | undefined = process.env.ATLAS_NATIVE_SECRET): string | null {
   return raw && raw.length >= 32 ? raw : null;
 }
 
-export function revokedDevices(raw = process.env.ATLAS_NATIVE_REVOKED): Set<string> {
+export function revokedDevices(raw: string | undefined = process.env.ATLAS_NATIVE_REVOKED): Set<string> {
   return new Set((raw ?? "").split(",").map(id => id.trim()).filter(Boolean));
 }
 
