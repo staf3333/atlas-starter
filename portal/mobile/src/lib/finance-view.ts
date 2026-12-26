@@ -1,5 +1,6 @@
 /** Pure view-model helpers for the Finance screens, built on the web app's own finance code. */
 import type { FinanceData } from "atlas-finance/data";
+import { filterRows, merchantLabel, needsReview, type Filter, type Review, type ReviewRow } from "atlas-lib/review";
 import { netWorthPoints } from "atlas-finance/accounts";
 import { PIE_PALETTE } from "atlas-finance/pie-colors";
 import { categoryTotals, defaultMonth, personalTransactions, spendingPace, type SpendingPace } from "atlas-finance/spending";
@@ -45,3 +46,35 @@ export function netWorthTrend(data: FinanceData, days = 90): NetWorthTrend | nul
 
 /** What every hidden amount shows. Contains no digits, so nothing about a value leaks. */
 export const MASK = "••••";
+
+export type { Filter, ReviewRow };
+
+export type DayGroup = { date: string; rows: ReviewRow[] };
+
+/** Rows matching the web app's filter and search, newest first, grouped by day. */
+export function transactionGroups(review: Review, filter: Filter, query: string): { groups: DayGroup[]; total: number } {
+  const rows = filterRows(review.transactions, filter, query)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const groups: DayGroup[] = [];
+  for (const row of rows) {
+    const last = groups.at(-1);
+    if (last?.date === row.date) last.rows.push(row);
+    else groups.push({ date: row.date, rows: [row] });
+  }
+  return { groups, total: rows.length };
+}
+
+/** Keeps the first `limit` rows across day groups, so long histories stay fast to render. */
+export function limitGroups(groups: DayGroup[], limit: number): DayGroup[] {
+  const out: DayGroup[] = [];
+  let left = limit;
+  for (const group of groups) {
+    if (left <= 0) break;
+    out.push({ date: group.date, rows: group.rows.slice(0, left) });
+    left -= group.rows.length;
+  }
+  return out;
+}
+
+export const rowNeedsReview = needsReview;
+export const rowMerchant = (row: ReviewRow) => merchantLabel(row.merchant) || row.description;

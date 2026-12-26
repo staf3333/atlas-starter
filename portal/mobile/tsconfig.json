@@ -23,6 +23,9 @@
       ],
       "atlas-finance/*": [
         "../web/lib/finance/*"
+      ],
+      "atlas-lib/*": [
+        "../web/lib/*"
       ]
     },
     "types": [

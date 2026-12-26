@@ -6,7 +6,7 @@ import { CORE_SECTIONS_LOADED, toCoreFinanceData } from "atlas-finance/state";
 import { money } from "atlas-finance/format";
 import { personalTransactions, spendingTotal } from "atlas-finance/spending";
 import { readFinance, UnreadableFinance } from "../src/lib/finance-parse";
-import { MASK, categoryRows, initialMonth, monthsOf, netWorthTrend, paceFor, recentSpending, shiftMonth } from "../src/lib/finance-view";
+import { MASK, categoryRows, initialMonth, limitGroups, monthsOf, netWorthTrend, paceFor, recentSpending, shiftMonth, transactionGroups } from "../src/lib/finance-view";
 
 // Build the payload exactly as the server does: the published report, narrowed to the core section.
 const demo = JSON.parse(readFileSync(new URL("../../web/demo-data/finance.json", import.meta.url), "utf8"));
@@ -70,4 +70,44 @@ test("hiding values masks every amount and nothing numeric leaks", () => {
   assert.equal(money(123456), "$1,234.56");
   assert.equal(MASK, "••••");
   assert.doesNotMatch(MASK, /\d/);
+});
+
+// The review section as the server serves it: the full published review, wrapped with a version.
+const reviewPayload = () => JSON.parse(JSON.stringify({ version: "demo-1", review: demo.data.review }));
+
+test("the review section parses, and the web app's filters give consistent lists", async () => {
+  const { readSection } = await import("../src/lib/finance-parse");
+  const { filterRows, needsReview } = await import("atlas-lib/review");
+  const { review } = readSection("review", reviewPayload());
+  assert.ok(review.transactions.length > 0);
+  const all = transactionGroups(review, "all", "");
+  assert.equal(all.total, review.transactions.length);
+  const needing = transactionGroups(review, "review", "");
+  assert.equal(needing.total, review.transactions.filter(needsReview).length);
+  assert.equal(needing.total, filterRows(review.transactions, "review", "").length);
+  assert.throws(() => readSection("review", { version: "x" }), UnreadableFinance);
+});
+
+test("transactions are grouped by day, newest first, and search narrows them", async () => {
+  const { readSection } = await import("../src/lib/finance-parse");
+  const { review } = readSection("review", reviewPayload());
+  const { groups, total } = transactionGroups(review, "all", "");
+  assert.deepEqual(groups.map(g => g.date), groups.map(g => g.date).sort().reverse());
+  assert.equal(groups.reduce((n, g) => n + g.rows.length, 0), total);
+  assert.ok(groups.every(g => g.rows.every(r => r.date === g.date)));
+  const probe = review.transactions[0].description.split(/\s+/)[0].toLowerCase();
+  const hit = transactionGroups(review, "all", probe);
+  assert.ok(hit.total >= 1 && hit.total <= total);
+  assert.equal(transactionGroups(review, "all", "zzzz-no-such-thing").total, 0);
+});
+
+test("long histories are cut to a page without splitting the order or losing rows", async () => {
+  const { readSection } = await import("../src/lib/finance-parse");
+  const { review } = readSection("review", reviewPayload());
+  const { groups, total } = transactionGroups(review, "all", "");
+  const page = limitGroups(groups, 3);
+  assert.equal(page.reduce((n, g) => n + g.rows.length, 0), Math.min(3, total));
+  assert.deepEqual(page.map(g => g.date), groups.slice(0, page.length).map(g => g.date));
+  assert.equal(limitGroups(groups, 10_000).reduce((n, g) => n + g.rows.length, 0), total);
+  assert.deepEqual(limitGroups(groups, 0), []);
 });

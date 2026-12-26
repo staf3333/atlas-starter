@@ -1,16 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, AppState, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, AppState, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { dateLabel, dateTimeLabel, monthLabel } from "atlas-finance/format";
 import { BarRow, Sparkline } from "@/components/charts";
 import { Button, Chip, Section } from "@/components/ui";
-import { categoryRows, initialMonth, monthsOf, netWorthTrend, paceFor, recentSpending, shiftMonth } from "@/lib/finance-view";
+import { categoryRows, initialMonth, limitGroups, monthsOf, netWorthTrend, paceFor, recentSpending, rowMerchant, rowNeedsReview, shiftMonth, transactionGroups, type Filter } from "@/lib/finance-view";
 import { usePrivacy } from "@/lib/privacy";
 import { useSession } from "@/lib/session";
 import { useSchemeColor, useTheme } from "@/lib/theme";
 import { useFinance } from "@/lib/use-finance";
+import { useReview } from "@/lib/use-review";
 
-type Tab = "spending" | "accounts";
+type Tab = "spending" | "accounts" | "transactions";
+const PAGE = 60;
 
 export default function Finance() {
   const t = useTheme();
@@ -18,10 +21,16 @@ export default function Finance() {
   const { signedOut } = useSession();
   const { hidden, toggle, money } = usePrivacy();
   const { state, savedAt, offline, unreadable, loading, refresh } = useFinance(signedOut);
-  const [tab, setTab] = useState<Tab>("spending");
+  // `/finance?tab=transactions` opens that view directly (deep links, notifications later).
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const [tab, setTab] = useState<Tab>(params.tab === "accounts" || params.tab === "transactions" ? params.tab : "spending");
   const [month, setMonth] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [covered, setCovered] = useState(false);
+  const [filter, setFilter] = useState<Filter>("review");
+  const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(PAGE);
+  const reviewState = useReview(tab === "transactions", signedOut);
   const s = styles(t);
 
   // Balances must never appear in the iOS app switcher snapshot.
@@ -72,6 +81,7 @@ export default function Finance() {
     <View style={s.chips}>
       <Chip label="Spending" selected={tab === "spending"} onPress={() => setTab("spending")} />
       <Chip label="Accounts" selected={tab === "accounts"} onPress={() => setTab("accounts")} />
+      <Chip label={data.review_inbox.total > 0 ? `Transactions · ${data.review_inbox.total}` : "Transactions"} selected={tab === "transactions"} onPress={() => setTab("transactions")} />
     </View>
 
     {tab === "spending" && <>
@@ -113,6 +123,48 @@ export default function Finance() {
       </Section>
     </>}
 
+    {tab === "transactions" && (() => {
+      const { review, loading: reviewLoading, unreadable: reviewUnreadable } = reviewState;
+      if (!review) {
+        return reviewLoading ? <ActivityIndicator color={t.accent} />
+          : reviewUnreadable ? <Text style={{ color: t.error, fontSize: 16 }}>This version of the app can't read the server's transactions. Update the app.</Text>
+          : <><Text style={{ color: t.error, fontSize: 16 }}>Could not load transactions.</Text><Button label="Retry" onPress={reviewState.refresh} /></>;
+      }
+      const { groups, total } = transactionGroups(review, filter, query);
+      const visible = limitGroups(groups, shown);
+      return <>
+        <View style={s.chips}>
+          {([["review", "Needs review"], ["spending", "Spending"], ["all", "All"]] as const).map(([key, label]) =>
+            <Chip key={key} label={label} selected={filter === key} onPress={() => { setFilter(key); setShown(PAGE); }} />)}
+        </View>
+        <TextInput value={query} onChangeText={value => { setQuery(value); setShown(PAGE); }} placeholder="Search description, category, account" placeholderTextColor={t.muted}
+          autoCapitalize="none" autoCorrect={false} returnKeyType="search" clearButtonMode="while-editing"
+          style={[s.input, { color: t.fg, borderColor: t.line, backgroundColor: t.card }]} />
+        {reviewState.offline && <Text style={{ color: t.muted, fontSize: 13 }}>Offline · showing saved transactions</Text>}
+        <Text style={{ color: t.muted, fontSize: 13 }}>{total} transaction{total === 1 ? "" : "s"} · to change a category, use the web app</Text>
+        {total === 0 && <Text style={{ color: t.muted, fontSize: 16 }}>{filter === "review" && !query ? "Nothing needs review." : "No matches."}</Text>}
+        {visible.map(group => (
+          <Section key={group.date} title={dateLabel(group.date)}>
+            {group.rows.map(row => {
+              const income = row.amount_cents > 0;
+              return (
+                <View key={row.id} style={[s.tx, { borderBottomColor: t.line }]}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ color: t.fg, fontSize: 16 }} numberOfLines={1}>{hidden ? "••••" : rowMerchant(row)}</Text>
+                    <Text style={{ color: rowNeedsReview(row) ? t.warning : t.muted, fontSize: 13 }} numberOfLines={1}>
+                      {rowNeedsReview(row) ? "Needs a category" : row.category} · {row.account}{row.pending ? " · pending" : ""}{row.edited ? " · edited" : ""}
+                    </Text>
+                  </View>
+                  <Text style={{ color: income ? t.positive : t.fg, fontSize: 16 }}>{income ? "+" : ""}{money(income ? row.amount_cents : -row.amount_cents)}</Text>
+                </View>
+              );
+            })}
+          </Section>
+        ))}
+        {total > shown && <Button label={`Show more (${total - shown})`} onPress={() => setShown(value => value + PAGE)} />}
+      </>;
+    })()}
+
     {tab === "accounts" && <>
       <View style={[s.card, { borderColor: t.line, backgroundColor: t.card }]}>
         <Text style={s.eyebrow}>Net worth</Text>
@@ -151,11 +203,12 @@ const styles = (t: ReturnType<typeof useTheme>) => StyleSheet.create({
   head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   title: { color: t.fg, fontSize: 28, fontWeight: "700" },
   eye: { minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "flex-end" },
-  chips: { flexDirection: "row", gap: 8 },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   monthRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   step: { minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center" },
   card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 16, padding: 16, gap: 8 },
   eyebrow: { color: t.muted, fontSize: 13, textTransform: "uppercase", letterSpacing: 0.8 },
   track: { height: 8, borderRadius: 4 },
+  input: { minHeight: 48, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
   tx: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth }
 });

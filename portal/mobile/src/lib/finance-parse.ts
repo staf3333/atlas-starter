@@ -1,4 +1,4 @@
-import { parseFinanceState, type FinanceState } from "atlas-finance/state";
+import { parseFinanceSection, parseFinanceState, type FinanceSection, type FinanceSectionResponse, type FinanceState } from "atlas-finance/state";
 
 export class UnreadableFinance extends Error {}
 
@@ -8,5 +8,13 @@ export function readFinance(raw: unknown): FinanceState {
     return parseFinanceState(raw);
   } catch (error) {
     throw new UnreadableFinance(error instanceof Error ? error.message : "Unreadable finance data");
+  }
+}
+
+export function readSection<S extends FinanceSection>(section: S, raw: unknown): FinanceSectionResponse<S> {
+  try {
+    return parseFinanceSection(section, raw);
+  } catch (error) {
+    throw new UnreadableFinance(error instanceof Error ? error.message : `Unreadable ${section} data`);
   }
 }

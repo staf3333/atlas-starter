@@ -69,8 +69,15 @@ trend, and assets and liabilities. Everything is computed by the web app's own `
 parsed with the same strict decoder. If the server's schema changes, the app says it needs an update instead of
 showing wrong numbers. The last payload is cached for offline use.
 
+**Transactions** lists everything from the `review` section (loaded the first time you open it, then cached), newest
+first by day, with the web app's own filters (Needs review, Spending, All) and search. The chip shows how many rows
+need a category. It is read-only: changing a category stays in the web app, because finance writes are hosted-only
+(local mode answers 409), go through the Python worker with a receipt to poll, and `transactions/save` is a form post.
+A mobile write path needs a JSON variant of that route and a hosted environment to test against. `/finance?tab=`
+(`spending`, `accounts`, `transactions`) opens a view directly.
+
 Privacy: **Hide** masks every amount and is remembered; the screen is covered whenever the app is not active, so
-balances never appear in the iOS app switcher. Not yet here: transactions and review (with category edits), the Plan
+balances never appear in the iOS app switcher. Not yet here: category edits, the Plan
 and Flows views, manual balances and Plaid connections, and the Face ID lock the web app uses on phones.
 
 ## Simulator without the sign-in sheet
