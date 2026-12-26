@@ -1,4 +1,5 @@
-import { authorized, environmentConfig } from "../../../lib/auth";
+import { environmentConfig } from "../../../lib/auth";
+import { ownerAccess } from "../../../lib/owner-access";
 import { sameOrigin, logRejection } from "../../../lib/request";
 import { isPostgresEnabled } from "../../../lib/db";
 import { writeLocalDrillsOps, writePostgresDrillsOps } from "../../../lib/drills/read-state";
@@ -6,11 +7,12 @@ import { MAX_PAYLOAD_BYTES, validateDrillBatch, type DrillOp } from "../../../li
 
 export async function POST(request: Request) {
   const config = environmentConfig();
-  if (!authorized(request.headers, config)) {
+  const access = await ownerAccess(request, config);
+  if (!access) {
     logRejection("drills/save", "auth", request);
     return Response.json({ error: "Access denied." }, { status: 403 });
   }
-  if (!sameOrigin(request)) {
+  if (access === "easy-auth" && !sameOrigin(request)) {
     logRejection("drills/save", "origin", request);
     return Response.json({ error: "Cross-origin request rejected." }, { status: 403 });
   }

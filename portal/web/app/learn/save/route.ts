@@ -1,4 +1,5 @@
-import { authorized, environmentConfig } from "../../../lib/auth";
+import { environmentConfig } from "../../../lib/auth";
+import { ownerAccess } from "../../../lib/owner-access";
 import { isPostgresEnabled } from "../../../lib/db";
 import { writeLocalLearnOps, writePostgresLearnOps } from "../../../lib/learn/read-state";
 import { MAX_PAYLOAD_BYTES, type LearningOp } from "../../../lib/learn/types";
@@ -7,11 +8,12 @@ import { logRejection, readBoundedBody, sameOrigin } from "../../../lib/request"
 
 export async function POST(request: Request) {
   const config = environmentConfig();
-  if (!authorized(request.headers, config)) {
+  const access = await ownerAccess(request, config);
+  if (!access) {
     logRejection("learn/save", "auth", request);
     return Response.json({ error: "Access denied." }, { status: 403 });
   }
-  if (!sameOrigin(request)) {
+  if (access === "easy-auth" && !sameOrigin(request)) {
     logRejection("learn/save", "origin", request);
     return Response.json({ error: "Cross-origin request rejected." }, { status: 403 });
   }

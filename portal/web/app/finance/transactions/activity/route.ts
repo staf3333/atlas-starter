@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { authorized, environmentConfig } from "../../../../lib/auth";
+import { environmentConfig } from "../../../../lib/auth";
+import { ownerAccess } from "../../../../lib/owner-access";
 import { startWorker } from "../../../../lib/jobs";
 import { logRejection, sameOrigin } from "../../../../lib/request";
 import { validateAction } from "../../../../lib/activity";
@@ -9,7 +10,7 @@ import { receiptStatus } from "../../../../lib/finance/receipts";
 const NO_STORE = { "Cache-Control": "no-store, private" };
 
 export async function GET(request: NextRequest) {
-  if (!authorized(request.headers, environmentConfig())) return new NextResponse("Access denied", { status: 403 });
+  if (!await ownerAccess(request, environmentConfig())) return new NextResponse("Access denied", { status: 403 });
   const requestId = request.nextUrl.searchParams.get("request_id");
   if (requestId !== null && !/^[\w-]{1,80}$/.test(requestId)) {
     console.warn("Invalid save confirmation request");
@@ -23,11 +24,12 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const config = environmentConfig();
-  if (!authorized(request.headers, config)) {
+  const access = await ownerAccess(request, config);
+  if (!access) {
     logRejection("transactions/activity", "auth", request);
     return NextResponse.json({ error: "Access denied." }, { status: 403 });
   }
-  if (!sameOrigin(request)) {
+  if (access === "easy-auth" && !sameOrigin(request)) {
     logRejection("transactions/activity", "origin", request);
     return NextResponse.json({ error: "Access denied." }, { status: 403 });
   }
