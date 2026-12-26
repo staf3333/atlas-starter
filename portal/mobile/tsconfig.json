@@ -8,6 +8,9 @@
       ],
       "@/assets/*": [
         "./assets/*"
+      ],
+      "atlas-focus/*": [
+        "../web/lib/focus/*"
       ]
     },
     "types": [

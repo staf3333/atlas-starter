@@ -5,6 +5,7 @@ import { AuthError } from "@/lib/api";
 import { pairDevice } from "@/lib/auth";
 import { loadFocus, logSession, todayMinutes, type FocusState } from "@/lib/focus";
 import { useTheme } from "@/lib/theme";
+import { TimerCard } from "@/components/timer-card";
 
 type View_ = { kind: "loading" } | { kind: "signed-out"; note?: string } | { kind: "offline" } | { kind: "focus"; state: FocusState };
 
@@ -19,6 +20,8 @@ export default function Home() {
     catch (error) { setView(error instanceof AuthError ? { kind: "signed-out" } : { kind: "offline" }); }
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);
+
+  const onSaved = useCallback((state: FocusState) => setView({ kind: "focus", state }), []);
 
   const signIn = async () => {
     setBusy(true);
@@ -52,7 +55,8 @@ export default function Home() {
         {view.kind === "focus" && (<>
           <Text style={s.title}>Focus</Text>
           <Text style={s.big}>{todayMinutes(view.state.data.sessions)} / {view.state.data.settings.daily_goal_minutes} min today</Text>
-          <Button theme={theme} label={failed ? "Save failed, retry" : "Log 25 min"} onPress={() => log(view.state)} disabled={busy} />
+          <TimerCard settings={view.state.data.settings} onSaved={onSaved} onSignedOut={() => setView({ kind: "signed-out" })} />
+          <Button theme={theme} label={failed ? "Save failed, retry" : "Log 25 min manually"} onPress={() => log(view.state)} disabled={busy} />
           <Text style={s.heading}>Recent</Text>
           {view.state.data.sessions.slice(0, 5).map(x => (
             <View key={x.id} style={s.row}><Text style={s.fg}>{x.date} · {x.duration_minutes} min · {x.category}</Text></View>

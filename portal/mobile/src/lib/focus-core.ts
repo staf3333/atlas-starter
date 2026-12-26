@@ -1,7 +1,6 @@
-export type FocusSession = {
-  id: string; date: string; started_at: string; ended_at: string; duration_minutes: number;
-  category: string; preset: string; note: string; source: "timer" | "manual";
-};
+import type { FocusSession } from "atlas-focus/types";
+
+export type { FocusSession };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 export const dateKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;

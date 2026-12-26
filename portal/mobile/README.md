@@ -3,6 +3,19 @@
 Expo + React Native + TypeScript client for Atlas. It talks to the `/api/native/*` routes in `portal/web`
 using a device token, never Easy Auth cookies. Only Focus is wired so far.
 
+## Focus timer
+
+The phase logic (rounds, long breaks, recovery after the app is killed, daily rollover) is the web app's own
+`portal/web/lib/focus/timer.ts`, shared through Metro as `atlas-focus/*`. Start/pause/reset live in
+`src/lib/timer-engine.ts` because the web keeps them inside a React component.
+
+- **Alerts:** starting a timer schedules one local notification for its end time with the OS, so it fires with the app
+  suspended or killed. Pausing, resetting or finishing replaces it. Permission is requested on the first Start.
+- **Persistence:** the timer is stored in AsyncStorage under the web app's keys. On launch and on returning to the app,
+  a phase that ended in the meantime is completed and its session saved.
+- **Offline:** finished sessions go into a pending queue and are resent until the server accepts them (the server
+  dedupes by `request_id`).
+
 ## Run it against the local demo (simulator)
 
 ```sh
