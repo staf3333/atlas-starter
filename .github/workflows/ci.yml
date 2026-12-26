@@ -30,5 +30,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install -r portal/requirements.txt
       - run: python -m unittest discover -s finance -p "test_*.py"
-      - run: python -m unittest portal.test_focus portal.test_life portal.test_finance_plan portal.test_manual_balances
+      - env:
+          PYTHONPATH: .:finance
+        run: python -m unittest portal.test_focus portal.test_life portal.test_finance_plan portal.test_manual_balances
