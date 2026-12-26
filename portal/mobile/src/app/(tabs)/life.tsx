@@ -3,7 +3,8 @@ import { ActivityIndicator, RefreshControl, StyleSheet, View } from "react-nativ
 import { Text, TextInput } from "@/components/text";
 import { activeBranches, buildQuickTask, buildRootToggleAction, lastTouchedLabel, localDateKey, nextAction, openTasks, parseTop3Scope, peopleGroups, resolvedTop3, rootStatuses, todayTasks } from "atlas-life/analytics";
 import type { Top3Scope } from "atlas-life/types";
-import { Button, Card, CheckRow, Chip, Notice, Screen, ScreenHeader, Section } from "@/components/ui";
+import { TreeView } from "@/components/life/tree-view";
+import { Button, Card, CheckRow, Chip, Notice, Screen, ScreenHeader, Section, TabStrip } from "@/components/ui";
 import { useSession } from "@/lib/session";
 import { useTheme, useLifeColor } from "@/theme";
 import { newId, useLife } from "@/lib/use-life";
@@ -19,6 +20,7 @@ export default function Life() {
   const [dueToday, setDueToday] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [tab, setTab] = useState<"tree" | "today">("tree");
 
   const run = async (action: Parameters<typeof act>[0]) => setMessage(await act(action));
 
@@ -59,7 +61,11 @@ export default function Life() {
           </Text>
         )}
         {message && <Notice tone="bad">{message}</Notice>}
+        <TabStrip active={tab} onChange={setTab} tabs={[{ key: "tree", label: "Tree" }, { key: "today", label: "Today" }]} />
 
+        {tab === "tree" && <TreeView data={view} focus={focus ?? null} today={today} act={act} />}
+
+        {tab === "today" && <>
         <Section title="Top 3">
           <View style={s.chips}>
             <Chip label="Today" selected={scope === "daily"} onPress={() => setScope("daily")} />
@@ -141,6 +147,7 @@ export default function Life() {
             ))}
           </Section>
         )}
+        </>}
     </Screen>
   );
 }

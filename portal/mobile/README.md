@@ -46,9 +46,17 @@ hosted server, set `EXPO_PUBLIC_ATLAS_ORIGIN=https://<your-atlas-host>`.
 
 ## Life
 
-Two tabs, **Focus** and **Life**. Life shows the Top 3 (today / this week), roots (tap to water; Focus- and review-fed
+**Life → Tree** is the web app's year tree: the **Elevation** view (branches grow up from a shared trunk, roots go down
+through the soil) and **Year Rings** (the year as concentric rings), drawn from the same `tree-geometry` and
+`buildTreeModel` code with `react-native-svg`. Phones use the web's own compact layout, with numbered branches and
+roots, and a legend below. Tap a branch, root or leaf for details (and to complete a branch's next action or water a
+root), pick a year, drag the slider or press **Play Year** to watch it grow, and preview a demo year when a year is
+empty. The Elevation/Year Rings choice is saved and shared with the web app. Not here yet: the poster PNG export and the
+growth and flow animations. **Life → Today** has the rest of Life: Top 3, roots, tasks due, quick task, branches and people.
+
+Life shows the Top 3 (today / this week), roots (tap to water; Focus- and review-fed
 roots are automatic), tasks due today, a quick-task bar, each branch's next action, and people follow-ups. Pinning
-Top 3 tasks, the tree, the weekly review and editing branches or roots stay in the web app for now.
+Top 3 tasks, the weekly review and editing branches or roots stay in the web app for now.
 
 The Life rules are the web app's own `portal/web/lib/life/*`, shared through Metro as `atlas-life/*`, so the mobile app
 validates and applies changes exactly as the server will. Changes apply to the screen immediately, wait in a queue
