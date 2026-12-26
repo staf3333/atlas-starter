@@ -200,8 +200,11 @@ Two terminals, no pairing and no secret:
 
 ```
 cd portal/web    && npm run dev:open
-cd portal/mobile && EXPO_PUBLIC_DEV_TOKEN=local-dev npm run ios
+cd portal/mobile && npm run ios:open
 ```
+
+`ios:open` sets the token and clears Metro's cache. Expo bakes `EXPO_PUBLIC_*` values in when it bundles, so a cached bundle from an
+earlier run keeps showing the sign-in sheet. If it still does, quit Expo Go in the simulator and run the command again.
 
 `dev:open` starts the demo server with `ATLAS_NATIVE_DEV_OPEN=1`, so `/api/native/*` accepts any token. The server honours the flag only
 when `ATLAS_MODE=local` and never in a production build, so setting it on a deployed server does nothing. The app reads
