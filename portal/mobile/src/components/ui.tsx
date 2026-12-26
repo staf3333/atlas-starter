@@ -1,16 +1,29 @@
 import type { ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
+import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Text } from "@/components/text";
 import { radius, space, text as type, TOUCH, useTheme } from "@/theme";
 
-/** Page title with the web app's heavy rule underneath (`.nf-view-heading`). */
-export function ScreenHeader({ title, right }: { title: string; right?: ReactNode }) {
+/**
+ * Page title with the web app's heavy rule underneath (`.nf-view-heading`). `back` adds a "Back to Home" control above it,
+ * for screens that open on top of Home; it goes back if it can, and to Home if the screen was opened directly.
+ */
+export function ScreenHeader({ title, right, back }: { title: string; right?: ReactNode; back?: boolean }) {
   const t = useTheme();
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace("/"));
   return (
-    <View style={[s.header, { borderBottomColor: t.ruleHeavy }]}>
-      <Text accessibilityRole="header" style={{ fontSize: 26, fontWeight: "700", letterSpacing: -0.9, lineHeight: 30, color: t.ink }}>{title}</Text>
-      {right}
+    <View>
+      {back && (
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to Home" onPress={goBack} hitSlop={8} style={s.back}>
+          <Text style={{ color: t.accent, fontSize: 22, lineHeight: 24 }}>‹</Text>
+          <Text style={{ color: t.accent, fontSize: type.row, fontWeight: "600" }}>Home</Text>
+        </Pressable>
+      )}
+      <View style={[s.header, { borderBottomColor: t.ruleHeavy }]}>
+        <Text accessibilityRole="header" style={{ fontSize: 26, fontWeight: "700", letterSpacing: -0.9, lineHeight: 30, color: t.ink }}>{title}</Text>
+        {right}
+      </View>
     </View>
   );
 }
@@ -167,6 +180,7 @@ export function Notice({ children, tone = "warning" }: { children: ReactNode; to
 }
 
 const s = StyleSheet.create({
+  back: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: TOUCH, alignSelf: "flex-start" },
   header: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: space.md, paddingBottom: space.md, borderBottomWidth: 1 },
   screen: { padding: space.lg, gap: space.lg, paddingBottom: 40 },
   sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 6, borderBottomWidth: StyleSheet.hairlineWidth },

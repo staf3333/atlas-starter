@@ -3,6 +3,22 @@
 Expo + React Native + TypeScript client for Atlas. It talks to the `/api/native/*` routes in `portal/web`
 using a device token, never Easy Auth cookies. Focus, Life, Drills and Learn are wired, and Finance is read-only so far.
 
+## Navigation
+
+Four tabs: **Home · Drills · Life · Account**.
+
+- **Home** is the launchpad. Focus, Learn and Finance open on top of it (a stack with a "‹ Home" control), so Home stays highlighted
+  while you are in them. Opening one of them directly, from a link or a notification, still leaves Home underneath.
+- **Drills** and **Life** are tabs because they are used most. **Account** holds the server and pairing, appearance, privacy
+  (hide amounts), notification status, pending-sync count with a refresh and a safe "clear cached data", and versions.
+- Group folders such as `(tabs)` and `(home)` are not part of a URL, so `/`, `/focus`, `/learn`, `/finance`, `/drills`, `/life`
+  and `/account` are the addresses. `src/lib/workspaces.ts` lists the workspaces and where each lives; a test checks it
+  against the real routes.
+- "Clear cached data" removes only saved copies of server data. Unsent changes, the timer and preferences are listed in
+  `src/lib/storage-keys.ts` as protected and are never touched.
+
+The Home screen is currently a plain list of workspaces; the Today view and cards replace it next.
+
 ## Data stores
 
 Each workspace's data lives in an **app-level store** (`src/stores/`), mounted once by `AppData` for the signed-in app:

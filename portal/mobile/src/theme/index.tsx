@@ -2,13 +2,14 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Appearance, useColorScheme } from "react-native";
 import { LIFE_COLORS, type LifeColor } from "atlas-life/types";
+import { KEYS } from "@/lib/storage-keys";
 import { DEFAULT_PREFERENCE, parsePreference, type ThemePreference } from "./preference";
 import { dark, light, radius, space, text, TOUCH, type Palette } from "./tokens";
 
 export { radius, space, text, TOUCH, type Palette };
 export type Theme = Palette & { scheme: "dark" | "light"; radius: typeof radius; space: typeof space; text: typeof text };
 
-const KEY = "atlas.theme.v1";
+const KEY = KEYS.theme;
 type Preference = { preference: ThemePreference; setPreference: (value: ThemePreference) => void };
 const Context = createContext<Preference | null>(null);
 

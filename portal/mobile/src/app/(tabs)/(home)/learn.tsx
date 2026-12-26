@@ -30,7 +30,7 @@ export default function Learn() {
 
   if (!items) {
     return shell(<>
-      <ScreenHeader title="Learn" />
+      <ScreenHeader title="Learn" back />
       {loading ? <ActivityIndicator color={t.accent} /> : <><Notice tone="bad">Could not reach the Atlas server.</Notice><Button label="Retry" onPress={refresh} /></>}
     </>);
   }
@@ -76,7 +76,7 @@ export default function Learn() {
   );
 
   return shell(<>
-    <ScreenHeader title="Learn" />
+    <ScreenHeader title="Learn" back />
     {(offline || waiting > 0) && <Text mono style={{ color: t.inkMuted, fontSize: 12 }}>{offline ? "Offline. " : ""}{waiting > 0 ? `${waiting} change${waiting === 1 ? "" : "s"} waiting to sync` : "Showing saved data"}</Text>}
     {message && <Notice tone="bad">{message}</Notice>}
 

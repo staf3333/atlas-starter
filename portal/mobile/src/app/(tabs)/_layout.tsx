@@ -1,6 +1,15 @@
+import type { ColorValue } from "react-native";
 import { Tabs } from "expo-router";
+import { SymbolView, type SFSymbol } from "expo-symbols";
 import { uiFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme";
+
+const ICONS: Record<string, SFSymbol> = { "(home)": "house", drills: "rectangle.stack", life: "leaf", account: "person.crop.circle" };
+
+const icon = (name: string) =>
+  function TabIcon({ color, size }: { color: ColorValue; size: number }) {
+    return <SymbolView name={ICONS[name]} tintColor={color} size={size} resizeMode="scaleAspectFit" />;
+  };
 
 export default function TabsLayout() {
   const t = useTheme();
@@ -8,14 +17,12 @@ export default function TabsLayout() {
     <Tabs screenOptions={{
       headerShown: false, tabBarActiveTintColor: t.signal, tabBarInactiveTintColor: t.inkMuted,
       tabBarStyle: { backgroundColor: t.chrome, borderTopColor: t.border },
-      tabBarLabelStyle: { fontSize: 13, fontFamily: uiFamily(600) }, tabBarIconStyle: { display: "none" }, sceneStyle: { backgroundColor: t.canvas }
+      tabBarLabelStyle: { fontSize: 11, fontFamily: uiFamily(600) }, sceneStyle: { backgroundColor: t.canvas }
     }}>
-      <Tabs.Screen name="index" options={{ title: "Focus" }} />
-      <Tabs.Screen name="life" options={{ title: "Life" }} />
-      <Tabs.Screen name="drills" options={{ title: "Drills" }} />
-      <Tabs.Screen name="learn" options={{ title: "Learn" }} />
-      <Tabs.Screen name="finance" options={{ title: "Finance" }} />
-      <Tabs.Screen name="settings" options={{ title: "Settings", href: null }} />
+      <Tabs.Screen name="(home)" options={{ title: "Home", tabBarIcon: icon("(home)") }} />
+      <Tabs.Screen name="drills" options={{ title: "Drills", tabBarIcon: icon("drills") }} />
+      <Tabs.Screen name="life" options={{ title: "Life", tabBarIcon: icon("life") }} />
+      <Tabs.Screen name="account" options={{ title: "Account", tabBarIcon: icon("account") }} />
     </Tabs>
   );
 }

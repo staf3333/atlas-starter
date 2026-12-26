@@ -58,7 +58,7 @@ export default function Finance() {
   const shell = (body: React.ReactNode) => (
     <View style={{ flex: 1, backgroundColor: t.canvas }}>
       <Screen refreshControl={<RefreshControl refreshing={refreshing} tintColor={t.accent} onRefresh={async () => { setRefreshing(true); await refresh(); setRefreshing(false); }} />}>
-        <ScreenHeader title="Finance" right={hideButton} />
+        <ScreenHeader title="Finance" right={hideButton} back />
         {body}
       </Screen>
       {covered && <View style={[StyleSheet.absoluteFill, { backgroundColor: t.canvas }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />}

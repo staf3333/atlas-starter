@@ -2,9 +2,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { parseDrillsStoreValue, type DrillOp } from "atlas-drills/sync";
 import type { DrillStatsStore } from "atlas-drills/stats";
 import { parseQueue } from "./pending";
+import { KEYS } from "./storage-keys";
 
-const PENDING = "atlas.drills.pendingOps.v1";
-const CACHE = "atlas.drills.cache.v1";
+const PENDING = KEYS.drills.pending;
+const CACHE = KEYS.drills.cache;
 
 export const drillsStore = {
   async pending(): Promise<DrillOp[]> { return parseQueue<DrillOp>(await AsyncStorage.getItem(PENDING)); },

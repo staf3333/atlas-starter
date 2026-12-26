@@ -2,9 +2,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { parseLifeData } from "atlas-life/decoder";
 import type { LifeData, LifeFocusSummary, LifeOp } from "atlas-life/types";
 import { parseQueue } from "./pending";
+import { KEYS } from "./storage-keys";
 
-const PENDING = "atlas.life.pendingOps.v1";
-const CACHE = "atlas.life.cache.v1";
+const PENDING = KEYS.life.pending;
+const CACHE = KEYS.life.cache;
 
 /** Same pending-ops key as the web app. The cache lets Life open instantly and read offline. */
 export const lifeStore = {

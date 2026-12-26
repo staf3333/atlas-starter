@@ -2,10 +2,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { parseTimerSnapshot } from "atlas-focus/timer";
 import type { FocusOp, TimerSnapshot } from "atlas-focus/types";
 import { parseQueue } from "./pending";
+import { KEYS } from "./storage-keys";
 
-const TIMER = "atlas.focus.timer.v1";
-const PENDING = "atlas.focus.pendingOps.v1";
-const NOTIFICATION = "atlas.focus.notification.v1";
+const TIMER = KEYS.focus.timer;
+const PENDING = KEYS.focus.pending;
+const NOTIFICATION = KEYS.focus.notification;
 
 /** Same keys and shapes as the web app's localStorage, so the formats stay interchangeable. */
 export const timerStore = {

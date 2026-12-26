@@ -1,7 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { KEYS } from "./storage-keys";
 
-const CACHE = "atlas.finance.core.v1";
-const HIDDEN = "atlas.finance.hidden.v1";
+const CACHE = KEYS.finance.core;
+const HIDDEN = KEYS.finance.hidden;
 
 /** The last payload, kept raw so it is re-parsed by the current decoder on every launch. */
 export const financeStore = {

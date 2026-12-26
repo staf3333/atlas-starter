@@ -2,9 +2,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { sanitizeLearningItemRow } from "atlas-learn/validation";
 import type { LearningItem, LearningOp } from "atlas-learn/types";
 import { parseQueue } from "./pending";
+import { KEYS } from "./storage-keys";
 
-const PENDING = "atlas.learn.pendingOps.v1";
-const CACHE = "atlas.learn.cache.v1";
+const PENDING = KEYS.learn.pending;
+const CACHE = KEYS.learn.cache;
 
 /** Keeps only rows the web app would also accept, so a bad row from either side can't break the list. */
 export const parseItems = (value: unknown): LearningItem[] =>

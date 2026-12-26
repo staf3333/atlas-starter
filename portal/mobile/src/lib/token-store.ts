@@ -20,6 +20,11 @@ export const tokenStore = {
     const expires = Number(await SecureStore.getItemAsync(EXPIRES, options));
     return token && expires > now ? token : null;
   },
+  /** When the stored token stops working (seconds since the epoch), or null when there is none. */
+  async expiresAt(): Promise<number | null> {
+    const expires = Number(await SecureStore.getItemAsync(EXPIRES, options));
+    return Number.isFinite(expires) && expires > 0 ? expires : null;
+  },
   async clear() {
     await SecureStore.deleteItemAsync(TOKEN, options);
     await SecureStore.deleteItemAsync(EXPIRES, options);

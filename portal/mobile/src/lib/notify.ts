@@ -5,6 +5,12 @@ Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false })
 });
 
+/** What iOS currently allows, without asking. */
+export async function permissionStatus(): Promise<"granted" | "denied" | "undetermined"> {
+  const current = await Notifications.getPermissionsAsync();
+  return current.granted ? "granted" : current.canAskAgain ? "undetermined" : "denied";
+}
+
 /** Asks once; later calls just report the current answer. */
 export async function ensurePermission(): Promise<boolean> {
   const current = await Notifications.getPermissionsAsync();

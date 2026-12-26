@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
-import { router } from "expo-router";
+import { ActivityIndicator, View } from "react-native";
 import { Text } from "@/components/text";
 import { TimerCard } from "@/components/timer-card";
 import { Button, Card, Eyebrow, Headline, Meter, Notice, Num, Screen, ScreenHeader, Section } from "@/components/ui";
@@ -21,15 +20,9 @@ export default function Home() {
     setBusy(false);
   };
 
-  const settingsLink = (
-    <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={() => router.push("/settings")} style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "flex-end" }}>
-      <Text style={{ color: t.accent, fontSize: 14, fontWeight: "600" }}>Settings</Text>
-    </Pressable>
-  );
-
   return (
     <Screen>
-      <ScreenHeader title="Focus" right={settingsLink} />
+      <ScreenHeader title="Focus" back />
       {!state && loading && <ActivityIndicator color={t.accent} />}
       {!state && !loading && offline && <>
         <Notice tone="bad">Could not reach the Atlas server.</Notice>
