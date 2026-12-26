@@ -69,6 +69,16 @@ trend, and assets and liabilities. Everything is computed by the web app's own `
 parsed with the same strict decoder. If the server's schema changes, the app says it needs an update instead of
 showing wrong numbers. The last payload is cached for offline use.
 
+**Plan** (from `core`, nothing extra to load) shows what you can spend (a dated headroom estimate, else the live
+30/60-day cash runway), the next upcoming bills, RSU vests and ESPP estimates (all labelled "not cash"), the travel
+allowance, and the wealth-milestone trajectory. Saving a cash plan stays in the web app.
+
+**Flows** loads the `flows` section on first open: a period picker, period total vs average month, subcategories, the
+web app's staged "where the money goes" cards (a phone-sized alternative to the Sankey), the year-over-year spending
+comparison, and bank cash routing. The web app refuses to assume a zero for a payroll figure it cannot verify, and so
+does the app: it shows the web's own explanation instead of a breakdown (the bundled demo period lacks an "Employee HSA"
+channel, so the demo shows that message). `/finance?tab=plan|flows&open=bank` deep-links to a view.
+
 **Transactions** lists everything from the `review` section (loaded the first time you open it, then cached), newest
 first by day, with the web app's own filters (Needs review, Spending, All) and search. The chip shows how many rows
 need a category. It is read-only: changing a category stays in the web app, because finance writes are hosted-only

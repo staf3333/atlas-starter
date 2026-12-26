@@ -6,4 +6,4 @@ export { readFinance, UnreadableFinance } from "./finance-parse";
 export const fetchFinanceCore = () => native<unknown>("finance/data?section=core");
 
 /** A heavier section, fetched only when its screen is opened. */
-export const fetchFinanceSection = (section: "review") => native<unknown>(`finance/data?section=${section}`);
+export const fetchFinanceSection = (section: "review" | "flows") => native<unknown>(`finance/data?section=${section}`);

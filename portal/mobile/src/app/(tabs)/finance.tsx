@@ -10,9 +10,12 @@ import { usePrivacy } from "@/lib/privacy";
 import { useSession } from "@/lib/session";
 import { useSchemeColor, useTheme } from "@/lib/theme";
 import { useFinance } from "@/lib/use-finance";
-import { useReview } from "@/lib/use-review";
+import { useFinanceSection } from "@/lib/use-finance-section";
+import { FlowsView } from "@/components/finance/flows-view";
+import { PlanView } from "@/components/finance/plan-view";
 
-type Tab = "spending" | "accounts" | "transactions";
+type Tab = "spending" | "accounts" | "transactions" | "plan" | "flows";
+const TABS: Tab[] = ["spending", "accounts", "transactions", "plan", "flows"];
 const PAGE = 60;
 
 export default function Finance() {
@@ -22,15 +25,17 @@ export default function Finance() {
   const { hidden, toggle, money } = usePrivacy();
   const { state, savedAt, offline, unreadable, loading, refresh } = useFinance(signedOut);
   // `/finance?tab=transactions` opens that view directly (deep links, notifications later).
-  const params = useLocalSearchParams<{ tab?: string }>();
-  const [tab, setTab] = useState<Tab>(params.tab === "accounts" || params.tab === "transactions" ? params.tab : "spending");
+  const params = useLocalSearchParams<{ tab?: string; open?: string }>();
+  const [tab, setTab] = useState<Tab>(TABS.includes(params.tab as Tab) ? (params.tab as Tab) : "spending");
+  // A deep link to another view while this screen is already open should switch to it.
+  useEffect(() => { if (TABS.includes(params.tab as Tab)) setTab(params.tab as Tab); }, [params.tab]);
   const [month, setMonth] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [covered, setCovered] = useState(false);
   const [filter, setFilter] = useState<Filter>("review");
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PAGE);
-  const reviewState = useReview(tab === "transactions", signedOut);
+  const reviewState = useFinanceSection("review", tab === "transactions", signedOut);
   const s = styles(t);
 
   // Balances must never appear in the iOS app switcher snapshot.
@@ -82,6 +87,8 @@ export default function Finance() {
       <Chip label="Spending" selected={tab === "spending"} onPress={() => setTab("spending")} />
       <Chip label="Accounts" selected={tab === "accounts"} onPress={() => setTab("accounts")} />
       <Chip label={data.review_inbox.total > 0 ? `Transactions · ${data.review_inbox.total}` : "Transactions"} selected={tab === "transactions"} onPress={() => setTab("transactions")} />
+      <Chip label="Plan" selected={tab === "plan"} onPress={() => setTab("plan")} />
+      <Chip label="Flows" selected={tab === "flows"} onPress={() => setTab("flows")} />
     </View>
 
     {tab === "spending" && <>
@@ -124,7 +131,8 @@ export default function Finance() {
     </>}
 
     {tab === "transactions" && (() => {
-      const { review, loading: reviewLoading, unreadable: reviewUnreadable } = reviewState;
+      const review = reviewState.value?.review ?? null;
+      const { loading: reviewLoading, unreadable: reviewUnreadable } = reviewState;
       if (!review) {
         return reviewLoading ? <ActivityIndicator color={t.accent} />
           : reviewUnreadable ? <Text style={{ color: t.error, fontSize: 16 }}>This version of the app can't read the server's transactions. Update the app.</Text>
@@ -164,6 +172,9 @@ export default function Finance() {
         {total > shown && <Button label={`Show more (${total - shown})`} onPress={() => setShown(value => value + PAGE)} />}
       </>;
     })()}
+
+    {tab === "plan" && <PlanView data={data} />}
+    {tab === "flows" && <FlowsView data={data} enabled={tab === "flows"} onSignedOut={signedOut} openBank={params.open === "bank"} />}
 
     {tab === "accounts" && <>
       <View style={[s.card, { borderColor: t.line, backgroundColor: t.card }]}>
