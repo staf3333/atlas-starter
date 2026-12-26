@@ -1,7 +1,7 @@
 # Atlas mobile (iOS)
 
 Expo + React Native + TypeScript client for Atlas. It talks to the `/api/native/*` routes in `portal/web`
-using a device token, never Easy Auth cookies. Focus and Life are wired so far.
+using a device token, never Easy Auth cookies. Focus, Life and Drills are wired so far.
 
 ## Focus timer
 
@@ -42,6 +42,14 @@ The Life rules are the web app's own `portal/web/lib/life/*`, shared through Met
 validates and applies changes exactly as the server will. Changes apply to the screen immediately, wait in a queue
 (AsyncStorage, same key as the web app) and are sent in order. The server dedupes by `request_id`, so a retry is safe.
 A change the server would reject (for example, its task was deleted elsewhere) is shown instead of queued.
+
+## Drills
+
+Pick a category and a session size (10, 20 or all); cards come weakest-first, a missed card returns three cards later,
+and the summary shows first-try accuracy. The engine, stats and sync rules are the web app's own `portal/web/lib/drills/*`
+(`atlas-drills/*`). The deck is bundled from `lib/drills/deck.json` **at build time**, so deck edits need a new app
+build. Answers count immediately and are queued, in order, until the server accepts them; the server dedupes by
+`request_id`, so a retry never double-counts. Resetting stats stays in the web app.
 
 ## Simulator without the sign-in sheet
 

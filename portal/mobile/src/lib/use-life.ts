@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { randomUUID } from "expo-crypto";
 import { isStaleLifeSnapshot } from "atlas-life/sync";
 import type { LifeAction, LifeData, LifeFocusSummary, LifeOp } from "atlas-life/types";
 import { AuthError, isRejection } from "./api";
+import { drain } from "./drain";
+import { newId } from "./ids";
 import { loadLife, saveLifeOps } from "./life";
 import { makeOp, project, rejection } from "./life-engine";
 import { lifeStore } from "./life-store";
-import { enqueue, flush } from "./pending";
+import { enqueue } from "./pending";
 
-export const newId = (prefix: string) => `${prefix}-${randomUUID()}`;
+export { newId };
 
 /** Life data with optimistic, queued writes. `act` returns an error message, or null when the change was accepted. */
 export function useLife(onSignedOut: () => void) {
@@ -28,30 +29,24 @@ export function useLife(onSignedOut: () => void) {
   const setServerData = useCallback((data: LifeData) => { serverRef.current = data; setServer(data); }, []);
   const setQueue = useCallback(async (queue: LifeOp[]) => { pendingRef.current = queue; setPending(queue); await lifeStore.savePending(queue); }, []);
 
-  /** Sends queued ops in order. Only one flush runs at a time; ops added meanwhile are picked up by the loop. */
+  /** Sends queued ops in order. Only one drain runs at a time; ops added meanwhile are picked up by its loop. */
   const send = useCallback(async () => {
     if (busy.current) return;
     busy.current = true;
     try {
-      while (pendingRef.current.length > 0) {
-        let signedOut = false;
-        const snapshot = pendingRef.current;
-        const outcome = await flush(snapshot, async batch => {
-          try { return await saveLifeOps(batch); }
-          catch (error) { signedOut ||= error instanceof AuthError; throw error; }
-        }, isRejection);
-        if (outcome.last) {
-          setServerData(outcome.last.data);
-          confirmed.current = { updatedAt: outcome.last.data.updated_at, receipts: outcome.last.data.receipts };
+      const result = await drain({
+        read: () => pendingRef.current,
+        write: setQueue,
+        send: saveLifeOps,
+        rejected: isRejection,
+        onResult: last => {
+          setServerData(last.data);
+          confirmed.current = { updatedAt: last.data.updated_at, receipts: last.data.receipts };
           setOffline(false);
         }
-        // Ops added while this flush was in flight stay queued; only the ones from the snapshot that went out leave.
-        const left = new Set(outcome.pending.map(op => op.request_id));
-        const sent = new Set(snapshot.filter(op => !left.has(op.request_id)).map(op => op.request_id));
-        await setQueue(pendingRef.current.filter(op => !sent.has(op.request_id)));
-        if (signedOut) return onSignedOutRef.current();
-        if (outcome.pending.length > 0) return void setOffline(true);
-      }
+      });
+      if (result.signedOut) onSignedOutRef.current();
+      else if (result.stalled) setOffline(true);
     } finally {
       busy.current = false;
     }

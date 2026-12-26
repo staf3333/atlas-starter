@@ -14,6 +14,9 @@
       ],
       "atlas-life/*": [
         "../web/lib/life/*"
+      ],
+      "atlas-drills/*": [
+        "../web/lib/drills/*"
       ]
     },
     "types": [

@@ -82,3 +82,35 @@ test("the queue keeps order, dedupes, and drops only batches the server will nev
   const kept = await flush(q, async () => { throw new HttpError(503); }, isRejection);
   assert.deepEqual([kept.pending.length, kept.dropped], [2, 0]);
 });
+
+test("drain keeps an op added mid-send and sends it on the next pass", async () => {
+  const { drain } = await import("../src/lib/drain");
+  const mk = (rid: string): LifeOp => makeOp({ action: "delete_task", id: `task-${rid}` }, rid);
+  let queue = [mk("req-one")];
+  const sentBatches: string[][] = [];
+  const result = await drain({
+    read: () => queue,
+    write: async ops => { queue = ops; },
+    send: async batch => {
+      sentBatches.push(batch.map(o => o.request_id));
+      if (sentBatches.length === 1) queue = [...queue, mk("req-two")]; // the user acts while the first send is in flight
+      return batch.length;
+    },
+    onResult: () => undefined
+  });
+  assert.deepEqual(sentBatches, [["req-one"], ["req-two"]]);
+  assert.deepEqual(queue, []);
+  assert.deepEqual(result, { stalled: false, signedOut: false });
+});
+
+test("drain stops on failure, keeps the failed ops, and reports a 401 as signed out", async () => {
+  const { drain } = await import("../src/lib/drain");
+  const { AuthError } = await import("../src/lib/http-errors");
+  const mk = (rid: string): LifeOp => makeOp({ action: "delete_task", id: `task-${rid}` }, rid);
+  let queue = [mk("req-one"), mk("req-two")];
+  const base = { read: () => queue, write: async (ops: LifeOp[]) => { queue = ops; }, onResult: () => undefined };
+  const offline = await drain({ ...base, send: async () => { throw new HttpError(503); } });
+  assert.deepEqual([offline, queue.length], [{ stalled: true, signedOut: false }, 2]);
+  const out = await drain({ ...base, send: async () => { throw new AuthError("no"); } });
+  assert.deepEqual([out, queue.length], [{ stalled: true, signedOut: true }, 2]);
+});
