@@ -17,7 +17,14 @@ Four tabs: **Home · Drills · Life · Account**.
 - "Clear cached data" removes only saved copies of server data. Unsent changes, the timer and preferences are listed in
   `src/lib/storage-keys.ts` as protected and are never touched.
 
-The Home screen is currently a plain list of workspaces; the Today view and cards replace it next.
+**Home** answers "what now?" and "how are things?". From the top: a **Now** card (the shared timer with Start/Pause and today's focus
+minutes), a sync strip that appears only when offline or changes are unsent, the day's Life actions (**Top 3**, **roots** to water,
+**tasks due today**, a **quick task** bar, shared with Life through the same store, so a change in one shows in the other), and a card
+for each workspace with a few facts (Focus: streak and sprint; Life: leaves, roots watered, last review; Drills: progress and
+accuracy; Learn: up next and the queue; Finance: spending against its target, net worth, transactions to review). Each card loads on its
+own and shows "Unavailable" by itself if its workspace can't be read. The Finance card carries raw numbers and formats them through
+the Hide setting, and its pace bar hides with the amounts. Pull down to refresh everything. What each card says is computed in
+`src/lib/home.ts`.
 
 ## Data stores
 

@@ -9,7 +9,7 @@ import { ensurePermission, permissionStatus } from "@/lib/notify";
 import { usePrivacy } from "@/lib/privacy";
 import { useSession } from "@/lib/session";
 import { tokenStore } from "@/lib/token-store";
-import { useDrillsStore, useFinanceStore, useFocusStore, useLearnStore, useLifeStore } from "@/stores";
+import { useSync } from "@/stores/use-sync";
 import { space, usePreference, useTheme } from "@/theme";
 import { THEMES, type ThemePreference } from "@/theme/preference";
 
@@ -33,22 +33,19 @@ export default function Account() {
   const { preference, setPreference } = usePreference();
   const { hidden, toggle } = usePrivacy();
   const { signIn, signedOut, note } = useSession();
-  const focus = useFocusStore(), life = useLifeStore(), drills = useDrillsStore(), learn = useLearnStore(), finance = useFinanceStore();
+  const { pending, syncing, refreshAll: refreshEverything } = useSync();
 
   const [expires, setExpires] = useState<number | null>(null);
   const [alerts, setAlerts] = useState<"granted" | "denied" | "undetermined" | null>(null);
-  const [syncing, setSyncing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => { void tokenStore.expiresAt().then(setExpires); void permissionStatus().then(setAlerts).catch(() => setAlerts(null)); }, []);
 
-  const pending = focus.timer.waiting + life.waiting + drills.waiting + learn.waiting;
   const refreshAll = useCallback(async () => {
-    setSyncing(true); setMessage(null);
-    await Promise.allSettled([focus.refresh(), life.refresh(), drills.refresh(), learn.refresh(), finance.refresh()]);
-    setSyncing(false);
+    setMessage(null);
+    await refreshEverything();
     setMessage("Everything refreshed.");
-  }, [focus, life, drills, learn, finance]);
+  }, [refreshEverything]);
 
   const confirmClear = () => Alert.alert("Clear cached data?", "Saved copies of your data are removed and fetched again. Changes that haven't synced yet are kept.", [
     { text: "Cancel", style: "cancel" },

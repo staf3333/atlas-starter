@@ -4,6 +4,7 @@ import { Text, TextInput } from "@/components/text";
 import { useLocalSearchParams } from "expo-router";
 import { dateLabel, dateTimeLabel, monthLabel } from "atlas-finance/format";
 import { BarRow, Sparkline } from "@/components/charts";
+import { HideToggle } from "@/components/hide-toggle";
 import { Button, Card, Chip, Eyebrow, Headline, Meter, Notice, Num, Screen, ScreenHeader, Section, TabStrip } from "@/components/ui";
 import { categoryRows, initialMonth, limitGroups, monthsOf, netWorthTrend, paceFor, recentSpending, rowMerchant, rowNeedsReview, shiftMonth, transactionGroups, type Filter } from "@/lib/finance-view";
 import { usePrivacy } from "@/lib/privacy";
@@ -48,17 +49,10 @@ export default function Finance() {
   const months = useMemo(() => (data ? monthsOf(data) : []), [data]);
   const current = month ?? (data ? initialMonth(data) : "");
 
-  const hideButton = (
-    <Pressable accessibilityRole="button" accessibilityLabel={hidden ? "Show amounts" : "Hide amounts"} onPress={toggle}
-      style={[s.eye, { backgroundColor: hidden ? t.signalSoft : t.surfaceInput, borderColor: hidden ? t.signalBorder : t.border }]}>
-      <Text style={{ color: hidden ? t.accent : t.inkSecondary, fontSize: 12, fontWeight: "600" }}>{hidden ? "Hidden" : "Hide"}</Text>
-    </Pressable>
-  );
-
   const shell = (body: React.ReactNode) => (
     <View style={{ flex: 1, backgroundColor: t.canvas }}>
       <Screen refreshControl={<RefreshControl refreshing={refreshing} tintColor={t.accent} onRefresh={async () => { setRefreshing(true); await refresh(); setRefreshing(false); }} />}>
-        <ScreenHeader title="Finance" right={hideButton} back />
+        <ScreenHeader title="Finance" right={<HideToggle />} back />
         {body}
       </Screen>
       {covered && <View style={[StyleSheet.absoluteFill, { backgroundColor: t.canvas }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />}
