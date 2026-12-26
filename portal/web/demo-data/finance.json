@@ -1,0 +1,2471 @@
+{
+  "version": 2,
+  "generated_at": "2026-12-26T18:00:00+00:00",
+  "oldest_fetch": "2026-12-26T18:00:00+00:00",
+  "failed_connections": 0,
+  "connection_count": 3,
+  "manual_accounts": 0,
+  "data": {
+    "generated_at": "2026-12-26T18:00:00+00:00",
+    "snapshot": {
+      "date": "2026-12-26",
+      "assets": [
+        {
+          "provider": "Riverbank",
+          "account": "Checking",
+          "value_cents": 920000,
+          "note": "Demo account",
+          "bucket": "Bank / payment-app cash"
+        },
+        {
+          "provider": "Riverbank",
+          "account": "High-Yield Savings",
+          "value_cents": 2200000,
+          "note": "Emergency reserve \u00b7 4.2% APY",
+          "bucket": "Bank / payment-app cash"
+        },
+        {
+          "provider": "Summit Brokerage",
+          "account": "Index Portfolio",
+          "value_cents": 5700000,
+          "note": "Broad index ETFs",
+          "bucket": "Taxable investing"
+        }
+      ],
+      "liabilities": [
+        {
+          "provider": "Crest Card",
+          "account": "Everyday Rewards",
+          "value_cents": 320000,
+          "note": "Auto-pay statement balance",
+          "kind": "Credit cards"
+        }
+      ],
+      "holdings": [
+        {
+          "account": "Summit Brokerage",
+          "symbol": "VTI",
+          "value_cents": 4200000,
+          "quantity": "150",
+          "basis_cents": 3500000,
+          "asset_type": "etf"
+        },
+        {
+          "account": "Summit Brokerage",
+          "symbol": "VXUS",
+          "value_cents": 1500000,
+          "quantity": "240",
+          "basis_cents": 1350000,
+          "asset_type": "etf"
+        }
+      ],
+      "assets_cents": 8820000,
+      "liabilities_cents": 320000,
+      "net_worth_cents": 8500000,
+      "cash_before_bills_cents": 3120000,
+      "retirement_cents": 0,
+      "taxable_cents": 5700000,
+      "taxable_cash_cents": 0,
+      "card_balances_cents": 320000,
+      "student_loans_cents": 0,
+      "concentration_percent": 0,
+      "concentration_names": [],
+      "buckets": [
+        {
+          "name": "Bank / payment-app cash",
+          "value_cents": 3120000
+        },
+        {
+          "name": "Taxable investing",
+          "value_cents": 5700000
+        }
+      ],
+      "unvalued_rows": [],
+      "scope_signature": "demo-starter-v1",
+      "balance_basis": "Demo snapshot (local preview)",
+      "synced_cash": {
+        "cents": 3120000,
+        "accounts": [
+          "Riverbank Checking",
+          "Riverbank High-Yield Savings"
+        ],
+        "excluded_manual_cents": 0,
+        "excluded_manual_accounts": []
+      },
+      "reconciled_concentration": null
+    },
+    "history": [
+      {
+        "date": "2026-07-31",
+        "net_worth_cents": 7420000,
+        "scope_signature": "demo-starter-v1"
+      },
+      {
+        "date": "2026-08-31",
+        "net_worth_cents": 7650000,
+        "scope_signature": "demo-starter-v1"
+      },
+      {
+        "date": "2026-09-30",
+        "net_worth_cents": 7880000,
+        "scope_signature": "demo-starter-v1"
+      },
+      {
+        "date": "2026-10-31",
+        "net_worth_cents": 8110000,
+        "scope_signature": "demo-starter-v1"
+      },
+      {
+        "date": "2026-11-30",
+        "net_worth_cents": 8320000,
+        "scope_signature": "demo-starter-v1"
+      },
+      {
+        "date": "2026-12-26",
+        "net_worth_cents": 8500000,
+        "scope_signature": "demo-starter-v1"
+      }
+    ],
+    "profile": {
+      "goal_cents": 25000000,
+      "goal_status": "On track \u00b7 demo target",
+      "current_age": 29,
+      "target_age": 45,
+      "horizon_years": 16,
+      "annual_base_cents": 12000000,
+      "net_check_cents": 345000,
+      "monthly_cash_cents": 690000,
+      "deferral_limit_cents": 2350000,
+      "deferral_limit_year": 2026,
+      "planning_inputs": [
+        {
+          "input": "Emergency reserve target",
+          "Value": "$18,000",
+          "Status": "Funded"
+        },
+        {
+          "input": "Monthly investing target",
+          "Value": "$2,000 / mo",
+          "Status": "Active"
+        },
+        {
+          "input": "Annual travel allowance",
+          "Value": "$3,600 / yr",
+          "Status": "Funded"
+        }
+      ],
+      "confirmed_behavior": "Demo dataset showing steady monthly savings and broad index ETF investing.",
+      "projection_inputs_needed": "Connect Plaid or edit your personal profile inputs when self-hosting.",
+      "retirement_election_note": "10% pre-tax 401(k) + 4% employer match (demo).",
+      "travel": {
+        "annual_cents": 360000,
+        "home_cents": 120000,
+        "other_cents": 240000,
+        "funded_cash_cents": 220000,
+        "monthly_equivalent_cents": 30000,
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "funding_source": "Riverbank High-Yield Savings",
+        "status": "Active"
+      }
+    },
+    "payroll": {
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-15",
+      "advice_date": "2026-12-15",
+      "checks_per_year": 24,
+      "base_salary": {
+        "current_cents": 500000,
+        "ytd_cents": 11500000,
+        "annualized_current_rate_cents": 12000000
+      },
+      "gross_earnings": {
+        "current_cents": 500000,
+        "ytd_cents": 11500000
+      },
+      "net_pay": {
+        "current_cents": 345000,
+        "ytd_cents": 7935000
+      },
+      "taxes": {
+        "current_cents": 105000,
+        "ytd_cents": 2415000
+      },
+      "retirement": {
+        "current_cents": 50000,
+        "ytd_cents": 1150000
+      },
+      "pretax_401k": {
+        "current_cents": 50000,
+        "ytd_cents": 1150000
+      },
+      "aftertax_401k_label": {
+        "current_cents": 0,
+        "ytd_cents": 0
+      },
+      "employee_hsa": {
+        "current_cents": 0,
+        "ytd_cents": 0
+      },
+      "espp_contributions": {
+        "current_cents": 0,
+        "ytd_cents": 0
+      },
+      "employer_401k_match": {
+        "current_cents": 20000,
+        "ytd_cents": 460000
+      },
+      "employer_hsa_ytd_cents": 0,
+      "employee_payroll_allocations_current_cents": 50000,
+      "regular_monthly_cash_equivalent_cents": 690000,
+      "check_segments": [
+        {
+          "name": "Net take-home",
+          "value_cents": 345000
+        },
+        {
+          "name": "Taxes",
+          "value_cents": 105000
+        },
+        {
+          "name": "401(k)",
+          "value_cents": 50000
+        }
+      ],
+      "limits_and_caveats": [
+        "Fictional semi-monthly payroll breakdown for local preview."
+      ]
+    },
+    "stock": null,
+    "transactions": [
+      {
+        "id": "tx-dec-01",
+        "date": "2026-12-01",
+        "provider": "Riverbank",
+        "account": "Checking",
+        "amount_cents": -210000,
+        "description": "OAKRIDGE APARTMENTS RENT",
+        "kind": "expense",
+        "category": "Housing",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-02",
+        "date": "2026-12-02",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -720,
+        "description": "CEDAR STREET COFFEE ROASTERS",
+        "kind": "expense",
+        "category": "Dining",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-03",
+        "date": "2026-12-04",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -11840,
+        "description": "HARBOR MARKET GROCERY",
+        "kind": "expense",
+        "category": "Groceries",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-04",
+        "date": "2026-12-05",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -6500,
+        "description": "METRO TRANSIT PASS",
+        "kind": "expense",
+        "category": "Transport",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-05",
+        "date": "2026-12-07",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -8900,
+        "description": "BOULDER HOUSE CLIMBING GYM",
+        "kind": "expense",
+        "category": "Fitness",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-06",
+        "date": "2026-12-09",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -4850,
+        "description": "PINE & OLIVE BISTRO",
+        "kind": "expense",
+        "category": "Dining",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-07",
+        "date": "2026-12-11",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -6499,
+        "description": "FIBERNET HOME INTERNET",
+        "kind": "expense",
+        "category": "Utilities",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-08",
+        "date": "2026-12-13",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -10420,
+        "description": "HARBOR MARKET GROCERY",
+        "kind": "expense",
+        "category": "Groceries",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-09",
+        "date": "2026-12-15",
+        "provider": "Riverbank",
+        "account": "Checking",
+        "amount_cents": 345000,
+        "description": "NORTHSTAR SYSTEMS PAYROLL",
+        "kind": "income",
+        "category": "Payroll take-home",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-10",
+        "date": "2026-12-16",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -3400,
+        "description": "CLOUDCRAFT HOSTING",
+        "kind": "expense",
+        "category": "Subscriptions",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-11",
+        "date": "2026-12-18",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -5230,
+        "description": "LANTERN NOODLE BAR",
+        "kind": "expense",
+        "category": "Dining",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-12",
+        "date": "2026-12-20",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -9680,
+        "description": "GREENLEAF GROCERS",
+        "kind": "expense",
+        "category": "Groceries",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-13",
+        "date": "2026-12-22",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -4200,
+        "description": "PAGEWORK BOOKSHOP",
+        "kind": "expense",
+        "category": "Shopping",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-14",
+        "date": "2026-12-23",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -6800,
+        "description": "SUMMIT HARDWARE & SUPPLY",
+        "kind": "unknown_outflow",
+        "category": "Unclassified purchases",
+        "status": "posted",
+        "confidence": "inferred",
+        "review_reason": "Needs category",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-dec-15",
+        "date": "2026-12-24",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -2950,
+        "description": "RIVERSIDE BAKERY & CAFE",
+        "kind": "unknown_outflow",
+        "category": "Unclassified purchases",
+        "status": "posted",
+        "confidence": "inferred",
+        "review_reason": "Needs category",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-01",
+        "date": "2026-11-01",
+        "provider": "Riverbank",
+        "account": "Checking",
+        "amount_cents": -210000,
+        "description": "OAKRIDGE APARTMENTS RENT",
+        "kind": "expense",
+        "category": "Housing",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-02",
+        "date": "2026-11-04",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -14200,
+        "description": "HARBOR MARKET GROCERY",
+        "kind": "expense",
+        "category": "Groceries",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-03",
+        "date": "2026-11-07",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -8900,
+        "description": "BOULDER HOUSE CLIMBING GYM",
+        "kind": "expense",
+        "category": "Fitness",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-04",
+        "date": "2026-11-10",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -18500,
+        "description": "COASTLINE RAIL TICKETS",
+        "kind": "expense",
+        "category": "Travel",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-05",
+        "date": "2026-11-12",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -6499,
+        "description": "FIBERNET HOME INTERNET",
+        "kind": "expense",
+        "category": "Utilities",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-06",
+        "date": "2026-11-15",
+        "provider": "Riverbank",
+        "account": "Checking",
+        "amount_cents": 345000,
+        "description": "NORTHSTAR SYSTEMS PAYROLL",
+        "kind": "income",
+        "category": "Payroll take-home",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-07",
+        "date": "2026-11-18",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -12400,
+        "description": "PINE & OLIVE BISTRO",
+        "kind": "expense",
+        "category": "Dining",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-08",
+        "date": "2026-11-22",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -16800,
+        "description": "GREENLEAF GROCERS",
+        "kind": "expense",
+        "category": "Groceries",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-09",
+        "date": "2026-11-26",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -9500,
+        "description": "METRO TRANSIT & RIDESHARE",
+        "kind": "expense",
+        "category": "Transport",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-nov-10",
+        "date": "2026-11-30",
+        "provider": "Riverbank",
+        "account": "Checking",
+        "amount_cents": 345000,
+        "description": "NORTHSTAR SYSTEMS PAYROLL",
+        "kind": "income",
+        "category": "Payroll take-home",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-oct-01",
+        "date": "2026-10-01",
+        "provider": "Riverbank",
+        "account": "Checking",
+        "amount_cents": -210000,
+        "description": "OAKRIDGE APARTMENTS RENT",
+        "kind": "expense",
+        "category": "Housing",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-oct-02",
+        "date": "2026-10-06",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -29500,
+        "description": "HARBOR MARKET GROCERY",
+        "kind": "expense",
+        "category": "Groceries",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-oct-03",
+        "date": "2026-10-10",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -8900,
+        "description": "BOULDER HOUSE CLIMBING GYM",
+        "kind": "expense",
+        "category": "Fitness",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-oct-04",
+        "date": "2026-10-12",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -6499,
+        "description": "FIBERNET HOME INTERNET",
+        "kind": "expense",
+        "category": "Utilities",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-oct-05",
+        "date": "2026-10-15",
+        "provider": "Riverbank",
+        "account": "Checking",
+        "amount_cents": 345000,
+        "description": "NORTHSTAR SYSTEMS PAYROLL",
+        "kind": "income",
+        "category": "Payroll take-home",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-oct-06",
+        "date": "2026-10-19",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -15600,
+        "description": "LANTERN NOODLE BAR",
+        "kind": "expense",
+        "category": "Dining",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-oct-07",
+        "date": "2026-10-24",
+        "provider": "Crest Card",
+        "account": "Everyday Rewards",
+        "amount_cents": -11200,
+        "description": "PAGEWORK BOOKSHOP",
+        "kind": "expense",
+        "category": "Shopping",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      },
+      {
+        "id": "tx-oct-08",
+        "date": "2026-10-30",
+        "provider": "Riverbank",
+        "account": "Checking",
+        "amount_cents": 345000,
+        "description": "NORTHSTAR SYSTEMS PAYROLL",
+        "kind": "income",
+        "category": "Payroll take-home",
+        "status": "posted",
+        "confidence": "provider",
+        "review_reason": "",
+        "duplicate_of": null,
+        "matched_to": null,
+        "principal_cents": null,
+        "interest_cents": null
+      }
+    ],
+    "consumption_kinds": [
+      "expense",
+      "refund",
+      "reward_credit"
+    ],
+    "bank_providers": [
+      "Riverbank"
+    ],
+    "review": {
+      "version": 1,
+      "categories": [
+        "Housing",
+        "Groceries",
+        "Dining",
+        "Transport",
+        "Utilities",
+        "Fitness",
+        "Subscriptions",
+        "Shopping",
+        "Travel",
+        "Unclassified purchases"
+      ],
+      "category_groups": [
+        {
+          "name": "Essentials",
+          "categories": [
+            "Housing",
+            "Groceries",
+            "Utilities",
+            "Transport"
+          ]
+        },
+        {
+          "name": "Lifestyle",
+          "categories": [
+            "Dining",
+            "Fitness",
+            "Subscriptions",
+            "Shopping",
+            "Travel"
+          ]
+        },
+        {
+          "name": "Review",
+          "categories": [
+            "Unclassified purchases"
+          ]
+        }
+      ],
+      "transactions": [
+        {
+          "id": "tx-dec-01",
+          "date": "2026-12-01",
+          "description": "OAKRIDGE APARTMENTS RENT",
+          "account": "Riverbank Checking",
+          "amount_cents": -210000,
+          "kind": "expense",
+          "category": "Housing",
+          "merchant": "out:OAKRIDGE APARTMENTS RENT",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-02",
+          "date": "2026-12-02",
+          "description": "CEDAR STREET COFFEE ROASTERS",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -720,
+          "kind": "expense",
+          "category": "Dining",
+          "merchant": "out:CEDAR STREET COFFEE ROASTERS",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-03",
+          "date": "2026-12-04",
+          "description": "HARBOR MARKET GROCERY",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -11840,
+          "kind": "expense",
+          "category": "Groceries",
+          "merchant": "out:HARBOR MARKET GROCERY",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-04",
+          "date": "2026-12-05",
+          "description": "METRO TRANSIT PASS",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -6500,
+          "kind": "expense",
+          "category": "Transport",
+          "merchant": "out:METRO TRANSIT PASS",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-05",
+          "date": "2026-12-07",
+          "description": "BOULDER HOUSE CLIMBING GYM",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -8900,
+          "kind": "expense",
+          "category": "Fitness",
+          "merchant": "out:BOULDER HOUSE CLIMBING GYM",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-06",
+          "date": "2026-12-09",
+          "description": "PINE & OLIVE BISTRO",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -4850,
+          "kind": "expense",
+          "category": "Dining",
+          "merchant": "out:PINE & OLIVE BISTRO",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-07",
+          "date": "2026-12-11",
+          "description": "FIBERNET HOME INTERNET",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -6499,
+          "kind": "expense",
+          "category": "Utilities",
+          "merchant": "out:FIBERNET HOME INTERNET",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-08",
+          "date": "2026-12-13",
+          "description": "HARBOR MARKET GROCERY",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -10420,
+          "kind": "expense",
+          "category": "Groceries",
+          "merchant": "out:HARBOR MARKET GROCERY",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-09",
+          "date": "2026-12-15",
+          "description": "NORTHSTAR SYSTEMS PAYROLL",
+          "account": "Riverbank Checking",
+          "amount_cents": 345000,
+          "kind": "income",
+          "category": "Payroll take-home",
+          "merchant": "in:NORTHSTAR SYSTEMS PAYROLL",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-10",
+          "date": "2026-12-16",
+          "description": "CLOUDCRAFT HOSTING",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -3400,
+          "kind": "expense",
+          "category": "Subscriptions",
+          "merchant": "out:CLOUDCRAFT HOSTING",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-11",
+          "date": "2026-12-18",
+          "description": "LANTERN NOODLE BAR",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -5230,
+          "kind": "expense",
+          "category": "Dining",
+          "merchant": "out:LANTERN NOODLE BAR",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-12",
+          "date": "2026-12-20",
+          "description": "GREENLEAF GROCERS",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -9680,
+          "kind": "expense",
+          "category": "Groceries",
+          "merchant": "out:GREENLEAF GROCERS",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-13",
+          "date": "2026-12-22",
+          "description": "PAGEWORK BOOKSHOP",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -4200,
+          "kind": "expense",
+          "category": "Shopping",
+          "merchant": "out:PAGEWORK BOOKSHOP",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-14",
+          "date": "2026-12-23",
+          "description": "SUMMIT HARDWARE & SUPPLY",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -6800,
+          "kind": "unknown_outflow",
+          "category": "Unclassified purchases",
+          "merchant": "out:SUMMIT HARDWARE & SUPPLY",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-dec-15",
+          "date": "2026-12-24",
+          "description": "RIVERSIDE BAKERY & CAFE",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -2950,
+          "kind": "unknown_outflow",
+          "category": "Unclassified purchases",
+          "merchant": "out:RIVERSIDE BAKERY & CAFE",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-01",
+          "date": "2026-11-01",
+          "description": "OAKRIDGE APARTMENTS RENT",
+          "account": "Riverbank Checking",
+          "amount_cents": -210000,
+          "kind": "expense",
+          "category": "Housing",
+          "merchant": "out:OAKRIDGE APARTMENTS RENT",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-02",
+          "date": "2026-11-04",
+          "description": "HARBOR MARKET GROCERY",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -14200,
+          "kind": "expense",
+          "category": "Groceries",
+          "merchant": "out:HARBOR MARKET GROCERY",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-03",
+          "date": "2026-11-07",
+          "description": "BOULDER HOUSE CLIMBING GYM",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -8900,
+          "kind": "expense",
+          "category": "Fitness",
+          "merchant": "out:BOULDER HOUSE CLIMBING GYM",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-04",
+          "date": "2026-11-10",
+          "description": "COASTLINE RAIL TICKETS",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -18500,
+          "kind": "expense",
+          "category": "Travel",
+          "merchant": "out:COASTLINE RAIL TICKETS",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-05",
+          "date": "2026-11-12",
+          "description": "FIBERNET HOME INTERNET",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -6499,
+          "kind": "expense",
+          "category": "Utilities",
+          "merchant": "out:FIBERNET HOME INTERNET",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-06",
+          "date": "2026-11-15",
+          "description": "NORTHSTAR SYSTEMS PAYROLL",
+          "account": "Riverbank Checking",
+          "amount_cents": 345000,
+          "kind": "income",
+          "category": "Payroll take-home",
+          "merchant": "in:NORTHSTAR SYSTEMS PAYROLL",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-07",
+          "date": "2026-11-18",
+          "description": "PINE & OLIVE BISTRO",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -12400,
+          "kind": "expense",
+          "category": "Dining",
+          "merchant": "out:PINE & OLIVE BISTRO",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-08",
+          "date": "2026-11-22",
+          "description": "GREENLEAF GROCERS",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -16800,
+          "kind": "expense",
+          "category": "Groceries",
+          "merchant": "out:GREENLEAF GROCERS",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-09",
+          "date": "2026-11-26",
+          "description": "METRO TRANSIT & RIDESHARE",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -9500,
+          "kind": "expense",
+          "category": "Transport",
+          "merchant": "out:METRO TRANSIT & RIDESHARE",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-nov-10",
+          "date": "2026-11-30",
+          "description": "NORTHSTAR SYSTEMS PAYROLL",
+          "account": "Riverbank Checking",
+          "amount_cents": 345000,
+          "kind": "income",
+          "category": "Payroll take-home",
+          "merchant": "in:NORTHSTAR SYSTEMS PAYROLL",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-oct-01",
+          "date": "2026-10-01",
+          "description": "OAKRIDGE APARTMENTS RENT",
+          "account": "Riverbank Checking",
+          "amount_cents": -210000,
+          "kind": "expense",
+          "category": "Housing",
+          "merchant": "out:OAKRIDGE APARTMENTS RENT",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-oct-02",
+          "date": "2026-10-06",
+          "description": "HARBOR MARKET GROCERY",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -29500,
+          "kind": "expense",
+          "category": "Groceries",
+          "merchant": "out:HARBOR MARKET GROCERY",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-oct-03",
+          "date": "2026-10-10",
+          "description": "BOULDER HOUSE CLIMBING GYM",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -8900,
+          "kind": "expense",
+          "category": "Fitness",
+          "merchant": "out:BOULDER HOUSE CLIMBING GYM",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-oct-04",
+          "date": "2026-10-12",
+          "description": "FIBERNET HOME INTERNET",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -6499,
+          "kind": "expense",
+          "category": "Utilities",
+          "merchant": "out:FIBERNET HOME INTERNET",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-oct-05",
+          "date": "2026-10-15",
+          "description": "NORTHSTAR SYSTEMS PAYROLL",
+          "account": "Riverbank Checking",
+          "amount_cents": 345000,
+          "kind": "income",
+          "category": "Payroll take-home",
+          "merchant": "in:NORTHSTAR SYSTEMS PAYROLL",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-oct-06",
+          "date": "2026-10-19",
+          "description": "LANTERN NOODLE BAR",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -15600,
+          "kind": "expense",
+          "category": "Dining",
+          "merchant": "out:LANTERN NOODLE BAR",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-oct-07",
+          "date": "2026-10-24",
+          "description": "PAGEWORK BOOKSHOP",
+          "account": "Crest Card Everyday Rewards",
+          "amount_cents": -11200,
+          "kind": "expense",
+          "category": "Shopping",
+          "merchant": "out:PAGEWORK BOOKSHOP",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        },
+        {
+          "id": "tx-oct-08",
+          "date": "2026-10-30",
+          "description": "NORTHSTAR SYSTEMS PAYROLL",
+          "account": "Riverbank Checking",
+          "amount_cents": 345000,
+          "kind": "income",
+          "category": "Payroll take-home",
+          "merchant": "in:NORTHSTAR SYSTEMS PAYROLL",
+          "editable": true,
+          "pending": false,
+          "edited": null
+        }
+      ],
+      "accounts": [
+        "Riverbank / Checking",
+        "Crest Card / Everyday Rewards"
+      ],
+      "activity": {}
+    },
+    "spending": {
+      "as_of": "2026-12-26",
+      "monthly": [
+        {
+          "month": "2026-10",
+          "partial": false,
+          "spending_cents": 281699,
+          "tentative_spending_cents": 0,
+          "payroll_cents": 690000,
+          "other_income_cents": 0,
+          "asset_funding_cents": 200000,
+          "debt_service_cents": 0,
+          "debt_principal_cents": null,
+          "debt_interest_cents": null,
+          "taxes_cents": 0,
+          "unknown_outflows_cents": 0,
+          "unknown_inflows_cents": 0,
+          "cash_withdrawals_cents": 0,
+          "bank_inflows_cents": 690000,
+          "bank_outflows_cents": 481699,
+          "bank_net_change_cents": 208301
+        },
+        {
+          "month": "2026-11",
+          "partial": false,
+          "spending_cents": 296799,
+          "tentative_spending_cents": 0,
+          "payroll_cents": 690000,
+          "other_income_cents": 0,
+          "asset_funding_cents": 200000,
+          "debt_service_cents": 0,
+          "debt_principal_cents": null,
+          "debt_interest_cents": null,
+          "taxes_cents": 0,
+          "unknown_outflows_cents": 0,
+          "unknown_inflows_cents": 0,
+          "cash_withdrawals_cents": 0,
+          "bank_inflows_cents": 690000,
+          "bank_outflows_cents": 496799,
+          "bank_net_change_cents": 193201
+        },
+        {
+          "month": "2026-12",
+          "partial": true,
+          "spending_cents": 282239,
+          "tentative_spending_cents": 9750,
+          "payroll_cents": 345000,
+          "other_income_cents": 0,
+          "asset_funding_cents": 150000,
+          "debt_service_cents": 0,
+          "debt_principal_cents": null,
+          "debt_interest_cents": null,
+          "taxes_cents": 0,
+          "unknown_outflows_cents": 9750,
+          "unknown_inflows_cents": 0,
+          "cash_withdrawals_cents": 0,
+          "bank_inflows_cents": 345000,
+          "bank_outflows_cents": 441989,
+          "bank_net_change_cents": -96989
+        }
+      ],
+      "review_groups": [
+        {
+          "kind": "unknown_outflow",
+          "merchant": "SUMMIT HARDWARE & SUPPLY",
+          "reason": "Needs category",
+          "records": [
+            "tx-dec-14"
+          ],
+          "count": 1,
+          "signed_amount_cents": -6800,
+          "first_date": "2026-12-23",
+          "last_date": "2026-12-23"
+        },
+        {
+          "kind": "unknown_outflow",
+          "merchant": "RIVERSIDE BAKERY & CAFE",
+          "reason": "Needs category",
+          "records": [
+            "tx-dec-15"
+          ],
+          "count": 1,
+          "signed_amount_cents": -2950,
+          "first_date": "2026-12-24",
+          "last_date": "2026-12-24"
+        }
+      ],
+      "limitations": [
+        "Local demo dataset \u2014 connect Plaid when self-hosting for live bank sync."
+      ],
+      "source_row_count": 33,
+      "excluded_activity_count": 0,
+      "mirrored_record_count": 0,
+      "recurring_candidates": [
+        {
+          "merchant": "OAKRIDGE APARTMENTS RENT",
+          "category": "Housing",
+          "amount_cents": 210000,
+          "transactions": 3,
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ]
+        },
+        {
+          "merchant": "BOULDER HOUSE CLIMBING GYM",
+          "category": "Fitness",
+          "amount_cents": 8900,
+          "transactions": 3,
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ]
+        },
+        {
+          "merchant": "FIBERNET HOME INTERNET",
+          "category": "Utilities",
+          "amount_cents": 6499,
+          "transactions": 3,
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ]
+        }
+      ]
+    },
+    "live": {
+      "enabled": true,
+      "last_success": "2026-12-26T18:00:00+00:00",
+      "manual_count": 0,
+      "source_count": 3,
+      "historical_date": "2026-12-26",
+      "warnings": [],
+      "coverage": [
+        {
+          "provider": "Riverbank",
+          "account": "Checking",
+          "basis": "Demo",
+          "fetched": "2026-12-26T18:00:00+00:00",
+          "stale": false,
+          "note": "Local demo data"
+        },
+        {
+          "provider": "Riverbank",
+          "account": "High-Yield Savings",
+          "basis": "Demo",
+          "fetched": "2026-12-26T18:00:00+00:00",
+          "stale": false,
+          "note": "Local demo data"
+        },
+        {
+          "provider": "Summit Brokerage",
+          "account": "Index Portfolio",
+          "basis": "Demo",
+          "fetched": "2026-12-26T18:00:00+00:00",
+          "stale": false,
+          "note": "Local demo data"
+        },
+        {
+          "provider": "Crest Card",
+          "account": "Everyday Rewards",
+          "basis": "Demo",
+          "fetched": "2026-12-26T18:00:00+00:00",
+          "stale": false,
+          "note": "Local demo data"
+        }
+      ],
+      "boundary": []
+    },
+    "plaid": [
+      {
+        "id": "demo-riverbank",
+        "environment": "demo",
+        "institution": "Riverbank (Demo)",
+        "products": [
+          "transactions"
+        ],
+        "last_success": "2026-12-26T18:00:00+00:00",
+        "last_attempt": "2026-12-26T18:00:00+00:00",
+        "error": null,
+        "transaction_status": "ok",
+        "accounts": [
+          {
+            "name": "Checking",
+            "type": "depository",
+            "subtype": "checking",
+            "currency": "USD",
+            "current": 9200,
+            "available": 9200,
+            "balance_as_of": "2026-12-26T18:00:00+00:00"
+          },
+          {
+            "name": "High-Yield Savings",
+            "type": "depository",
+            "subtype": "savings",
+            "currency": "USD",
+            "current": 22000,
+            "available": 22000,
+            "balance_as_of": "2026-12-26T18:00:00+00:00"
+          }
+        ],
+        "holdings": [],
+        "transaction_count": 8,
+        "transactions": [],
+        "investment_count": 0,
+        "investments": [],
+        "investment_start": null
+      },
+      {
+        "id": "demo-summit",
+        "environment": "demo",
+        "institution": "Summit Brokerage (Demo)",
+        "products": [
+          "investments"
+        ],
+        "last_success": "2026-12-26T18:00:00+00:00",
+        "last_attempt": "2026-12-26T18:00:00+00:00",
+        "error": null,
+        "transaction_status": "not_requested",
+        "accounts": [
+          {
+            "name": "Index Portfolio",
+            "type": "investment",
+            "subtype": "brokerage",
+            "currency": "USD",
+            "current": 57000,
+            "available": null,
+            "balance_as_of": "2026-12-26T18:00:00+00:00"
+          }
+        ],
+        "holdings": [
+          {
+            "account": "Index Portfolio",
+            "name": "VTI",
+            "quantity": 150,
+            "value": 42000,
+            "currency": "USD",
+            "price_as_of": "2026-12-26T18:00:00+00:00"
+          },
+          {
+            "account": "Index Portfolio",
+            "name": "VXUS",
+            "quantity": 240,
+            "value": 15000,
+            "currency": "USD",
+            "price_as_of": "2026-12-26T18:00:00+00:00"
+          }
+        ],
+        "transaction_count": 0,
+        "transactions": [],
+        "investment_count": 2,
+        "investments": [],
+        "investment_start": "2026-01-01"
+      },
+      {
+        "id": "demo-crest",
+        "environment": "demo",
+        "institution": "Crest Card (Demo)",
+        "products": [
+          "transactions"
+        ],
+        "last_success": "2026-12-26T18:00:00+00:00",
+        "last_attempt": "2026-12-26T18:00:00+00:00",
+        "error": null,
+        "transaction_status": "ok",
+        "accounts": [
+          {
+            "name": "Everyday Rewards",
+            "type": "credit",
+            "subtype": "credit card",
+            "currency": "USD",
+            "current": 3200,
+            "available": 11800,
+            "balance_as_of": "2026-12-26T18:00:00+00:00"
+          }
+        ],
+        "holdings": [],
+        "transaction_count": 25,
+        "transactions": [],
+        "investment_count": 0,
+        "investments": [],
+        "investment_start": null
+      }
+    ],
+    "control_center": {
+      "view_date": "2026-12-26",
+      "planning_date": "2026-12-26",
+      "readiness": {
+        "inputs": {
+          "Cash held": 3120000,
+          "Non-travel bills": 320000,
+          "Additional tax holdback": 0,
+          "Emergency reserve target": 1800000,
+          "Earmarked travel cash": 220000,
+          "Unpaid travel bookings": 0
+        },
+        "missing": [],
+        "travel_holdback_cents": 220000,
+        "headroom_cents": 780000
+      },
+      "travel": {
+        "spent_cents": 18500,
+        "booked_cents": 0,
+        "funded_cash_cents": 220000,
+        "remaining_allowance_cents": 341500,
+        "uncommitted_cash_cents": 220000,
+        "period_status": "Active allowance"
+      },
+      "bills": [
+        {
+          "date": "2027-01-01",
+          "label": "Oakridge Apartments Rent",
+          "value_cents": 210000,
+          "observed": "2026-12-01",
+          "note": "Monthly recurring",
+          "status": "planned"
+        },
+        {
+          "date": "2027-01-05",
+          "label": "Crest Card Statement Auto-Pay",
+          "value_cents": 320000,
+          "observed": "2026-12-26",
+          "note": "Current balance",
+          "status": "planned"
+        },
+        {
+          "date": "2027-01-11",
+          "label": "Fibernet Home Internet",
+          "value_cents": 6499,
+          "observed": "2026-12-11",
+          "note": "Monthly recurring",
+          "status": "planned"
+        }
+      ],
+      "stock_events": [],
+      "listed_bill_total_cents": 536499
+    },
+    "investment_flows": {
+      "spending_average_cents": 289249,
+      "spending_period": "Oct\u2013Nov 2026 closed average",
+      "components": [
+        {
+          "name": "401(k) employee",
+          "value_cents": 100000,
+          "period": "Monthly",
+          "color": "#4f8ef7",
+          "kind": "retirement"
+        },
+        {
+          "name": "401(k) employer match",
+          "value_cents": 40000,
+          "period": "Monthly",
+          "color": "#3fb98a",
+          "kind": "match"
+        },
+        {
+          "name": "Taxable index ETFs",
+          "value_cents": 200000,
+          "period": "Monthly",
+          "color": "#e5a646",
+          "kind": "taxable"
+        }
+      ],
+      "comparison_total_cents": 340000,
+      "long_term_monthly_cents": 340000,
+      "retained_investing_cents": 200000,
+      "ytd_channels": [
+        {
+          "name": "401(k) contributions",
+          "value_cents": 1150000
+        },
+        {
+          "name": "Employer 401(k) match",
+          "value_cents": 460000
+        },
+        {
+          "name": "Summit Brokerage VTI/VXUS",
+          "value_cents": 2200000
+        }
+      ],
+      "ytd_date": "2026-12-26",
+      "rsu_outlook": null
+    },
+    "liquidity_groups": [
+      {
+        "name": "Liquid bank cash",
+        "value_cents": 3120000,
+        "note": "Checking + High-Yield Savings",
+        "level": "high"
+      },
+      {
+        "name": "Taxable index ETFs",
+        "value_cents": 5700000,
+        "note": "VTI + VXUS at Summit Brokerage",
+        "level": "medium"
+      },
+      {
+        "name": "Short-term card debt",
+        "value_cents": -320000,
+        "note": "Auto-paid monthly",
+        "level": "liability"
+      }
+    ],
+    "scenario_model": {
+      "enabled": true,
+      "investment_base_cents": 5700000,
+      "fixed_other_net_assets_cents": 2800000,
+      "max_years": 15,
+      "assumptions": [
+        "Starts from $57,000 invested assets + $28,000 net cash reserve (demo).",
+        "Compounded monthly; adjust monthly contribution slider to model savings rates."
+      ],
+      "series": [
+        {
+          "return_percent": 4,
+          "points": [
+            {
+              "year": 0,
+              "baseline_cents": 5700000,
+              "monthly_contribution_factor": 0.0
+            },
+            {
+              "year": 1,
+              "baseline_cents": 5928000,
+              "monthly_contribution_factor": 12.22
+            },
+            {
+              "year": 2,
+              "baseline_cents": 6165120,
+              "monthly_contribution_factor": 24.94
+            },
+            {
+              "year": 3,
+              "baseline_cents": 6411725,
+              "monthly_contribution_factor": 38.18
+            },
+            {
+              "year": 4,
+              "baseline_cents": 6668194,
+              "monthly_contribution_factor": 51.96
+            },
+            {
+              "year": 5,
+              "baseline_cents": 6934922,
+              "monthly_contribution_factor": 66.3
+            },
+            {
+              "year": 6,
+              "baseline_cents": 7212318,
+              "monthly_contribution_factor": 81.22
+            },
+            {
+              "year": 7,
+              "baseline_cents": 7500811,
+              "monthly_contribution_factor": 96.75
+            },
+            {
+              "year": 8,
+              "baseline_cents": 7800844,
+              "monthly_contribution_factor": 112.92
+            },
+            {
+              "year": 9,
+              "baseline_cents": 8112877,
+              "monthly_contribution_factor": 129.74
+            },
+            {
+              "year": 10,
+              "baseline_cents": 8437392,
+              "monthly_contribution_factor": 147.25
+            },
+            {
+              "year": 11,
+              "baseline_cents": 8774888,
+              "monthly_contribution_factor": 165.47
+            },
+            {
+              "year": 12,
+              "baseline_cents": 9125884,
+              "monthly_contribution_factor": 184.44
+            },
+            {
+              "year": 13,
+              "baseline_cents": 9490919,
+              "monthly_contribution_factor": 204.17
+            },
+            {
+              "year": 14,
+              "baseline_cents": 9870556,
+              "monthly_contribution_factor": 224.71
+            },
+            {
+              "year": 15,
+              "baseline_cents": 10265378,
+              "monthly_contribution_factor": 246.09
+            }
+          ]
+        },
+        {
+          "return_percent": 7,
+          "points": [
+            {
+              "year": 0,
+              "baseline_cents": 5700000,
+              "monthly_contribution_factor": 0.0
+            },
+            {
+              "year": 1,
+              "baseline_cents": 6099000,
+              "monthly_contribution_factor": 12.39
+            },
+            {
+              "year": 2,
+              "baseline_cents": 6525930,
+              "monthly_contribution_factor": 25.68
+            },
+            {
+              "year": 3,
+              "baseline_cents": 6982745,
+              "monthly_contribution_factor": 39.93
+            },
+            {
+              "year": 4,
+              "baseline_cents": 7471537,
+              "monthly_contribution_factor": 55.21
+            },
+            {
+              "year": 5,
+              "baseline_cents": 7994545,
+              "monthly_contribution_factor": 71.59
+            },
+            {
+              "year": 6,
+              "baseline_cents": 8554163,
+              "monthly_contribution_factor": 89.16
+            },
+            {
+              "year": 7,
+              "baseline_cents": 9152954,
+              "monthly_contribution_factor": 108.0
+            },
+            {
+              "year": 8,
+              "baseline_cents": 9793661,
+              "monthly_contribution_factor": 128.2
+            },
+            {
+              "year": 9,
+              "baseline_cents": 10479218,
+              "monthly_contribution_factor": 149.86
+            },
+            {
+              "year": 10,
+              "baseline_cents": 11212763,
+              "monthly_contribution_factor": 173.08
+            },
+            {
+              "year": 11,
+              "baseline_cents": 11997656,
+              "monthly_contribution_factor": 197.99
+            },
+            {
+              "year": 12,
+              "baseline_cents": 12837492,
+              "monthly_contribution_factor": 224.69
+            },
+            {
+              "year": 13,
+              "baseline_cents": 13736117,
+              "monthly_contribution_factor": 253.33
+            },
+            {
+              "year": 14,
+              "baseline_cents": 14697645,
+              "monthly_contribution_factor": 284.04
+            },
+            {
+              "year": 15,
+              "baseline_cents": 15726480,
+              "monthly_contribution_factor": 316.96
+            }
+          ]
+        },
+        {
+          "return_percent": 9,
+          "points": [
+            {
+              "year": 0,
+              "baseline_cents": 5700000,
+              "monthly_contribution_factor": 0.0
+            },
+            {
+              "year": 1,
+              "baseline_cents": 6213000,
+              "monthly_contribution_factor": 12.51
+            },
+            {
+              "year": 2,
+              "baseline_cents": 6772170,
+              "monthly_contribution_factor": 26.19
+            },
+            {
+              "year": 3,
+              "baseline_cents": 7381665,
+              "monthly_contribution_factor": 41.15
+            },
+            {
+              "year": 4,
+              "baseline_cents": 8046015,
+              "monthly_contribution_factor": 57.52
+            },
+            {
+              "year": 5,
+              "baseline_cents": 8770157,
+              "monthly_contribution_factor": 75.42
+            },
+            {
+              "year": 6,
+              "baseline_cents": 9559471,
+              "monthly_contribution_factor": 95.01
+            },
+            {
+              "year": 7,
+              "baseline_cents": 10419823,
+              "monthly_contribution_factor": 116.43
+            },
+            {
+              "year": 8,
+              "baseline_cents": 11357607,
+              "monthly_contribution_factor": 139.86
+            },
+            {
+              "year": 9,
+              "baseline_cents": 12379792,
+              "monthly_contribution_factor": 165.48
+            },
+            {
+              "year": 10,
+              "baseline_cents": 13493973,
+              "monthly_contribution_factor": 193.51
+            },
+            {
+              "year": 11,
+              "baseline_cents": 14708431,
+              "monthly_contribution_factor": 224.17
+            },
+            {
+              "year": 12,
+              "baseline_cents": 16032189,
+              "monthly_contribution_factor": 257.71
+            },
+            {
+              "year": 13,
+              "baseline_cents": 17475086,
+              "monthly_contribution_factor": 294.39
+            },
+            {
+              "year": 14,
+              "baseline_cents": 19047844,
+              "monthly_contribution_factor": 334.52
+            },
+            {
+              "year": 15,
+              "baseline_cents": 20762150,
+              "monthly_contribution_factor": 378.41
+            }
+          ]
+        }
+      ]
+    },
+    "history_flows": {
+      "as_of": "2026-12-26",
+      "coverage": [
+        "Riverbank Checking (Demo)",
+        "Crest Card Everyday Rewards (Demo)"
+      ],
+      "periods": {
+        "2026_matched": {
+          "year": 2026,
+          "end": "2026-12-26",
+          "months": [
+            {
+              "month": "2026-10",
+              "spending": 281699,
+              "partial": false,
+              "payroll_cash": 690000,
+              "asset_receipts": 0,
+              "debt_service": 0
+            },
+            {
+              "month": "2026-11",
+              "spending": 296799,
+              "partial": false,
+              "payroll_cash": 690000,
+              "asset_receipts": 0,
+              "debt_service": 0
+            },
+            {
+              "month": "2026-12",
+              "spending": 282239,
+              "partial": true,
+              "payroll_cash": 345000,
+              "asset_receipts": 0,
+              "debt_service": 0
+            }
+          ],
+          "totals_cents": {
+            "spending": 860737,
+            "card_spending": 230737,
+            "direct_spending": 630000,
+            "app_spending": 0,
+            "payroll_cash": 1725000,
+            "other_income": 0,
+            "asset_receipts": 0,
+            "unknown_receipts": 0,
+            "bank_inflows": 1725000,
+            "bank_outflows": 1410737,
+            "card_settlement": 230737,
+            "debt_service": 0,
+            "extra_taxes": 0,
+            "cash_withdrawals": 0,
+            "bank_transfers": 550000,
+            "unknown_outflows": 9750,
+            "app_funding": 0
+          },
+          "bank_sources": [
+            {
+              "name": "Payroll take-home",
+              "value_cents": 1725000
+            }
+          ],
+          "bank_uses": [
+            {
+              "name": "Housing",
+              "value_cents": 630000
+            },
+            {
+              "name": "Card spending",
+              "value_cents": 230737
+            },
+            {
+              "name": "Brokerage investing",
+              "value_cents": 550000
+            },
+            {
+              "name": "Net cash increase",
+              "value_cents": 314263
+            }
+          ],
+          "categories": [
+            {
+              "name": "Housing",
+              "value_cents": 630000
+            },
+            {
+              "name": "Groceries",
+              "value_cents": 92440
+            },
+            {
+              "name": "Dining",
+              "value_cents": 38800
+            },
+            {
+              "name": "Fitness",
+              "value_cents": 26700
+            },
+            {
+              "name": "Utilities",
+              "value_cents": 19497
+            },
+            {
+              "name": "Travel",
+              "value_cents": 18500
+            },
+            {
+              "name": "Transport",
+              "value_cents": 16000
+            },
+            {
+              "name": "Shopping",
+              "value_cents": 15400
+            },
+            {
+              "name": "Subscriptions",
+              "value_cents": 3400
+            }
+          ],
+          "purchases": [
+            {
+              "date": "2026-12-01",
+              "category": "Housing",
+              "amount_cents": 210000,
+              "description": "OAKRIDGE APARTMENTS RENT",
+              "provider": "Riverbank",
+              "account": "Checking",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-02",
+              "category": "Dining",
+              "amount_cents": 720,
+              "description": "CEDAR STREET COFFEE ROASTERS",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-04",
+              "category": "Groceries",
+              "amount_cents": 11840,
+              "description": "HARBOR MARKET GROCERY",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-05",
+              "category": "Transport",
+              "amount_cents": 6500,
+              "description": "METRO TRANSIT PASS",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-07",
+              "category": "Fitness",
+              "amount_cents": 8900,
+              "description": "BOULDER HOUSE CLIMBING GYM",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-09",
+              "category": "Dining",
+              "amount_cents": 4850,
+              "description": "PINE & OLIVE BISTRO",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-11",
+              "category": "Utilities",
+              "amount_cents": 6499,
+              "description": "FIBERNET HOME INTERNET",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-13",
+              "category": "Groceries",
+              "amount_cents": 10420,
+              "description": "HARBOR MARKET GROCERY",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-16",
+              "category": "Subscriptions",
+              "amount_cents": 3400,
+              "description": "CLOUDCRAFT HOSTING",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-18",
+              "category": "Dining",
+              "amount_cents": 5230,
+              "description": "LANTERN NOODLE BAR",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-20",
+              "category": "Groceries",
+              "amount_cents": 9680,
+              "description": "GREENLEAF GROCERS",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-12-22",
+              "category": "Shopping",
+              "amount_cents": 4200,
+              "description": "PAGEWORK BOOKSHOP",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-11-01",
+              "category": "Housing",
+              "amount_cents": 210000,
+              "description": "OAKRIDGE APARTMENTS RENT",
+              "provider": "Riverbank",
+              "account": "Checking",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-11-04",
+              "category": "Groceries",
+              "amount_cents": 14200,
+              "description": "HARBOR MARKET GROCERY",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-11-07",
+              "category": "Fitness",
+              "amount_cents": 8900,
+              "description": "BOULDER HOUSE CLIMBING GYM",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-11-10",
+              "category": "Travel",
+              "amount_cents": 18500,
+              "description": "COASTLINE RAIL TICKETS",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-11-12",
+              "category": "Utilities",
+              "amount_cents": 6499,
+              "description": "FIBERNET HOME INTERNET",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-11-18",
+              "category": "Dining",
+              "amount_cents": 12400,
+              "description": "PINE & OLIVE BISTRO",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-11-22",
+              "category": "Groceries",
+              "amount_cents": 16800,
+              "description": "GREENLEAF GROCERS",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-11-26",
+              "category": "Transport",
+              "amount_cents": 9500,
+              "description": "METRO TRANSIT & RIDESHARE",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-10-01",
+              "category": "Housing",
+              "amount_cents": 210000,
+              "description": "OAKRIDGE APARTMENTS RENT",
+              "provider": "Riverbank",
+              "account": "Checking",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-10-06",
+              "category": "Groceries",
+              "amount_cents": 29500,
+              "description": "HARBOR MARKET GROCERY",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-10-10",
+              "category": "Fitness",
+              "amount_cents": 8900,
+              "description": "BOULDER HOUSE CLIMBING GYM",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-10-12",
+              "category": "Utilities",
+              "amount_cents": 6499,
+              "description": "FIBERNET HOME INTERNET",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-10-19",
+              "category": "Dining",
+              "amount_cents": 15600,
+              "description": "LANTERN NOODLE BAR",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            },
+            {
+              "date": "2026-10-24",
+              "category": "Shopping",
+              "amount_cents": 11200,
+              "description": "PAGEWORK BOOKSHOP",
+              "provider": "Crest Card",
+              "account": "Everyday Rewards",
+              "kind": "expense",
+              "confidence": "provider"
+            }
+          ],
+          "bank_net_change_cents": 314263,
+          "unresolved_cents": 9750,
+          "sofi_invest": {
+            "rows": [],
+            "note": "Demo brokerage inflows are tracked under Summit Brokerage."
+          },
+          "fidelity": {
+            "rows": [
+              {
+                "name": "Index ETF purchases",
+                "value_cents": 550000,
+                "count": 3
+              }
+            ],
+            "note": "Q4 demo contributions.",
+            "matched_bank_payouts": [],
+            "unmatched_bank_payouts": []
+          },
+          "payroll_investments": {
+            "date": "2026-12-15",
+            "note": "Demo YTD payroll summary.",
+            "rows": [
+              {
+                "name": "Employee 401(k)",
+                "value_cents": 1150000
+              },
+              {
+                "name": "Employer 401(k) match",
+                "value_cents": 460000
+              }
+            ],
+            "budget": {
+              "gross": 11500000,
+              "salary": 11500000,
+              "bonus": 0,
+              "taxes": 2415000,
+              "net": 7935000,
+              "rsu_gross": 0,
+              "rsu_withholding": 0,
+              "tax_lines": [
+                {
+                  "name": "Federal Income Tax",
+                  "value_cents": 1680000
+                },
+                {
+                  "name": "FICA & State Tax",
+                  "value_cents": 735000
+                }
+              ]
+            }
+          },
+          "loan_bill_match": null
+        }
+      }
+    },
+    "net_worth_series": {
+      "recorded": [
+        {
+          "date": "2026-07-31",
+          "net_worth_cents": 7420000,
+          "assets_cents": 7680000,
+          "liabilities_cents": 260000,
+          "cash_cents": 2580000,
+          "cards_cents": 260000,
+          "complete": true
+        },
+        {
+          "date": "2026-08-31",
+          "net_worth_cents": 7650000,
+          "assets_cents": 7930000,
+          "liabilities_cents": 280000,
+          "cash_cents": 2700000,
+          "cards_cents": 280000,
+          "complete": true
+        },
+        {
+          "date": "2026-09-30",
+          "net_worth_cents": 7880000,
+          "assets_cents": 8150000,
+          "liabilities_cents": 270000,
+          "cash_cents": 2820000,
+          "cards_cents": 270000,
+          "complete": true
+        },
+        {
+          "date": "2026-10-31",
+          "net_worth_cents": 8110000,
+          "assets_cents": 8400000,
+          "liabilities_cents": 290000,
+          "cash_cents": 2910000,
+          "cards_cents": 290000,
+          "complete": true
+        },
+        {
+          "date": "2026-11-30",
+          "net_worth_cents": 8320000,
+          "assets_cents": 8630000,
+          "liabilities_cents": 310000,
+          "cash_cents": 3020000,
+          "cards_cents": 310000,
+          "complete": true
+        },
+        {
+          "date": "2026-12-26",
+          "net_worth_cents": 8500000,
+          "assets_cents": 8820000,
+          "liabilities_cents": 320000,
+          "cash_cents": 3120000,
+          "cards_cents": 320000,
+          "complete": true
+        }
+      ],
+      "estimated": null,
+      "reconstructed": null,
+      "manual": []
+    },
+    "review_inbox": {
+      "categories": 2,
+      "matches": 0,
+      "claims": 0,
+      "connections": 0,
+      "total": 2
+    },
+    "cash_runway_summary": {
+      "monthly_bank_recurring_cents": 210000,
+      "monthly_card_recurring_cents": 15399,
+      "recent_net_check_cents": 345000,
+      "latest_pay_date": "2026-12-15"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T18:00:00+00:00",
+  "cards": {
+    "sd-001": {
+      "seen": 3,
+      "gotIt": 3,
+      "missed": 0,
+      "streak": 3,
+      "lastSeenAt": "2026-12-25T15:00:00Z"
+    },
+    "sd-005": {
+      "seen": 3,
+      "gotIt": 3,
+      "missed": 0,
+      "streak": 3,
+      "lastSeenAt": "2026-12-25T15:05:00Z"
+    },
+    "sd-006": {
+      "seen": 2,
+      "gotIt": 2,
+      "missed": 0,
+      "streak": 2,
+      "lastSeenAt": "2026-12-26T14:00:00Z"
+    },
+    "sd-009": {
+      "seen": 2,
+      "gotIt": 1,
+      "missed": 1,
+      "streak": 1,
+      "lastSeenAt": "2026-12-26T14:05:00Z"
+    },
+    "sd-010": {
+      "seen": 2,
+      "gotIt": 0,
+      "missed": 2,
+      "streak": 0,
+      "lastSeenAt": "2026-12-26T14:10:00Z"
+    }
+  },
+  "receipts": []
+}

@@ -1,0 +1,15 @@
+**
+!portal/
+!portal/*.py
+!portal/requirements.txt
+!portal/Dockerfile
+!portal/web/
+!portal/web/**
+portal/web/node_modules
+portal/web/.next
+portal/web/*.tsbuildinfo
+portal/web/.env*
+!finance/
+!finance/*.py
+finance/test_*.py
+portal/test_*.py

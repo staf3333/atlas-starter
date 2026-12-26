@@ -1,0 +1,273 @@
+/* Quiet desktop topbar trigger for Cmd+K Quick Jump */
+.atlas-qj-trigger {
+  gap: 6px;
+  padding: 0 9px;
+}
+
+.atlas-qj-trigger svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.atlas-qj-trigger-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.atlas-qj-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-qj-trigger:hover .atlas-qj-kbd {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+}
+
+/* Compact icon+kbd variant inside Finance / Life sub-portal topbars */
+.atlas-qj-trigger.qj-compact {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 9px;
+}
+
+.atlas-qj-trigger.qj-compact .atlas-qj-trigger-label {
+  display: none;
+}
+
+/* Command palette overlay */
+.qj-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(14vh, 112px) 16px 24px;
+  background: var(--backdrop);
+  backdrop-filter: blur(4px);
+}
+
+.qj-dialog {
+  width: min(560px, 100%);
+  max-height: min(520px, calc(100dvh - 64px));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.42);
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.qj-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  min-height: 50px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-input);
+}
+
+.qj-search-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qj-search input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.qj-search input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.qj-search input::placeholder {
+  color: var(--ink-muted);
+}
+
+.qj-esc,
+.qj-key,
+.qj-foot kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.qj-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.qj-group + .qj-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.qj-group-label {
+  padding: 4px 10px 4px;
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.qj-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 90ms ease, border-color 90ms ease;
+}
+
+.qj-item:hover {
+  background: var(--surface-hover);
+  border-color: transparent;
+}
+
+.qj-item.active {
+  background: var(--signal-soft);
+  border-color: var(--signal-border);
+  color: var(--ink);
+}
+
+.qj-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.qj-glyph {
+  width: 14px;
+  flex: none;
+  text-align: center;
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+  font-size: 12px;
+}
+
+.qj-item.active .qj-glyph {
+  color: var(--accent);
+}
+
+.qj-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qj-meta {
+  flex: none;
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.qj-empty {
+  margin: 0;
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+
+.qj-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-input);
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+  font-size: 11px;
+}
+
+.qj-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (max-width: 720px) {
+  .atlas-qj-trigger {
+    display: none;
+  }
+  .qj-backdrop {
+    padding: 16px 12px;
+  }
+  .qj-search input {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qj-item {
+    transition: none;
+  }
+}

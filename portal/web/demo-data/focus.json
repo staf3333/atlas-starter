@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T18:00:00+00:00",
+  "settings": {
+    "focus_minutes": 25,
+    "short_break_minutes": 5,
+    "long_break_minutes": 15,
+    "rounds_per_cycle": 4,
+    "active_preset": "25/5",
+    "daily_goal_minutes": 180,
+    "work_daily_goal_minutes": 240,
+    "sprint_target_hours": 60,
+    "sprint_start_date": "2026-12-01",
+    "sprint_end_date": "2027-01-31",
+    "sprint_label": "Deep Work Sprint",
+    "categories": [
+      "Study",
+      "Building",
+      "System Design",
+      "Reading",
+      "Work"
+    ],
+    "work_categories": [
+      "Work"
+    ],
+    "ev_enabled": true,
+    "ev_rate_per_hour": 150,
+    "sound_enabled": true,
+    "chime_sound": "classic",
+    "tick_enabled": false,
+    "notifications_enabled": false,
+    "auto_start_next": false
+  },
+  "sessions": [
+    {
+      "id": "demo-focus-01",
+      "date": "2026-12-17",
+      "started_at": "2026-12-17T14:00:00Z",
+      "ended_at": "2026-12-17T14:50:00Z",
+      "duration_minutes": 50,
+      "category": "System Design",
+      "preset": "50/10",
+      "note": "Distributed rate limiter & token bucket notes",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-02",
+      "date": "2026-12-17",
+      "started_at": "2026-12-17T16:00:00Z",
+      "ended_at": "2026-12-17T16:25:00Z",
+      "duration_minutes": 25,
+      "category": "Reading",
+      "preset": "25/5",
+      "note": "PostgreSQL indexing chapter",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-03",
+      "date": "2026-12-18",
+      "started_at": "2026-12-18T15:00:00Z",
+      "ended_at": "2026-12-18T15:50:00Z",
+      "duration_minutes": 50,
+      "category": "Building",
+      "preset": "50/10",
+      "note": "Built API pagination and query benchmarks",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-04",
+      "date": "2026-12-19",
+      "started_at": "2026-12-19T14:00:00Z",
+      "ended_at": "2026-12-19T14:50:00Z",
+      "duration_minutes": 50,
+      "category": "Study",
+      "preset": "50/10",
+      "note": "Graph shortest-path patterns",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-05",
+      "date": "2026-12-20",
+      "started_at": "2026-12-20T15:00:00Z",
+      "ended_at": "2026-12-20T15:50:00Z",
+      "duration_minutes": 50,
+      "category": "Building",
+      "preset": "50/10",
+      "note": "Dashboard layout polish and dark/light tokens",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-06",
+      "date": "2026-12-21",
+      "started_at": "2026-12-21T16:00:00Z",
+      "ended_at": "2026-12-21T16:50:00Z",
+      "duration_minutes": 50,
+      "category": "System Design",
+      "preset": "50/10",
+      "note": "Transactional outbox + idempotency key walkthrough",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-07",
+      "date": "2026-12-21",
+      "started_at": "2026-12-21T19:00:00Z",
+      "ended_at": "2026-12-21T19:50:00Z",
+      "duration_minutes": 50,
+      "category": "Work",
+      "preset": "50/10",
+      "note": "Q1 architecture RFC review",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-08",
+      "date": "2026-12-22",
+      "started_at": "2026-12-22T14:00:00Z",
+      "ended_at": "2026-12-22T14:50:00Z",
+      "duration_minutes": 50,
+      "category": "Study",
+      "preset": "50/10",
+      "note": "Dynamic programming state transitions",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-09",
+      "date": "2026-12-23",
+      "started_at": "2026-12-23T15:00:00Z",
+      "ended_at": "2026-12-23T15:50:00Z",
+      "duration_minutes": 50,
+      "category": "Building",
+      "preset": "50/10",
+      "note": "Local demo data seeder and schema tests",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-10",
+      "date": "2026-12-23",
+      "started_at": "2026-12-23T18:00:00Z",
+      "ended_at": "2026-12-23T18:50:00Z",
+      "duration_minutes": 50,
+      "category": "Work",
+      "preset": "50/10",
+      "note": "Sprint planning and PR reviews",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-11",
+      "date": "2026-12-24",
+      "started_at": "2026-12-24T14:00:00Z",
+      "ended_at": "2026-12-24T14:50:00Z",
+      "duration_minutes": 50,
+      "category": "System Design",
+      "preset": "50/10",
+      "note": "Pub/sub fan-out and backpressure",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-12",
+      "date": "2026-12-24",
+      "started_at": "2026-12-24T16:00:00Z",
+      "ended_at": "2026-12-24T16:25:00Z",
+      "duration_minutes": 25,
+      "category": "Reading",
+      "preset": "25/5",
+      "note": "The Log essay \u2014 Jay Kreps",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-13",
+      "date": "2026-12-25",
+      "started_at": "2026-12-25T15:00:00Z",
+      "ended_at": "2026-12-25T15:50:00Z",
+      "duration_minutes": 50,
+      "category": "Building",
+      "preset": "50/10",
+      "note": "Refactored state sync and keyboard shortcuts",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-14",
+      "date": "2026-12-25",
+      "started_at": "2026-12-25T17:00:00Z",
+      "ended_at": "2026-12-25T17:50:00Z",
+      "duration_minutes": 50,
+      "category": "Study",
+      "preset": "50/10",
+      "note": "Concurrency & async primitives review",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-15",
+      "date": "2026-12-26",
+      "started_at": "2026-12-26T14:00:00Z",
+      "ended_at": "2026-12-26T14:50:00Z",
+      "duration_minutes": 50,
+      "category": "System Design",
+      "preset": "50/10",
+      "note": "Composite B-tree index selectivity drills",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-16",
+      "date": "2026-12-26",
+      "started_at": "2026-12-26T16:00:00Z",
+      "ended_at": "2026-12-26T16:50:00Z",
+      "duration_minutes": 50,
+      "category": "Building",
+      "preset": "50/10",
+      "note": "Polishing Atlas starter experience",
+      "source": "timer"
+    },
+    {
+      "id": "demo-focus-17",
+      "date": "2026-12-26",
+      "started_at": "2026-12-26T17:00:00Z",
+      "ended_at": "2026-12-26T17:50:00Z",
+      "duration_minutes": 50,
+      "category": "Work",
+      "preset": "50/10",
+      "note": "Feature design review",
+      "source": "timer"
+    }
+  ],
+  "receipts": [],
+  "failures": []
+}

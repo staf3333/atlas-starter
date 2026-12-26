@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sd-001",
+    "category": "python-fundamentals",
+    "front": "Looping over a Python generator a 2nd time:\nwhat happens?",
+    "back": "Nothing. A generator is single-use and already exhausted.\nConvert to a list first if you need multiple passes."
+  },
+  {
+    "id": "sd-002",
+    "category": "python-fundamentals",
+    "front": "Why is `def append_item(x, items=[]):` a classic bug?",
+    "back": "Default mutable arguments are evaluated once at function definition time.\nUse `items=None` and initialize `items = [] if items is None else items`."
+  },
+  {
+    "id": "sd-003",
+    "category": "python-fundamentals",
+    "front": "for u in urls:\n    await fetch(u)\nIs this concurrent?",
+    "back": "No — each `await` blocks the loop sequentially.\nRun concurrently with `await asyncio.gather(*(fetch(u) for u in urls))`."
+  },
+  {
+    "id": "sd-004",
+    "category": "python-fundamentals",
+    "front": "When does `dict.get(key, compute())` evaluate `compute()`?",
+    "back": "Always — arguments are eagerly evaluated before `.get()` runs.\nUse `if key not in d:` or `collections.defaultdict` to avoid wasted work."
+  },
+  {
+    "id": "sd-005",
+    "category": "system-design",
+    "front": "Composite B-tree index on `(user_id, created_at)`:\nWHERE created_at >= $1\n  AND user_id = $2\nDoes Postgres use the index efficiently?",
+    "back": "Yes. Equality predicate (`user_id = $2`) narrows to one prefix,\nthen range scan (`created_at >= $1`) reads contiguous leaf entries."
+  },
+  {
+    "id": "sd-006",
+    "category": "system-design",
+    "front": "What problem does the Transactional Outbox pattern solve?",
+    "back": "The dual-write problem between a database commit and a message broker.\nWrite the event to an `outbox` table in the same DB transaction, then relay it asynchronously."
+  },
+  {
+    "id": "sd-007",
+    "category": "system-design",
+    "front": "Why use an idempotency key on a POST /payments endpoint?",
+    "back": "Network timeouts make retries ambiguous: the server may have already succeeded.\nStoring the key + response in a unique constraint lets retries return the same result safely."
+  },
+  {
+    "id": "sd-008",
+    "category": "system-design",
+    "front": "Token bucket vs. sliding window log for rate limiting:\nmain trade-off?",
+    "back": "Token bucket uses O(1) memory and allows controlled short bursts.\nSliding window log is exact per window but stores a timestamp per request."
+  },
+  {
+    "id": "sd-009",
+    "category": "algorithms",
+    "front": "When should you pick Dijkstra over BFS for shortest paths?",
+    "back": "Use BFS when all edge weights are equal (unweighted).\nUse Dijkstra when edge weights are non-negative and vary (O((V + E) log V) with a min-heap)."
+  },
+  {
+    "id": "sd-010",
+    "category": "algorithms",
+    "front": "Monotonic stack:\nwhat class of array problems does it solve in O(n)?",
+    "back": "Next/previous greater or smaller element, daily temperatures, and largest rectangle in a histogram.\nEach index is pushed and popped at most once."
+  },
+  {
+    "id": "sd-011",
+    "category": "algorithms",
+    "front": "Sliding window vs. prefix sum + hash map for subarray sums?",
+    "back": "Sliding window requires non-negative numbers (monotonic sum growth).\nWith negative numbers, use prefix sums + hash map of seen prefix counts in O(n)."
+  },
+  {
+    "id": "sd-012",
+    "category": "algorithms",
+    "front": "Union-Find (Disjoint Set Union) with path compression + union by rank:\namortized cost per operation?",
+    "back": "O(α(n)) — inverse Ackermann, effectively constant time (< 5 for all practical n).\nIdeal for dynamic connectivity and Kruskal's MST."
+  }
+]

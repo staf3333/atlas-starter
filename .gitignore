@@ -1,0 +1,12 @@
+.DS_Store
+.obsidian/
+*.tmp
+/finance/private/
+/finance/__pycache__/
+/portal/__pycache__/
+/infra/atlas/main.json
+/portal/web/node_modules/
+/portal/web/.next/
+/portal/web/.atlas-local-data/
+/portal/web/*.tsbuildinfo
+/portal/web/.env*

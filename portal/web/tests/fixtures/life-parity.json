@@ -1,0 +1,624 @@
+{
+ "timestamp": "2026-12-14T12:00:00+00:00",
+ "ops": [
+  {
+   "request_id": "req-0001",
+   "action": "upsert_task",
+   "task": {
+    "id": "task-0001",
+    "branch_id": "branch-gym",
+    "title": "Squat session",
+    "done": false,
+    "completed_date": null,
+    "due_date": null,
+    "is_milestone": false,
+    "order": 0,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  },
+  {
+   "request_id": "req-0002",
+   "action": "upsert_task",
+   "task": {
+    "id": "task-0002",
+    "branch_id": "branch-gym",
+    "title": "  Ünïcode — trimmed  ",
+    "done": false,
+    "completed_date": null,
+    "due_date": "2026-12-20",
+    "is_milestone": false,
+    "order": 0,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  },
+  {
+   "request_id": "req-0003",
+   "action": "upsert_task",
+   "task": {
+    "id": "task-0003",
+    "branch_id": "branch-coding",
+    "title": "Squat session",
+    "done": true,
+    "completed_date": "2026-12-10",
+    "due_date": null,
+    "is_milestone": true,
+    "order": 77,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  },
+  {
+   "request_id": "req-0004",
+   "action": "reorder_tasks",
+   "branch_id": "branch-gym",
+   "ids": [
+    "task-0002",
+    "task-gone"
+   ]
+  },
+  {
+   "request_id": "req-0005",
+   "action": "upsert_branch",
+   "branch": {
+    "id": "branch-music",
+    "name": "Music",
+    "color": "violet",
+    "portal_href": "https://example.com/a?b=1",
+    "last_touched": null,
+    "notes": "",
+    "archived": false
+   }
+  },
+  {
+   "request_id": "req-0006",
+   "action": "reorder_branches",
+   "ids": [
+    "branch-music",
+    "branch-trading",
+    "branch-gym"
+   ]
+  },
+  {
+   "request_id": "req-0007",
+   "action": "upsert_root",
+   "root": {
+    "id": "root-read",
+    "name": "Reading",
+    "cadence": "weekly",
+    "target_per_week": 2,
+    "feeds_branch_ids": [
+     "branch-music",
+     "branch-gone"
+    ],
+    "color": "clay"
+   }
+  },
+  {
+   "request_id": "req-0008",
+   "action": "reorder_roots",
+   "ids": [
+    "root-read"
+   ]
+  },
+  {
+   "request_id": "req-0009",
+   "action": "log_root",
+   "log": {
+    "id": "log-0001",
+    "root_id": "root-read",
+    "date": "2026-12-13",
+    "note": "",
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  },
+  {
+   "request_id": "req-0010",
+   "action": "log_root",
+   "log": {
+    "id": "log-0002",
+    "root_id": "root-sleep",
+    "date": "2026-12-12",
+    "note": "8h",
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  },
+  {
+   "request_id": "req-0011",
+   "action": "log_root",
+   "log": {
+    "id": "log-0003",
+    "root_id": "root-gone",
+    "date": "2026-12-12",
+    "note": "",
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  },
+  {
+   "request_id": "req-0012",
+   "action": "set_top3",
+   "top3": [
+    {
+     "task_id": "task-0001"
+    },
+    {
+     "task_id": "task-gone"
+    }
+   ]
+  },
+  {
+   "request_id": "req-0013",
+   "action": "toggle_top3",
+   "id": "task-0001",
+   "done": true,
+   "date": "2026-12-14"
+  },
+  {
+   "request_id": "req-0014",
+   "action": "upsert_task",
+   "task": {
+    "id": "task-0001",
+    "branch_id": "branch-music",
+    "title": "Moved",
+    "done": true,
+    "completed_date": "2026-12-11",
+    "due_date": null,
+    "is_milestone": false,
+    "order": 0,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  },
+  {
+   "request_id": "req-0015",
+   "action": "upsert_person",
+   "person": {
+    "id": "person-01",
+    "name": "Sam",
+    "direction": "reach_out",
+    "branch_id": "branch-gym",
+    "topic": "Coffee",
+    "follow_up_date": "2026-12-15",
+    "done": false,
+    "completed_date": null
+   }
+  },
+  {
+   "request_id": "req-0016",
+   "action": "upsert_person",
+   "person": {
+    "id": "person-02",
+    "name": "Sam",
+    "direction": "reach_out",
+    "branch_id": "branch-gone",
+    "topic": "Coffee",
+    "follow_up_date": "2026-12-01",
+    "done": true,
+    "completed_date": "2026-12-02"
+   }
+  },
+  {
+   "request_id": "req-0017",
+   "action": "load_sample",
+   "year": 2026,
+   "created_at": "2026-12-14T12:00:00+00:00",
+   "root_days": {
+    "root-sleep": "11100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "root-gone": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+   },
+   "tasks": [
+    [
+     "branch-gym",
+     "Demo lift",
+     "2026-05-02",
+     true
+    ],
+    [
+     "branch-gym",
+     "Demo open",
+     null,
+     false
+    ],
+    [
+     "branch-gone",
+     "x",
+     null,
+     false
+    ]
+   ],
+   "people": [
+    {
+     "id": "demo-person-1",
+     "name": "Sam",
+     "direction": "reach_out",
+     "branch_id": "branch-gym",
+     "topic": "Coffee",
+     "follow_up_date": "2026-12-15",
+     "done": false,
+     "completed_date": null
+    }
+   ],
+   "top3": [
+    {
+     "task_id": "demo-task-0001"
+    }
+   ],
+   "reviews": []
+  },
+  {
+   "request_id": "req-0018",
+   "action": "complete_review",
+   "review": {
+    "id": "review-01",
+    "date": "2026-12-13",
+    "week_of": "2026-12-07",
+    "wins": {
+     "branch-gym": "PR"
+    },
+    "top3_titles": [
+     "A"
+    ],
+    "notes": "line one\nline two"
+   },
+   "top3": [
+    {
+     "task_id": "task-0002"
+    },
+    {
+     "task_id": "task-gone"
+    }
+   ]
+  },
+  {
+   "request_id": "req-0019",
+   "action": "delete_branch",
+   "id": "branch-relationships"
+  },
+  {
+   "request_id": "req-0020",
+   "action": "complete_task",
+   "id": "task-0003",
+   "done": false,
+   "date": "2026-12-14"
+  },
+  {
+   "request_id": "req-0021",
+   "action": "complete_task",
+   "id": "task-gone",
+   "done": true,
+   "date": "2026-12-14"
+  },
+  {
+   "request_id": "req-0022",
+   "action": "update_settings",
+   "settings": {
+    "default_tree_view": "year_rings",
+    "active_year": 2027,
+    "show_on_home": false
+   }
+  },
+  {
+   "request_id": "req-0023",
+   "action": "complete_person",
+   "id": "person-01",
+   "date": "2026-12-14"
+  },
+  {
+   "request_id": "req-0024",
+   "action": "complete_person",
+   "id": "person-02",
+   "date": "2026-12-14"
+  },
+  {
+   "request_id": "req-0025",
+   "action": "complete_person",
+   "id": "person-gone",
+   "date": "2026-12-14"
+  }
+ ],
+ "expected": {
+  "version": 1,
+  "updated_at": "2026-12-14T12:00:00+00:00",
+  "settings": {
+   "default_tree_view": "year_rings",
+   "active_year": 2027,
+   "show_on_home": false
+  },
+  "roots": [
+   {
+    "id": "root-read",
+    "name": "Reading",
+    "rule": "",
+    "cadence": "weekly",
+    "target_per_week": 2,
+    "feeds_branch_ids": [
+     "branch-music"
+    ],
+    "color": "clay"
+   },
+   {
+    "id": "root-sleep",
+    "name": "Sleep & Recovery",
+    "rule": "7h+ sleep · consistent bedtime",
+    "cadence": "daily",
+    "target_per_week": 7,
+    "feeds_branch_ids": "all",
+    "color": "sky"
+   },
+   {
+    "id": "root-body",
+    "name": "Body & Durability",
+    "rule": "30m movement, gym, or mobility",
+    "cadence": "daily",
+    "target_per_week": 4,
+    "feeds_branch_ids": [
+     "branch-gym",
+     "branch-work"
+    ],
+    "color": "moss"
+   },
+   {
+    "id": "root-focus",
+    "name": "Deep Focus",
+    "rule": "Auto · any Focus session today",
+    "cadence": "daily",
+    "target_per_week": 5,
+    "feeds_branch_ids": [
+     "branch-work",
+     "branch-coding",
+     "branch-trading"
+    ],
+    "color": "indigo"
+   },
+   {
+    "id": "root-review",
+    "name": "Weekly Review & People",
+    "rule": "Auto · weekly review completed",
+    "cadence": "weekly",
+    "target_per_week": 1,
+    "feeds_branch_ids": [
+     "branch-finance",
+     "branch-trading"
+    ],
+    "color": "mint"
+   }
+  ],
+  "root_logs": [
+   {
+    "id": "demo-log-0-000",
+    "root_id": "root-sleep",
+    "date": "2026-01-01",
+    "note": "",
+    "created_at": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "id": "demo-log-0-001",
+    "root_id": "root-sleep",
+    "date": "2026-01-02",
+    "note": "",
+    "created_at": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "id": "demo-log-0-002",
+    "root_id": "root-sleep",
+    "date": "2026-01-03",
+    "note": "",
+    "created_at": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "id": "log-0002",
+    "root_id": "root-sleep",
+    "date": "2026-12-12",
+    "note": "8h",
+    "created_at": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "id": "log-0001",
+    "root_id": "root-read",
+    "date": "2026-12-13",
+    "note": "",
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  ],
+  "branches": [
+   {
+    "id": "branch-music",
+    "name": "Music",
+    "color": "violet",
+    "portal_href": "https://example.com/a?b=1",
+    "last_touched": "2026-12-11",
+    "notes": "",
+    "archived": false
+   },
+   {
+    "id": "branch-trading",
+    "name": "Trading",
+    "color": "indigo",
+    "portal_href": null,
+    "last_touched": null,
+    "notes": "",
+    "archived": false
+   },
+   {
+    "id": "branch-gym",
+    "name": "Gym",
+    "color": "moss",
+    "portal_href": null,
+    "last_touched": "2026-05-02",
+    "notes": "",
+    "archived": false
+   },
+   {
+    "id": "branch-work",
+    "name": "Work / Career",
+    "color": "ember",
+    "portal_href": null,
+    "last_touched": null,
+    "notes": "",
+    "archived": false
+   },
+   {
+    "id": "branch-finance",
+    "name": "Personal Finance",
+    "color": "amber",
+    "portal_href": "/finance",
+    "last_touched": null,
+    "notes": "",
+    "archived": false
+   },
+   {
+    "id": "branch-coding",
+    "name": "Coding",
+    "color": "cyan",
+    "portal_href": "/focus",
+    "last_touched": null,
+    "notes": "",
+    "archived": false
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-0001",
+    "branch_id": "branch-music",
+    "title": "Moved",
+    "done": true,
+    "completed_date": "2026-12-11",
+    "due_date": null,
+    "is_milestone": false,
+    "order": 0,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "id": "task-0002",
+    "branch_id": "branch-gym",
+    "title": "Ünïcode — trimmed",
+    "done": false,
+    "completed_date": null,
+    "due_date": "2026-12-20",
+    "is_milestone": false,
+    "order": 0,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "id": "demo-task-0000",
+    "branch_id": "branch-gym",
+    "title": "Demo lift",
+    "done": true,
+    "completed_date": "2026-05-02",
+    "due_date": null,
+    "is_milestone": true,
+    "order": 1,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "id": "demo-task-0001",
+    "branch_id": "branch-gym",
+    "title": "Demo open",
+    "done": false,
+    "completed_date": null,
+    "due_date": null,
+    "is_milestone": false,
+    "order": 2,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   },
+   {
+    "id": "task-0003",
+    "branch_id": "branch-coding",
+    "title": "Squat session",
+    "done": false,
+    "completed_date": null,
+    "due_date": null,
+    "is_milestone": true,
+    "order": 0,
+    "created_at": "2026-12-14T12:00:00+00:00"
+   }
+  ],
+  "top3": [
+   {
+    "task_id": "task-0002"
+   }
+  ],
+  "daily_top3": [],
+  "people": [
+   {
+    "id": "person-02",
+    "name": "Sam",
+    "direction": "reach_out",
+    "branch_id": null,
+    "topic": "Coffee",
+    "follow_up_date": "2026-12-01",
+    "done": true,
+    "completed_date": "2026-12-02"
+   },
+   {
+    "id": "demo-person-1",
+    "name": "Sam",
+    "direction": "reach_out",
+    "branch_id": "branch-gym",
+    "topic": "Coffee",
+    "follow_up_date": "2026-12-15",
+    "done": false,
+    "completed_date": null
+   },
+   {
+    "id": "person-01",
+    "name": "Sam",
+    "direction": "reach_out",
+    "branch_id": "branch-gym",
+    "topic": "Coffee",
+    "follow_up_date": "2026-12-15",
+    "done": true,
+    "completed_date": "2026-12-14"
+   }
+  ],
+  "reviews": [
+   {
+    "id": "review-01",
+    "date": "2026-12-13",
+    "week_of": "2026-12-07",
+    "wins": {
+     "branch-gym": "PR"
+    },
+    "top3_titles": [
+     "A"
+    ],
+    "notes": "line one\nline two"
+   }
+  ],
+  "receipts": [
+   "req-0001",
+   "req-0002",
+   "req-0003",
+   "req-0004",
+   "req-0005",
+   "req-0006",
+   "req-0007",
+   "req-0008",
+   "req-0009",
+   "req-0010",
+   "req-0012",
+   "req-0013",
+   "req-0014",
+   "req-0015",
+   "req-0016",
+   "req-0017",
+   "req-0018",
+   "req-0019",
+   "req-0020",
+   "req-0022",
+   "req-0023",
+   "req-0024"
+  ],
+  "failures": [
+   {
+    "request_id": "req-0011",
+    "error": "That root no longer exists"
+   },
+   {
+    "request_id": "req-0021",
+    "error": "That task no longer exists"
+   },
+   {
+    "request_id": "req-0025",
+    "error": "That person no longer exists"
+   }
+  ]
+ }
+}

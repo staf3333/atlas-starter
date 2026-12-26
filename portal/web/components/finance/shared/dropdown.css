@@ -1,0 +1,56 @@
+.finance-dropdown { position: relative; min-width: 0; width: 100%; }
+.finance-dropdown-compact { width: 150px; flex: none; }
+.finance-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: var(--surface-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  text-align: left;
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: var(--line-body);
+}
+.finance-dropdown-trigger > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.finance-dropdown-chevron { display: block; width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--ink-muted); }
+.finance-dropdown-trigger:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.finance-dropdown-trigger:hover:not(:disabled) { border-color: var(--ink-muted); }
+.finance-dropdown-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px;
+  display: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  font-size: var(--text-small);
+  line-height: var(--line-body);
+  z-index: 100;
+}
+.finance-dropdown-menu:popover-open, .finance-dropdown-menu[data-open="true"] { display: flex; }
+.finance-dropdown-options { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.finance-dropdown-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; padding: 7px 10px; border-radius: var(--r-sm); cursor: pointer; }
+.finance-dropdown-option > span { min-width: 0; overflow-wrap: anywhere; }
+.finance-dropdown-option.active { background: var(--surface-hover); }
+.finance-dropdown-option[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+.finance-dropdown-option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.finance-dropdown-option svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.finance-dropdown-search { flex: none; padding: 2px 3px 7px; }
+.finance-dropdown-search input { display: block; width: 100%; min-height: 36px; padding: 7px 9px; font-size: var(--text-small); line-height: var(--line-body); }
+.finance-dropdown-empty { margin: 0; padding: 10px; color: var(--ink-muted); font-size: var(--text-small); }
+@media (max-width: 650px) {
+  .finance-dropdown-trigger { min-height: 44px; font-size: var(--text-input); }
+  .finance-dropdown-option { min-height: 42px; }
+  .finance-dropdown-search input { font-size: var(--text-input); min-height: 40px; }
+}

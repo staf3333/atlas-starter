@@ -1,0 +1,973 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T18:00:00+00:00",
+  "settings": {
+    "default_tree_view": "elevation",
+    "active_year": 2026,
+    "show_on_home": true
+  },
+  "roots": [
+    {
+      "id": "root-sleep",
+      "name": "Sleep & Recovery",
+      "rule": "7h+ sleep \u00b7 consistent bedtime",
+      "cadence": "daily",
+      "target_per_week": 7,
+      "feeds_branch_ids": "all",
+      "color": "sky"
+    },
+    {
+      "id": "root-body",
+      "name": "Body & Movement",
+      "rule": "30m strength, run, or mobility",
+      "cadence": "daily",
+      "target_per_week": 4,
+      "feeds_branch_ids": [
+        "branch-fitness",
+        "branch-work"
+      ],
+      "color": "moss"
+    },
+    {
+      "id": "root-focus",
+      "name": "Deep Focus",
+      "rule": "Auto \u00b7 any Focus session today",
+      "cadence": "daily",
+      "target_per_week": 5,
+      "feeds_branch_ids": [
+        "branch-work",
+        "branch-projects",
+        "branch-learning"
+      ],
+      "color": "indigo"
+    },
+    {
+      "id": "root-review",
+      "name": "Weekly Review & People",
+      "rule": "Auto \u00b7 weekly review completed",
+      "cadence": "weekly",
+      "target_per_week": 1,
+      "feeds_branch_ids": [
+        "branch-finance",
+        "branch-relationships"
+      ],
+      "color": "mint"
+    }
+  ],
+  "root_logs": [
+    {
+      "id": "rlog-sleep-2026-11-11",
+      "root_id": "root-sleep",
+      "date": "2026-11-11",
+      "note": "",
+      "created_at": "2026-11-11T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-11",
+      "root_id": "root-body",
+      "date": "2026-11-11",
+      "note": "",
+      "created_at": "2026-11-11T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-12",
+      "root_id": "root-sleep",
+      "date": "2026-11-12",
+      "note": "",
+      "created_at": "2026-11-12T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-13",
+      "root_id": "root-sleep",
+      "date": "2026-11-13",
+      "note": "",
+      "created_at": "2026-11-13T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-13",
+      "root_id": "root-body",
+      "date": "2026-11-13",
+      "note": "",
+      "created_at": "2026-11-13T13:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-14",
+      "root_id": "root-body",
+      "date": "2026-11-14",
+      "note": "",
+      "created_at": "2026-11-14T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-15",
+      "root_id": "root-sleep",
+      "date": "2026-11-15",
+      "note": "",
+      "created_at": "2026-11-15T08:00:00Z"
+    },
+    {
+      "id": "rlog-review-2026-11-15",
+      "root_id": "root-review",
+      "date": "2026-11-15",
+      "note": "",
+      "created_at": "2026-11-15T19:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-16",
+      "root_id": "root-sleep",
+      "date": "2026-11-16",
+      "note": "",
+      "created_at": "2026-11-16T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-16",
+      "root_id": "root-body",
+      "date": "2026-11-16",
+      "note": "",
+      "created_at": "2026-11-16T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-17",
+      "root_id": "root-sleep",
+      "date": "2026-11-17",
+      "note": "",
+      "created_at": "2026-11-17T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-18",
+      "root_id": "root-sleep",
+      "date": "2026-11-18",
+      "note": "",
+      "created_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-18",
+      "root_id": "root-body",
+      "date": "2026-11-18",
+      "note": "",
+      "created_at": "2026-11-18T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-19",
+      "root_id": "root-sleep",
+      "date": "2026-11-19",
+      "note": "",
+      "created_at": "2026-11-19T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-20",
+      "root_id": "root-body",
+      "date": "2026-11-20",
+      "note": "",
+      "created_at": "2026-11-20T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-21",
+      "root_id": "root-sleep",
+      "date": "2026-11-21",
+      "note": "",
+      "created_at": "2026-11-21T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-21",
+      "root_id": "root-body",
+      "date": "2026-11-21",
+      "note": "",
+      "created_at": "2026-11-21T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-22",
+      "root_id": "root-sleep",
+      "date": "2026-11-22",
+      "note": "",
+      "created_at": "2026-11-22T08:00:00Z"
+    },
+    {
+      "id": "rlog-review-2026-11-22",
+      "root_id": "root-review",
+      "date": "2026-11-22",
+      "note": "",
+      "created_at": "2026-11-22T19:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-23",
+      "root_id": "root-sleep",
+      "date": "2026-11-23",
+      "note": "",
+      "created_at": "2026-11-23T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-23",
+      "root_id": "root-body",
+      "date": "2026-11-23",
+      "note": "",
+      "created_at": "2026-11-23T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-24",
+      "root_id": "root-sleep",
+      "date": "2026-11-24",
+      "note": "",
+      "created_at": "2026-11-24T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-25",
+      "root_id": "root-sleep",
+      "date": "2026-11-25",
+      "note": "",
+      "created_at": "2026-11-25T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-25",
+      "root_id": "root-body",
+      "date": "2026-11-25",
+      "note": "",
+      "created_at": "2026-11-25T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-27",
+      "root_id": "root-sleep",
+      "date": "2026-11-27",
+      "note": "",
+      "created_at": "2026-11-27T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-27",
+      "root_id": "root-body",
+      "date": "2026-11-27",
+      "note": "",
+      "created_at": "2026-11-27T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-28",
+      "root_id": "root-sleep",
+      "date": "2026-11-28",
+      "note": "",
+      "created_at": "2026-11-28T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-28",
+      "root_id": "root-body",
+      "date": "2026-11-28",
+      "note": "",
+      "created_at": "2026-11-28T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-29",
+      "root_id": "root-sleep",
+      "date": "2026-11-29",
+      "note": "",
+      "created_at": "2026-11-29T08:00:00Z"
+    },
+    {
+      "id": "rlog-review-2026-11-29",
+      "root_id": "root-review",
+      "date": "2026-11-29",
+      "note": "",
+      "created_at": "2026-11-29T19:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-11-30",
+      "root_id": "root-sleep",
+      "date": "2026-11-30",
+      "note": "",
+      "created_at": "2026-11-30T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-11-30",
+      "root_id": "root-body",
+      "date": "2026-11-30",
+      "note": "",
+      "created_at": "2026-11-30T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-01",
+      "root_id": "root-sleep",
+      "date": "2026-12-01",
+      "note": "",
+      "created_at": "2026-12-01T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-02",
+      "root_id": "root-body",
+      "date": "2026-12-02",
+      "note": "",
+      "created_at": "2026-12-02T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-03",
+      "root_id": "root-sleep",
+      "date": "2026-12-03",
+      "note": "",
+      "created_at": "2026-12-03T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-04",
+      "root_id": "root-sleep",
+      "date": "2026-12-04",
+      "note": "",
+      "created_at": "2026-12-04T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-04",
+      "root_id": "root-body",
+      "date": "2026-12-04",
+      "note": "",
+      "created_at": "2026-12-04T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-05",
+      "root_id": "root-sleep",
+      "date": "2026-12-05",
+      "note": "",
+      "created_at": "2026-12-05T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-05",
+      "root_id": "root-body",
+      "date": "2026-12-05",
+      "note": "",
+      "created_at": "2026-12-05T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-06",
+      "root_id": "root-sleep",
+      "date": "2026-12-06",
+      "note": "",
+      "created_at": "2026-12-06T08:00:00Z"
+    },
+    {
+      "id": "rlog-review-2026-12-06",
+      "root_id": "root-review",
+      "date": "2026-12-06",
+      "note": "",
+      "created_at": "2026-12-06T19:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-07",
+      "root_id": "root-sleep",
+      "date": "2026-12-07",
+      "note": "",
+      "created_at": "2026-12-07T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-07",
+      "root_id": "root-body",
+      "date": "2026-12-07",
+      "note": "",
+      "created_at": "2026-12-07T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-09",
+      "root_id": "root-sleep",
+      "date": "2026-12-09",
+      "note": "",
+      "created_at": "2026-12-09T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-09",
+      "root_id": "root-body",
+      "date": "2026-12-09",
+      "note": "",
+      "created_at": "2026-12-09T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-10",
+      "root_id": "root-sleep",
+      "date": "2026-12-10",
+      "note": "",
+      "created_at": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-11",
+      "root_id": "root-sleep",
+      "date": "2026-12-11",
+      "note": "",
+      "created_at": "2026-12-11T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-11",
+      "root_id": "root-body",
+      "date": "2026-12-11",
+      "note": "",
+      "created_at": "2026-12-11T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-12",
+      "root_id": "root-sleep",
+      "date": "2026-12-12",
+      "note": "",
+      "created_at": "2026-12-12T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-12",
+      "root_id": "root-body",
+      "date": "2026-12-12",
+      "note": "",
+      "created_at": "2026-12-12T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-13",
+      "root_id": "root-sleep",
+      "date": "2026-12-13",
+      "note": "",
+      "created_at": "2026-12-13T08:00:00Z"
+    },
+    {
+      "id": "rlog-review-2026-12-13",
+      "root_id": "root-review",
+      "date": "2026-12-13",
+      "note": "",
+      "created_at": "2026-12-13T19:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-14",
+      "root_id": "root-body",
+      "date": "2026-12-14",
+      "note": "",
+      "created_at": "2026-12-14T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-15",
+      "root_id": "root-sleep",
+      "date": "2026-12-15",
+      "note": "",
+      "created_at": "2026-12-15T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-16",
+      "root_id": "root-sleep",
+      "date": "2026-12-16",
+      "note": "",
+      "created_at": "2026-12-16T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-16",
+      "root_id": "root-body",
+      "date": "2026-12-16",
+      "note": "",
+      "created_at": "2026-12-16T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-17",
+      "root_id": "root-sleep",
+      "date": "2026-12-17",
+      "note": "",
+      "created_at": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-18",
+      "root_id": "root-sleep",
+      "date": "2026-12-18",
+      "note": "",
+      "created_at": "2026-12-18T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-18",
+      "root_id": "root-body",
+      "date": "2026-12-18",
+      "note": "",
+      "created_at": "2026-12-18T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-19",
+      "root_id": "root-sleep",
+      "date": "2026-12-19",
+      "note": "",
+      "created_at": "2026-12-19T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-19",
+      "root_id": "root-body",
+      "date": "2026-12-19",
+      "note": "",
+      "created_at": "2026-12-19T13:00:00Z"
+    },
+    {
+      "id": "rlog-review-2026-12-20",
+      "root_id": "root-review",
+      "date": "2026-12-20",
+      "note": "",
+      "created_at": "2026-12-20T19:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-21",
+      "root_id": "root-sleep",
+      "date": "2026-12-21",
+      "note": "",
+      "created_at": "2026-12-21T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-21",
+      "root_id": "root-body",
+      "date": "2026-12-21",
+      "note": "",
+      "created_at": "2026-12-21T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-22",
+      "root_id": "root-sleep",
+      "date": "2026-12-22",
+      "note": "",
+      "created_at": "2026-12-22T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-23",
+      "root_id": "root-sleep",
+      "date": "2026-12-23",
+      "note": "",
+      "created_at": "2026-12-23T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-23",
+      "root_id": "root-body",
+      "date": "2026-12-23",
+      "note": "",
+      "created_at": "2026-12-23T13:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-24",
+      "root_id": "root-sleep",
+      "date": "2026-12-24",
+      "note": "",
+      "created_at": "2026-12-24T08:00:00Z"
+    },
+    {
+      "id": "rlog-sleep-2026-12-25",
+      "root_id": "root-sleep",
+      "date": "2026-12-25",
+      "note": "",
+      "created_at": "2026-12-25T08:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-25",
+      "root_id": "root-body",
+      "date": "2026-12-25",
+      "note": "",
+      "created_at": "2026-12-25T13:00:00Z"
+    },
+    {
+      "id": "rlog-body-2026-12-26",
+      "root_id": "root-body",
+      "date": "2026-12-26",
+      "note": "",
+      "created_at": "2026-12-26T13:00:00Z"
+    }
+  ],
+  "branches": [
+    {
+      "id": "branch-work",
+      "name": "Work / Career",
+      "color": "ember",
+      "portal_href": null,
+      "last_touched": "2026-12-25",
+      "notes": "Lead key platform milestones and mentor teammates.",
+      "archived": false
+    },
+    {
+      "id": "branch-fitness",
+      "name": "Fitness",
+      "color": "moss",
+      "portal_href": null,
+      "last_touched": "2026-12-26",
+      "notes": "3x strength, 2x zone-2 cardio, daily mobility.",
+      "archived": false
+    },
+    {
+      "id": "branch-finance",
+      "name": "Personal Finance",
+      "color": "amber",
+      "portal_href": "/finance",
+      "last_touched": "2026-12-24",
+      "notes": "Keep savings automated and review spending monthly.",
+      "archived": false
+    },
+    {
+      "id": "branch-projects",
+      "name": "Side Projects",
+      "color": "cyan",
+      "portal_href": "/focus",
+      "last_touched": "2026-12-26",
+      "notes": "Ship small, well-crafted tools in public.",
+      "archived": false
+    },
+    {
+      "id": "branch-relationships",
+      "name": "Relationships",
+      "color": "rose",
+      "portal_href": null,
+      "last_touched": "2026-12-23",
+      "notes": "Stay intentional with family, friends, and mentors.",
+      "archived": false
+    },
+    {
+      "id": "branch-learning",
+      "name": "Learning",
+      "color": "indigo",
+      "portal_href": "/learn",
+      "last_touched": "2026-12-25",
+      "notes": "Distributed systems, databases, and design craft.",
+      "archived": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-c01",
+      "branch_id": "branch-work",
+      "title": "Shipped v2 API gateway rollout",
+      "done": true,
+      "completed_date": "2026-03-18",
+      "due_date": null,
+      "is_milestone": true,
+      "order": 0,
+      "created_at": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": "task-c02",
+      "branch_id": "branch-work",
+      "title": "Wrote Q2 architecture RFC",
+      "done": true,
+      "completed_date": "2026-05-12",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 1,
+      "created_at": "2026-04-20T10:00:00Z"
+    },
+    {
+      "id": "task-c03",
+      "branch_id": "branch-work",
+      "title": "Mentored two new engineers through onboarding",
+      "done": true,
+      "completed_date": "2026-08-22",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 2,
+      "created_at": "2026-07-01T10:00:00Z"
+    },
+    {
+      "id": "task-c04",
+      "branch_id": "branch-work",
+      "title": "Led zero-downtime Postgres migration",
+      "done": true,
+      "completed_date": "2026-11-14",
+      "due_date": null,
+      "is_milestone": true,
+      "order": 3,
+      "created_at": "2026-09-15T10:00:00Z"
+    },
+    {
+      "id": "task-c05",
+      "branch_id": "branch-fitness",
+      "title": "Completed 12-week strength block",
+      "done": true,
+      "completed_date": "2026-04-05",
+      "due_date": null,
+      "is_milestone": true,
+      "order": 0,
+      "created_at": "2026-01-05T10:00:00Z"
+    },
+    {
+      "id": "task-c06",
+      "branch_id": "branch-fitness",
+      "title": "Ran first sub-23 minute 5K",
+      "done": true,
+      "completed_date": "2026-07-19",
+      "due_date": null,
+      "is_milestone": true,
+      "order": 1,
+      "created_at": "2026-05-01T10:00:00Z"
+    },
+    {
+      "id": "task-c07",
+      "branch_id": "branch-fitness",
+      "title": "Climbed first V5 boulder problem",
+      "done": true,
+      "completed_date": "2026-10-11",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 2,
+      "created_at": "2026-08-10T10:00:00Z"
+    },
+    {
+      "id": "task-c08",
+      "branch_id": "branch-fitness",
+      "title": "Morning mobility & zone-2 cycle",
+      "done": true,
+      "completed_date": "2026-12-24",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 3,
+      "created_at": "2026-12-20T10:00:00Z"
+    },
+    {
+      "id": "task-c09",
+      "branch_id": "branch-finance",
+      "title": "Built 6-month emergency fund",
+      "done": true,
+      "completed_date": "2026-06-01",
+      "due_date": null,
+      "is_milestone": true,
+      "order": 0,
+      "created_at": "2026-01-03T10:00:00Z"
+    },
+    {
+      "id": "task-c10",
+      "branch_id": "branch-finance",
+      "title": "Automated monthly index ETF transfers",
+      "done": true,
+      "completed_date": "2026-09-02",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 1,
+      "created_at": "2026-08-15T10:00:00Z"
+    },
+    {
+      "id": "task-c11",
+      "branch_id": "branch-finance",
+      "title": "Reviewed Q4 cash runway and recurring bills",
+      "done": true,
+      "completed_date": "2026-12-18",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 2,
+      "created_at": "2026-12-10T10:00:00Z"
+    },
+    {
+      "id": "task-c12",
+      "branch_id": "branch-projects",
+      "title": "Launched personal OS dashboard locally",
+      "done": true,
+      "completed_date": "2026-10-28",
+      "due_date": null,
+      "is_milestone": true,
+      "order": 0,
+      "created_at": "2026-09-20T10:00:00Z"
+    },
+    {
+      "id": "task-c13",
+      "branch_id": "branch-projects",
+      "title": "Added dark & daylight Swiss instrument themes",
+      "done": true,
+      "completed_date": "2026-12-19",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 1,
+      "created_at": "2026-12-12T10:00:00Z"
+    },
+    {
+      "id": "task-c14",
+      "branch_id": "branch-relationships",
+      "title": "Hosted autumn dinner for close friends",
+      "done": true,
+      "completed_date": "2026-10-18",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 0,
+      "created_at": "2026-10-01T10:00:00Z"
+    },
+    {
+      "id": "task-c15",
+      "branch_id": "branch-relationships",
+      "title": "Weekend road trip with family",
+      "done": true,
+      "completed_date": "2026-11-28",
+      "due_date": null,
+      "is_milestone": true,
+      "order": 1,
+      "created_at": "2026-10-25T10:00:00Z"
+    },
+    {
+      "id": "task-c16",
+      "branch_id": "branch-learning",
+      "title": "Finished Designing Data-Intensive Applications",
+      "done": true,
+      "completed_date": "2026-09-14",
+      "due_date": null,
+      "is_milestone": true,
+      "order": 0,
+      "created_at": "2026-02-01T10:00:00Z"
+    },
+    {
+      "id": "task-c17",
+      "branch_id": "branch-learning",
+      "title": "Built PostgreSQL indexing benchmark lab",
+      "done": true,
+      "completed_date": "2026-12-22",
+      "due_date": null,
+      "is_milestone": false,
+      "order": 1,
+      "created_at": "2026-12-15T10:00:00Z"
+    },
+    {
+      "id": "task-o01",
+      "branch_id": "branch-projects",
+      "title": "Publish clean open-source starter template",
+      "done": false,
+      "completed_date": null,
+      "due_date": "2026-12-28",
+      "is_milestone": false,
+      "order": 2,
+      "created_at": "2026-12-24T10:00:00Z"
+    },
+    {
+      "id": "task-o02",
+      "branch_id": "branch-work",
+      "title": "Draft Q1 engineering roadmap & priorities",
+      "done": false,
+      "completed_date": null,
+      "due_date": "2026-12-30",
+      "is_milestone": false,
+      "order": 4,
+      "created_at": "2026-12-23T10:00:00Z"
+    },
+    {
+      "id": "task-o03",
+      "branch_id": "branch-finance",
+      "title": "Triage 2 unclassified December transactions",
+      "done": false,
+      "completed_date": null,
+      "due_date": "2026-12-27",
+      "is_milestone": false,
+      "order": 3,
+      "created_at": "2026-12-25T10:00:00Z"
+    },
+    {
+      "id": "task-o04",
+      "branch_id": "branch-fitness",
+      "title": "Program January strength & running split",
+      "done": false,
+      "completed_date": null,
+      "due_date": "2026-12-31",
+      "is_milestone": false,
+      "order": 4,
+      "created_at": "2026-12-24T10:00:00Z"
+    },
+    {
+      "id": "task-o05",
+      "branch_id": "branch-learning",
+      "title": "Watch PostgreSQL composite indexing deep dive",
+      "done": false,
+      "completed_date": null,
+      "due_date": null,
+      "is_milestone": false,
+      "order": 2,
+      "created_at": "2026-12-25T10:00:00Z"
+    },
+    {
+      "id": "task-o06",
+      "branch_id": "branch-relationships",
+      "title": "Plan New Year brunch with college friends",
+      "done": false,
+      "completed_date": null,
+      "due_date": "2026-12-29",
+      "is_milestone": false,
+      "order": 2,
+      "created_at": "2026-12-22T10:00:00Z"
+    },
+    {
+      "id": "task-o07",
+      "branch_id": "branch-projects",
+      "title": "Add keyboard shortcut cheat sheet to docs",
+      "done": false,
+      "completed_date": null,
+      "due_date": null,
+      "is_milestone": false,
+      "order": 3,
+      "created_at": "2026-12-25T12:00:00Z"
+    },
+    {
+      "id": "task-o08",
+      "branch_id": "branch-work",
+      "title": "Pair with teammate on latency profiling",
+      "done": false,
+      "completed_date": null,
+      "due_date": null,
+      "is_milestone": false,
+      "order": 5,
+      "created_at": "2026-12-25T14:00:00Z"
+    }
+  ],
+  "top3": [
+    {
+      "task_id": "task-o01"
+    },
+    {
+      "task_id": "task-o02"
+    },
+    {
+      "task_id": "task-o04"
+    }
+  ],
+  "daily_top3": [
+    {
+      "task_id": "task-o01"
+    },
+    {
+      "task_id": "task-o03"
+    },
+    {
+      "task_id": "task-o06"
+    }
+  ],
+  "people": [
+    {
+      "id": "person-01",
+      "name": "Alex Rivera",
+      "direction": "reach_out",
+      "branch_id": "branch-relationships",
+      "topic": "Catch up over coffee next week",
+      "follow_up_date": "2026-12-27",
+      "done": false,
+      "completed_date": null
+    },
+    {
+      "id": "person-02",
+      "name": "Jordan Kim",
+      "direction": "waiting_on",
+      "branch_id": "branch-work",
+      "topic": "Feedback on Q1 architecture RFC",
+      "follow_up_date": "2026-12-29",
+      "done": false,
+      "completed_date": null
+    },
+    {
+      "id": "person-03",
+      "name": "Sam Patel",
+      "direction": "reach_out",
+      "branch_id": "branch-projects",
+      "topic": "Share Atlas starter repo & demo",
+      "follow_up_date": "2026-12-26",
+      "done": false,
+      "completed_date": null
+    },
+    {
+      "id": "person-04",
+      "name": "Dana Brooks",
+      "direction": "waiting_on",
+      "branch_id": "branch-fitness",
+      "topic": "Confirm Saturday climbing session",
+      "follow_up_date": "2026-12-28",
+      "done": false,
+      "completed_date": null
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-2026-w51",
+      "date": "2026-12-20",
+      "week_of": "2026-12-14",
+      "wins": {
+        "branch-projects": "Shipped Swiss Daylight + Dark themes",
+        "branch-finance": "Verified Q4 cash runway and recurring bills",
+        "branch-fitness": "Hit 4/4 weekly movement sessions"
+      },
+      "top3_titles": [
+        "Publish clean open-source starter template",
+        "Draft Q1 engineering roadmap & priorities",
+        "Triage 2 unclassified December transactions"
+      ],
+      "notes": "Morning deep focus blocks worked best before opening messages."
+    }
+  ],
+  "receipts": [],
+  "failures": []
+}
