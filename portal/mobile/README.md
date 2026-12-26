@@ -9,6 +9,8 @@ Four tabs: **Home · Drills · Life · Account**.
 
 - **Home** is the launchpad. Focus, Learn and Finance open on top of it (a stack with a "‹ Home" control), so Home stays highlighted
   while you are in them. Opening one of them directly, from a link or a notification, still leaves Home underneath.
+- **Life** has three views: **Tree**, **Branches** and **People** (`/life?tab=tree|branches|people`). The day's quick actions
+  (Top 3, roots, tasks due, quick add) live on Home.
 - **Drills** and **Life** are tabs because they are used most. **Account** holds the server and pairing, appearance, privacy
   (hide amounts), notification status, pending-sync count with a refresh and a safe "clear cached data", and versions.
 - Group folders such as `(tabs)` and `(home)` are not part of a URL, so `/`, `/focus`, `/learn`, `/finance`, `/drills`, `/life`
@@ -25,6 +27,16 @@ accuracy; Learn: up next and the queue; Finance: spending against its target, ne
 own and shows "Unavailable" by itself if its workspace can't be read. The Finance card carries raw numbers and formats them through
 the Hide setting, and its pace bar hides with the amounts. Pull down to refresh everything. What each card says is computed in
 `src/lib/home.ts`.
+
+### Life: Branches and People
+
+**Branches** lists each branch with its open count, when it was last touched and its live Focus time. Tap one to open it: its tasks (tap to complete, or to
+reopen from "Show completed"), tags for Next, Top 3, milestone and due date, a **Pin** button for today's Top 3 (it refuses
+when three open priorities are already pinned, rather than dropping one), and an add-task field with Milestone and Due today.
+Below the branches are the **roots**: hydration, how long they have been dry, what they feed, and a water button (auto-fed
+roots show "Auto-watered"). **People** groups follow-ups by Overdue / Due today / This week / Later, filters by Reach out
+or Waiting on, checks people off and reopens them, snoozes by 3 or 7 days, flips the direction, and adds a person with
+quick follow-up dates. Reordering, editing and deleting tasks, people and roots stay in the web app.
 
 ## Data stores
 
@@ -91,7 +103,7 @@ arrives while the tree is on screen, including growth made on another tab or ano
 are skipped under iOS Reduce Motion, while scrubbing or playing the year, and when the tree is not visible. Built on
 Reanimated; the timing curves and pulse path come from the web's CSS and geometry.
 
-**Life → Today** has the rest of Life: Top 3, roots, tasks due, quick task, branches and people.
+
 
 Life shows the Top 3 (today / this week), roots (tap to water; Focus- and review-fed
 roots are automatic), tasks due today, a quick-task bar, each branch's next action, and people follow-ups. Pinning

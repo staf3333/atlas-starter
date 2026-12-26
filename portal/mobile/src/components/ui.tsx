@@ -91,19 +91,30 @@ export function Button({ label, onPress, disabled, variant = "primary" }: { labe
   );
 }
 
-/** A tappable row with a checkbox, sized for thumbs. */
-export function CheckRow({ label, detail, done, accent, onPress }: { label: string; detail?: string; done: boolean; accent?: string; onPress: () => void }) {
+/** A tappable row with a checkbox, sized for thumbs. `tags` are small labels under the title; `trailing` is an extra control at the end. */
+export function CheckRow({ label, detail, done, accent, onPress, tags, trailing }: {
+  label: string; detail?: string; done: boolean; accent?: string; onPress: () => void;
+  tags?: { text: string; tone: "neutral" | "bad" | "accent" }[]; trailing?: ReactNode;
+}) {
   const t = useTheme();
   return (
-    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: done }} onPress={onPress} style={[s.row, { borderBottomColor: t.border }]}>
-      <View style={[s.box, { borderColor: done ? t.accentSolid : t.borderStrong, backgroundColor: done ? t.accentSolid : t.surfaceInput }]}>
-        {done ? <Text style={{ color: "#fff", fontSize: 13, fontWeight: "700" }}>✓</Text> : null}
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={{ color: done ? t.inkMuted : t.ink, fontSize: type.row, textDecorationLine: done ? "line-through" : "none" }}>{label}</Text>
-        {detail ? <Text style={{ color: accent ?? t.inkMuted, fontSize: type.small }}>{detail}</Text> : null}
-      </View>
-    </Pressable>
+    <View style={[s.row, { borderBottomColor: t.border }]}>
+      <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: done }} accessibilityLabel={`${done ? "Reopen" : "Complete"}: ${label}`} onPress={onPress} style={s.rowMain} hitSlop={{ top: 6, bottom: 6, left: 6 }}>
+        <View style={[s.box, { borderColor: done ? t.accentSolid : t.borderStrong, backgroundColor: done ? t.accentSolid : t.surfaceInput }]}>
+          {done ? <Text style={{ color: "#fff", fontSize: 13, fontWeight: "700" }}>✓</Text> : null}
+        </View>
+        <View style={{ flex: 1, paddingVertical: 2 }}>
+          <Text style={{ color: done ? t.inkMuted : t.ink, fontSize: type.row, textDecorationLine: done ? "line-through" : "none" }}>{label}</Text>
+          {detail ? <Text style={{ color: accent ?? t.inkMuted, fontSize: type.small }}>{detail}</Text> : null}
+          {tags && tags.length > 0 ? (
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 3 }}>
+              {tags.map(tag => <Text key={tag.text} mono style={{ fontSize: 11, fontWeight: "600", color: tag.tone === "bad" ? t.negative : tag.tone === "accent" ? t.accent : t.inkMuted }}>{tag.text}</Text>)}
+            </View>
+          ) : null}
+        </View>
+      </Pressable>
+      {trailing}
+    </View>
   );
 }
 
@@ -185,7 +196,8 @@ const s = StyleSheet.create({
   screen: { padding: space.lg, gap: space.lg, paddingBottom: 40 },
   sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 6, borderBottomWidth: StyleSheet.hairlineWidth },
   button: { minHeight: TOUCH, borderRadius: radius.sm, borderWidth: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },
-  row: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 48, paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth },
+  row: { flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 48, paddingVertical: 4, borderBottomWidth: StyleSheet.hairlineWidth },
+  rowMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.md },
   box: { width: 22, height: 22, borderRadius: radius.sm, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
   chip: { minHeight: 36, paddingHorizontal: space.md, borderWidth: 1, borderRadius: radius.sm, justifyContent: "center" },
   strip: { flexGrow: 0, borderBottomWidth: StyleSheet.hairlineWidth },

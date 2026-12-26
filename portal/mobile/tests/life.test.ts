@@ -243,3 +243,88 @@ test("pulse and sprout timing match the web's keyframes", async () => {
   assert.equal(shouldAnimate(on), true);
   for (const off of [{ visible: false }, { live: false }, { scrubbing: true }, { reduceMotion: true }]) assert.equal(shouldAnimate({ ...on, ...off }), false);
 });
+
+// ---- Branches and people --------------------------------------------------------------------------------------------
+test("due labels read naturally from overdue to far off", async () => {
+  const { dueLabel } = await import("../src/lib/life-lists");
+  assert.equal(dueLabel("2026-12-23", "2026-12-26"), "3d overdue");
+  assert.equal(dueLabel("2026-12-26", "2026-12-26"), "Today");
+  assert.equal(dueLabel("2026-12-27", "2026-12-26"), "Tomorrow");
+  assert.match(dueLabel("2026-12-30", "2026-12-26"), /^Wed, Dec 30$/);
+  assert.equal(dueLabel("2027-02-10", "2026-12-26"), "Feb 10");
+});
+
+test("adding a task puts it on its branch as the open task, with milestone and due date as chosen", async () => {
+  const { newTask } = await import("../src/lib/life-lists");
+  const { openTasks, nextAction } = await import("atlas-life/analytics");
+  const { parseLifeData } = await import("atlas-life/decoder");
+  const data = parseLifeData(demoData.data ?? demoData);
+  const branch = data.branches.find(b => !b.archived)!;
+  assert.equal(newTask({ id: "task-n1", branchId: branch.id, title: "   ", milestone: false, dueToday: false, today: "2026-12-26", nowIso: NOW }), null);
+  const task = newTask({ id: "task-n1", branchId: branch.id, title: "  Ship the phone app  ", milestone: true, dueToday: true, today: "2026-12-26", nowIso: NOW })!;
+  assert.deepEqual([task.title, task.is_milestone, task.due_date], ["Ship the phone app", true, "2026-12-26"]);
+  const next = applyLifeOps(data, [makeOp({ action: "upsert_task", task }, "req-nt-1")], NOW);
+  assert.ok(openTasks(next, branch.id).some(t => t.id === "task-n1"));
+  assert.ok(nextAction(next, branch.id));
+  assert.equal(newTask({ id: "task-n2", branchId: branch.id, title: "x".repeat(400), milestone: false, dueToday: false, today: "2026-12-26", nowIso: NOW })!.title.length, 160);
+});
+
+test("completing and reopening a task round-trips, and the tags describe it", async () => {
+  const { completeTask, reopenTask, taskTags, completedFor } = await import("../src/lib/life-lists");
+  const { parseLifeData } = await import("atlas-life/decoder");
+  const data = parseLifeData(demoData.data ?? demoData);
+  const open = data.tasks.find(t => !t.done && t.due_date)!;
+  const today = "2026-12-26";
+  const done = applyLifeOps(data, [makeOp(completeTask(open, today), "req-ct-1")], NOW);
+  assert.ok(completedFor(done, open.branch_id).some(t => t.id === open.id));
+  const back = applyLifeOps(done, [makeOp(reopenTask(open, today), "req-ct-2")], NOW);
+  assert.equal(back.tasks.find(t => t.id === open.id)!.done, false);
+  const tags = taskTags(data, open, today, true).map(t => t.text);
+  assert.ok(tags.includes("Next"));
+  assert.ok(tags.some(t => /^(Overdue|Due) /.test(t)));
+  const finished = done.tasks.find(t => t.id === open.id)!;
+  assert.ok(taskTags(done, finished, today, false).some(t => /^[A-Z][a-z]{2} \d+$/.test(t.text)), "a finished task shows its completion date");
+});
+
+test("pinning to today's Top 3 fills up to three, then refuses instead of dropping a priority", async () => {
+  const { pinToToday } = await import("../src/lib/life-lists");
+  let data = { ...base(), tasks: [] as LifeData["tasks"] };
+  const make = (n: number) => ({ id: `task-pin-${n}`, branch_id: "branch-work", title: `Task ${n}`, done: false, completed_date: null, due_date: null, is_milestone: false, order: n, created_at: NOW });
+  data = applyLifeOps({ ...data, tasks: [1, 2, 3, 4].map(make) }, [], NOW);
+  for (const n of [1, 2, 3]) {
+    const pin = pinToToday(data, data.tasks.find(t => t.id === `task-pin-${n}`)!);
+    assert.ok(pin.action, pin.message);
+    data = applyLifeOps(data, [makeOp(pin.action!, `req-pin-${n}`)], NOW);
+  }
+  assert.equal(data.daily_top3.length, 3);
+  const full = pinToToday(data, data.tasks.find(t => t.id === "task-pin-4")!);
+  assert.equal(full.action, null);
+  assert.match(full.message, /full/i);
+  const unpin = pinToToday(data, data.tasks.find(t => t.id === "task-pin-1")!);
+  assert.match(unpin.message, /Unpinned/);
+  assert.equal(unpin.action && "top3" in unpin.action ? unpin.action.top3.length : -1, 2);
+});
+
+test("people: add, snooze, flip and complete behave like the web app", async () => {
+  const { newPerson, togglePerson, followUpChoices } = await import("../src/lib/life-lists");
+  const { peopleGroups, snoozed, flipped } = await import("atlas-life/analytics");
+  const today = "2026-12-26";
+  assert.equal(newPerson({ id: "person-x1", name: "  ", direction: "reach_out", topic: "", branchId: null, followUp: today }), null);
+  const choices = followUpChoices(today);
+  assert.deepEqual(choices.map(c => c.date), ["2026-12-27", "2026-12-29", "2027-01-02", "2027-01-09", "2027-01-25"]);
+  const person = newPerson({ id: "person-x1", name: " Grace ", direction: "waiting_on", topic: "Intro call", branchId: null, followUp: choices[0].date })!;
+  assert.equal(person.name, "Grace");
+  let data = applyLifeOps(base(), [makeOp({ action: "upsert_person", person }, "req-pp-1")], NOW);
+  assert.equal(peopleGroups(data.people, "all", today).find(g => g.key === "week")!.people.length, 1);
+  assert.equal(peopleGroups(data.people, "reach_out", today).every(g => g.people.length === 0), true, "the filter hides waiting-on people");
+  // snoozing something overdue counts from today
+  const overdue = { ...person, follow_up_date: "2026-12-20" };
+  assert.equal(snoozed(overdue, 3, today).follow_up_date, "2026-12-29");
+  assert.equal(snoozed(person, 7, today).follow_up_date, "2027-01-03");
+  assert.equal(flipped(person).direction, "reach_out");
+  const done = togglePerson(person, today);
+  assert.deepEqual([done.done, done.completed_date], [true, today]);
+  data = applyLifeOps(data, [makeOp({ action: "upsert_person", person: done }, "req-pp-2")], NOW);
+  assert.equal(peopleGroups(data.people, "all", today).every(g => g.people.length === 0), true, "a completed person leaves the follow-up list");
+  assert.deepEqual([togglePerson(done, today).done, togglePerson(done, today).completed_date], [false, null], "and can be reopened");
+});
