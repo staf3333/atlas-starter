@@ -45,3 +45,19 @@ test("every workspace store is mounted by AppData", () => {
     assert.match(index, new RegExp(`use${name}Store`), `use${name}Store is exported`);
   }
 });
+
+test("every root screen is built on Screen, so the mini timer shows above the tab bar everywhere", () => {
+  const app = new URL("../src/app/(tabs)/", import.meta.url).pathname;
+  for (const file of ["(home)/index.tsx", "(home)/focus.tsx", "(home)/learn.tsx", "(home)/finance.tsx", "drills.tsx", "life.tsx", "account.tsx"]) {
+    assert.match(readFileSync(join(app, file), "utf8"), /<Screen[ >]/, `${file} uses <Screen>`);
+  }
+  const ui = readFileSync(new URL("../src/components/ui.tsx", import.meta.url), "utf8");
+  assert.match(ui, /\{mini && <MiniTimer \/>\}/);
+  assert.match(ui, /<QuickButton \/>/);
+});
+
+test("the quick-jump button never imports the sheet that imports ui (no import cycle)", () => {
+  const read = (path: string) => readFileSync(new URL(`../src/components/quick/${path}`, import.meta.url), "utf8");
+  assert.doesNotMatch(read("quick-context.tsx"), /quick-sheet|@\/components\/ui/);
+  assert.match(read("quick-provider.tsx"), /quick-sheet/);
+});

@@ -6,6 +6,7 @@ import { answerCurrentCard, createDrillSession, getSessionProgress, summarizeSes
 import { summarizeStats } from "atlas-drills/stats";
 import { Button, Chip, Eyebrow, Headline, Meter, Notice, Screen, ScreenHeader, Section } from "@/components/ui";
 import { useTheme } from "@/theme";
+import { haptic } from "@/lib/haptics";
 import { useDrillsStore } from "@/stores";
 
 const ALL = "all";
@@ -34,6 +35,7 @@ export default function Drills() {
 
   const answer = (outcome: "got_it" | "missed") => {
     if (!session || session.queue.length === 0) return;
+    if (outcome === "got_it") haptic.success(); else haptic.warning();
     void record(session.queue[0], outcome);
     setSession(answerCurrentCard(session, outcome));
     setRevealed(false);

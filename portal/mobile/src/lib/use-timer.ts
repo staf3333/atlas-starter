@@ -4,6 +4,7 @@ import { randomUUID } from "expo-crypto";
 import { completeTimerPhase, createInitialTimerSnapshot, hydrateTimerSnapshot, type CompletePhaseResult } from "atlas-focus/timer";
 import type { FocusOp, FocusSettings, TimerSnapshot } from "atlas-focus/types";
 import { AuthError, isRejection } from "./api";
+import { haptic } from "./haptics";
 import { saveOps, type FocusState } from "./focus";
 import { cancelScheduled, ensurePermission, scheduleEnd } from "./notify";
 import { endNotification, notifyAt } from "./notify-core";
@@ -73,6 +74,7 @@ export function useTimer(settings: FocusSettings | null, onSaved: (state: FocusS
     const session = result.completedSession;
     if (!session) return setBanner(null);
     setBanner(`Saved ${session.duration_minutes} min of ${session.category}`);
+    haptic.success();
     await sync([{ request_id: `req-${randomUUID()}`, action: "upsert_session", session }]);
   }, [commit, sync]);
 
@@ -120,6 +122,7 @@ export function useTimer(settings: FocusSettings | null, onSaved: (state: FocusS
     setBanner(null);
     if (current.status !== "running") setAlertsOff(!(await ensurePermission().catch(() => false)));
     setNow(Date.now());
+    haptic.medium();
     await commit(startOrPause(current, Date.now()));
   }, [commit]);
 

@@ -45,7 +45,7 @@ test("workspaces open where they say: tab workspaces have a tab, pushed ones sit
 });
 
 test("a pushed screen opened directly still has Home underneath to go back to", () => {
-  assert.match(readFileSync(join(app, "(tabs)/(home)/_layout.tsx"), "utf8"), /initialRouteName: "index"/);
+  assert.match(readFileSync(join(app, "(tabs)/(home)/_layout.tsx"), "utf8"), /anchor: "index"/);
 });
 
 test("clearing the cache can never touch unsent changes, the timer or preferences", () => {

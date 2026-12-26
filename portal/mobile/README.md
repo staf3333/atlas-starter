@@ -38,6 +38,18 @@ roots show "Auto-watered"). **People** groups follow-ups by Overdue / Due today 
 or Waiting on, checks people off and reopens them, snoozes by 3 or 7 days, flips the direction, and adds a person with
 quick follow-up dates. Reordering, editing and deleting tasks, people and roots stay in the web app.
 
+### Everywhere-features
+
+- **Mini timer.** While a focus session runs or is paused, a pill above the tab bar shows the clock on every screen except Focus itself, with
+  Pause/Resume, and opens Focus when tapped. (`Screen` renders it and reserves room for it, so no screen needs to know.)
+- **Search and quick actions.** The magnifier in every screen header opens a sheet: search screens, Life branches and actions with the web
+  app's own ranked matcher (`filterQuickJumpItems`), **Add a task** (a small capture form), start/pause/resume the timer, hide amounts, and
+  switch theme. The timer's label follows its state. Destinations are listed in `src/lib/quick-jump.ts`; a test checks each one is a real
+  screen and each `?tab=` value is one the screen accepts.
+- **Life tab badge** shows the number of overdue follow-ups (the same count as the People view), and hides at zero.
+- **Haptics** on checking things off (a firmer tap on completing), starting or pausing the timer, finishing a session, and Drills answers.
+  Not on every button.
+
 ## Data stores
 
 Each workspace's data lives in an **app-level store** (`src/stores/`), mounted once by `AppData` for the signed-in app:

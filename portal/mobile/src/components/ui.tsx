@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 import { router } from "expo-router";
+import { MINI_TIMER_HEIGHT, MiniTimer, useMiniTimerVisible } from "@/components/mini-timer";
+import { QuickButton } from "@/components/quick/quick-context";
+import { haptic } from "@/lib/haptics";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Text } from "@/components/text";
 import { radius, space, text as type, TOUCH, useTheme } from "@/theme";
@@ -22,18 +25,20 @@ export function ScreenHeader({ title, right, back }: { title: string; right?: Re
       )}
       <View style={[s.header, { borderBottomColor: t.ruleHeavy }]}>
         <Text accessibilityRole="header" style={{ fontSize: 26, fontWeight: "700", letterSpacing: -0.9, lineHeight: 30, color: t.ink }}>{title}</Text>
-        {right}
+        <View style={s.headerRight}>{right}<QuickButton /></View>
       </View>
     </View>
   );
 }
 
-/** A scrolling screen on the canvas with the standard 16pt gutter. */
+/** A scrolling screen on the canvas with the standard 16pt gutter. While the focus timer runs, a mini player sits above the tab bar. */
 export function Screen({ children, refreshControl, keyboard }: { children: ReactNode; refreshControl?: React.ReactElement<any>; keyboard?: boolean }) {
   const t = useTheme();
+  const mini = useMiniTimerVisible();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.canvas }}>
-      <ScrollView contentContainerStyle={s.screen} refreshControl={refreshControl as never} keyboardShouldPersistTaps={keyboard ? "handled" : undefined}>{children}</ScrollView>
+      <ScrollView contentContainerStyle={[s.screen, mini && { paddingBottom: 40 + MINI_TIMER_HEIGHT }]} refreshControl={refreshControl as never} keyboardShouldPersistTaps={keyboard ? "handled" : undefined}>{children}</ScrollView>
+      {mini && <MiniTimer />}
     </SafeAreaView>
   );
 }
@@ -99,7 +104,7 @@ export function CheckRow({ label, detail, done, accent, onPress, tags, trailing 
   const t = useTheme();
   return (
     <View style={[s.row, { borderBottomColor: t.border }]}>
-      <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: done }} accessibilityLabel={`${done ? "Reopen" : "Complete"}: ${label}`} onPress={onPress} style={s.rowMain} hitSlop={{ top: 6, bottom: 6, left: 6 }}>
+      <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: done }} accessibilityLabel={`${done ? "Reopen" : "Complete"}: ${label}`} onPress={() => { if (done) haptic.tick(); else haptic.success(); onPress(); }} style={s.rowMain} hitSlop={{ top: 6, bottom: 6, left: 6 }}>
         <View style={[s.box, { borderColor: done ? t.accentSolid : t.borderStrong, backgroundColor: done ? t.accentSolid : t.surfaceInput }]}>
           {done ? <Text style={{ color: "#fff", fontSize: 13, fontWeight: "700" }}>✓</Text> : null}
         </View>
@@ -192,6 +197,7 @@ export function Notice({ children, tone = "warning" }: { children: ReactNode; to
 
 const s = StyleSheet.create({
   back: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: TOUCH, alignSelf: "flex-start" },
+  headerRight: { flexDirection: "row", alignItems: "center", gap: space.sm },
   header: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: space.md, paddingBottom: space.md, borderBottomWidth: 1 },
   screen: { padding: space.lg, gap: space.lg, paddingBottom: 40 },
   sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 6, borderBottomWidth: StyleSheet.hairlineWidth },
