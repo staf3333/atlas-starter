@@ -1,7 +1,7 @@
 # Atlas mobile (iOS)
 
 Expo + React Native + TypeScript client for Atlas. It talks to the `/api/native/*` routes in `portal/web`
-using a device token, never Easy Auth cookies. Focus, Life and Drills are wired so far.
+using a device token, never Easy Auth cookies. Focus, Life, Drills and Learn are wired so far.
 
 ## Focus timer
 
@@ -50,6 +50,15 @@ and the summary shows first-try accuracy. The engine, stats and sync rules are t
 (`atlas-drills/*`). The deck is bundled from `lib/drills/deck.json` **at build time**, so deck edits need a new app
 build. Answers count immediately and are queued, in order, until the server accepts them; the server dedupes by
 `request_id`, so a retry never double-counts. Resetting stats stays in the web app.
+
+## Learn
+
+The link queue in three tiers (Now / Next / Variation) with the web app's 70/30 **Meal pick**. Tap an item to open
+it, mark it done, move it to the next tier, requeue it, or delete it (with a confirmation). Adding a link validates
+exactly as the server does (https only, a title is required) and detects video vs article from the URL. Links are
+handed to the OS only if the server's own URL check accepts them. Rules come from `portal/web/lib/learn/*`
+(`atlas-learn/*`); changes apply instantly and sync through the same ordered, retry-safe queue as the other tabs.
+Editing an item's title, URL or topic stays in the web app.
 
 ## Simulator without the sign-in sheet
 

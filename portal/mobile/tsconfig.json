@@ -17,6 +17,9 @@
       ],
       "atlas-drills/*": [
         "../web/lib/drills/*"
+      ],
+      "atlas-learn/*": [
+        "../web/lib/learn/*"
       ]
     },
     "types": [
