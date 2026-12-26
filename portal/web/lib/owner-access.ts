@@ -1,5 +1,5 @@
 import { authorized, type AuthConfig } from "./auth";
-import { NATIVE_PREFIX, bearerToken, nativeSecret, verifyDeviceToken } from "./native-auth";
+import { NATIVE_PREFIX, bearerToken, nativeDevOpen, nativeSecret, verifyDeviceToken } from "./native-auth";
 
 export type OwnerAccess = "easy-auth" | "native";
 
@@ -9,6 +9,7 @@ export type OwnerAccess = "easy-auth" | "native";
  * requests are not ambient credentials, so callers skip the same-origin check for "native".
  */
 export async function ownerAccess(request: Request, config: AuthConfig): Promise<OwnerAccess | null> {
+  if (nativeDevOpen() && new URL(request.url).pathname.startsWith(NATIVE_PREFIX)) return "native";
   const bearer = bearerToken(request.headers);
   if (bearer !== null) {
     const secret = nativeSecret();

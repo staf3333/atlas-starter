@@ -58,3 +58,12 @@ export function bearerToken(headers: Pick<Headers, "get">): string | null {
   if (header.length > MAX_AUTH_HEADER_LENGTH) return null;
   return /^Bearer +(\S+)$/i.exec(header.trim())?.[1] ?? null;
 }
+
+/**
+ * Local testing only: with ATLAS_NATIVE_DEV_OPEN=1 the native routes skip the device-token check. It is honoured only when the server
+ * is running in local mode (the demo server on 127.0.0.1) and never in a production build, so setting it on a deployed
+ * server does nothing.
+ */
+export function nativeDevOpen(env: Record<string, string | undefined> = process.env): boolean {
+  return env.ATLAS_NATIVE_DEV_OPEN === "1" && env.ATLAS_MODE === "local" && env.NODE_ENV !== "production";
+}

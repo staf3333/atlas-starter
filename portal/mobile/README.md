@@ -194,11 +194,21 @@ Privacy: **Hide** masks every amount and is remembered; the screen is covered wh
 balances never appear in the iOS app switcher. Not yet here: category edits, the Plan
 and Flows views, manual balances and Plaid connections, and the Face ID lock the web app uses on phones.
 
-## Simulator without the sign-in sheet
+## Local testing without signing in
 
-For simulator checks you can skip pairing: pair once with curl (or the sheet), then start Metro with
-`EXPO_PUBLIC_DEV_TOKEN=<token> npm run ios`. It is read only when `__DEV__` is true, so release builds ignore it, and it
-must be a token the server issued.
+Two terminals, no pairing and no secret:
+
+```
+cd portal/web    && npm run dev:open
+cd portal/mobile && EXPO_PUBLIC_DEV_TOKEN=local-dev npm run ios
+```
+
+`dev:open` starts the demo server with `ATLAS_NATIVE_DEV_OPEN=1`, so `/api/native/*` accepts any token. The server honours the flag only
+when `ATLAS_MODE=local` and never in a production build, so setting it on a deployed server does nothing. The app reads
+`EXPO_PUBLIC_DEV_TOKEN` only when `__DEV__` is true, so release builds ignore it and still pair normally.
+
+To test the real flow against a server that checks tokens, pair once with curl (or the sheet) and pass that token as
+`EXPO_PUBLIC_DEV_TOKEN` instead; run the server without the flag.
 
 ## Tests
 

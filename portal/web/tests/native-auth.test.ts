@@ -72,3 +72,13 @@ test("every /api/native route re-exports a handler that uses ownerAccess, except
     assert.match(readFileSync(resolve(dirname(file), `${target}.ts`), "utf8"), /ownerAccess\(/, `${file} -> ${target}`);
   }
 });
+
+test("dev-open mode needs the flag, local mode, and a non-production build", async () => {
+  const { nativeDevOpen } = await import("../lib/native-auth");
+  assert.equal(nativeDevOpen({ ATLAS_NATIVE_DEV_OPEN: "1", ATLAS_MODE: "local" }), true);
+  assert.equal(nativeDevOpen({ ATLAS_MODE: "local" }), false, "off by default");
+  assert.equal(nativeDevOpen({ ATLAS_NATIVE_DEV_OPEN: "1" }), false, "not in azure mode");
+  assert.equal(nativeDevOpen({ ATLAS_NATIVE_DEV_OPEN: "1", ATLAS_MODE: "azure" }), false);
+  assert.equal(nativeDevOpen({ ATLAS_NATIVE_DEV_OPEN: "1", ATLAS_MODE: "local", NODE_ENV: "production" }), false, "never in production");
+  assert.equal(nativeDevOpen({ ATLAS_NATIVE_DEV_OPEN: "true", ATLAS_MODE: "local" }), false, "only the exact value 1");
+});
