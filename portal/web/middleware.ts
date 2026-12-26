@@ -49,6 +49,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // The app manifest, icons, signed Plaid webhook, and bearer-authenticated Muse MCP endpoint are excluded from Easy Auth too.
-  matcher: ["/((?!_next/static|_next/image|healthz|manifest\\.webmanifest|icon|apple-icon|finance/webhook$|api/mcp$|\\.auth/).*)"]
+  // The app manifest, icons, signed Plaid webhook, and bearer-authenticated Muse MCP endpoint and device-token /api/native routes are excluded from Easy Auth too.
+  matcher: ["/((?!_next/static|_next/image|healthz|manifest\\.webmanifest|icon|apple-icon|finance/webhook$|api/mcp$|api/native/|\\.auth/).*)"]
 };

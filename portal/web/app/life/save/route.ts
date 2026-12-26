@@ -1,4 +1,5 @@
-import { authorized, environmentConfig } from "../../../lib/auth";
+import { environmentConfig } from "../../../lib/auth";
+import { ownerAccess } from "../../../lib/owner-access";
 import { sameOrigin, logRejection } from "../../../lib/request";
 import { startWorker } from "../../../lib/jobs";
 import { validateLifeBatch } from "../../../lib/life/decoder";
@@ -8,11 +9,12 @@ import { MAX_PAYLOAD_BYTES, MAX_WORKER_ARG_CHARS, type LifeOp } from "../../../l
 
 export async function POST(request: Request) {
   const config = environmentConfig();
-  if (!authorized(request.headers, config)) {
+  const access = await ownerAccess(request, config);
+  if (!access) {
     logRejection("life/save", "auth", request);
     return Response.json({ error: "Access denied." }, { status: 403 });
   }
-  if (!sameOrigin(request)) {
+  if (access === "easy-auth" && !sameOrigin(request)) {
     logRejection("life/save", "origin", request);
     return Response.json({ error: "Cross-origin request rejected." }, { status: 403 });
   }

@@ -1,0 +1,41 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/assets/*": [
+        "./assets/*"
+      ],
+      "atlas-focus/*": [
+        "../web/lib/focus/*"
+      ],
+      "atlas-life/*": [
+        "../web/lib/life/*"
+      ],
+      "atlas-drills/*": [
+        "../web/lib/drills/*"
+      ],
+      "atlas-learn/*": [
+        "../web/lib/learn/*"
+      ],
+      "atlas-finance/*": [
+        "../web/lib/finance/*"
+      ],
+      "atlas-lib/*": [
+        "../web/lib/*"
+      ]
+    },
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ]
+}

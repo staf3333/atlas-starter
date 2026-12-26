@@ -281,8 +281,8 @@ resource auth 'Microsoft.App/containerApps/authConfigs@2024-03-01' = {
     globalValidation: {
       unauthenticatedClientAction: 'RedirectToLoginPage'
       redirectToProvider: google ? 'google' : 'azureActiveDirectory'
-      // The app manifest and icons carry no data; /finance/webhook verifies Plaid ES256 JWTs; /api/mcp checks its own bearer tokens and answers 503 unless enabled.
-      excludedPaths: ['/healthz', '/manifest.webmanifest', '/icon', '/apple-icon', '/finance/webhook', '/api/mcp']
+      // The app manifest and icons carry no data; /finance/webhook verifies Plaid ES256 JWTs; /api/mcp checks its own bearer tokens and answers 503 unless enabled; /api/native/* checks its own device tokens (the native token route also needs ATLAS_NATIVE_SECRET).
+      excludedPaths: ['/healthz', '/manifest.webmanifest', '/icon', '/apple-icon', '/finance/webhook', '/api/mcp', '/api/native/*']
     }
     // Long session for the home-screen app; on phones the Face ID lock guards each visit.
     login: { cookieExpiration: { convention: 'FixedTime', timeToExpiration: '30.00:00:00' } }

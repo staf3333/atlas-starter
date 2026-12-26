@@ -1,10 +1,11 @@
-import { authorized, environmentConfig } from "../../../lib/auth";
+import { environmentConfig } from "../../../lib/auth";
+import { ownerAccess } from "../../../lib/owner-access";
 import { readLearnState } from "../../../lib/learn/read-state";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  if (!authorized(request.headers, environmentConfig())) {
+  if (!await ownerAccess(request, environmentConfig())) {
     return new Response("Access denied", { status: 403 });
   }
   try {

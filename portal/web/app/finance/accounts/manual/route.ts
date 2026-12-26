@@ -1,4 +1,5 @@
-import { authorized, environmentConfig } from "../../../../lib/auth";
+import { environmentConfig } from "../../../../lib/auth";
+import { ownerAccess } from "../../../../lib/owner-access";
 import { sameOrigin, logRejection } from "../../../../lib/request";
 import { startWorker } from "../../../../lib/jobs";
 import { validateManualBalance } from "../../../../lib/finance/accounts";
@@ -8,11 +9,12 @@ const NO_STORE = { "Cache-Control": "no-store, private" };
 
 export async function POST(request: Request) {
   const config = environmentConfig();
-  if (!authorized(request.headers, config)) {
+  const access = await ownerAccess(request, config);
+  if (!access) {
     logRejection("finance/accounts/manual", "auth", request);
     return Response.json({ error: "Access denied." }, { status: 403 });
   }
-  if (!sameOrigin(request)) {
+  if (access === "easy-auth" && !sameOrigin(request)) {
     logRejection("finance/accounts/manual", "origin", request);
     return Response.json({ error: "Cross-origin request rejected." }, { status: 403 });
   }
