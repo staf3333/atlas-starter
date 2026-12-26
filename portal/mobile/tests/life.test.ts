@@ -185,3 +185,61 @@ test("tree geometry produces drawable paths for every demo branch and root", asy
     assert.ok(leaves.flatMap(t => t.leaves).every(l => Number.isFinite(l.point.x) && Number.isFinite(l.point.y)));
   }
 });
+
+// ---- Tree motion ----------------------------------------------------------------------------------------------------
+test("growth between two snapshots names the branches that finished tasks, the roots that were watered, and the new leaves", async () => {
+  const { growthOf, growthSince, hasGrowth } = await import("../src/lib/tree-motion");
+  const { parseLifeData } = await import("atlas-life/decoder");
+  const data = parseLifeData(demoData.data ?? demoData);
+  const before = growthOf(data);
+  assert.equal(hasGrowth(growthSince(before, data)), false, "an unchanged snapshot has no growth");
+  const open = data.tasks.find(t => !t.done)!;
+  const root = data.roots[0];
+  const next = applyLifeOps(data, [
+    makeOp({ action: "complete_task", id: open.id, done: true, date: "2026-12-26" }, "req-grow-1"),
+    makeOp({ action: "log_root", log: { id: "log-grow-1", root_id: root.id, date: "2026-12-25", note: "", created_at: "2026-12-26T10:00:00.000Z" } }, "req-grow-2")
+  ], NOW);
+  const grown = growthSince(before, next);
+  assert.deepEqual(grown.branchIds, [open.branch_id]);
+  assert.deepEqual(grown.taskIds, [open.id]);
+  assert.ok(grown.rootIds.includes(root.id));
+  assert.equal(hasGrowth(grown), true);
+  // finishing a task that was already done is not growth; un-completing then re-completing is
+  const undone = applyLifeOps(next, [makeOp({ action: "complete_task", id: open.id, done: false, date: "2026-12-26" }, "req-grow-3")], NOW);
+  assert.deepEqual(growthSince(growthOf(next), undone).taskIds, []);
+});
+
+test("the pulse path runs root tip to trunk to bough, with a measurable length", async () => {
+  const { flowPoints, pathLength } = await import("../src/lib/tree-motion");
+  const { treeSetup } = await import("../src/lib/life-tree");
+  const { parseLifeData } = await import("atlas-life/decoder");
+  const { ELEVATION_COMPACT, elevationBranches, elevationRoots } = await import("atlas-life/tree-geometry");
+  const data = parseLifeData(demoData.data ?? demoData);
+  const { model } = treeSetup(data, 2026, "2026-12-26", null, false);
+  const branches = elevationBranches(model.branches.length, ELEVATION_COMPACT);
+  const roots = elevationRoots(model.roots.length, ELEVATION_COMPACT);
+  const viaRoot = flowPoints(roots[0], branches[0], 1);
+  const direct = flowPoints(null, branches[0], 1);
+  assert.ok(viaRoot.length > direct.length, "going through a root is longer than starting at the trunk");
+  assert.ok(pathLength(viaRoot) > pathLength(direct) && pathLength(direct) > 100);
+  const rootTip = roots[0].year.at(-1)!;
+  assert.deepEqual(viaRoot[0], rootTip, "it starts at the root tip");
+  assert.ok(viaRoot[0].y > ELEVATION_COMPACT.ground, "the root tip is underground");
+  assert.ok(viaRoot.at(-1)!.y < ELEVATION_COMPACT.ground, "and it ends above the soil, on the bough");
+  assert.ok(pathLength(flowPoints(null, branches[0], 0.3)) < pathLength(direct), "a branch that has grown less is a shorter path");
+  assert.equal(pathLength([]), 0);
+});
+
+test("pulse and sprout timing match the web's keyframes", async () => {
+  const { pulseOpacity, pulseDash, shouldAnimate, PULSE_MS, SPROUT_MS } = await import("../src/lib/tree-motion");
+  const near = (a: number[], b: number[]) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 1e-9, `${v} vs ${b[i]}`));
+  near([0, 0.06, 0.12, 0.5, 0.85, 0.925, 1].map(pulseOpacity), [0, 0.5, 1, 1, 1, 0.5, 0]);
+  assert.equal(pulseOpacity(-1), 0); assert.equal(pulseOpacity(2), 0);
+  const dash = pulseDash(1000);
+  assert.deepEqual([dash.dash, dash.gap, dash.from, dash.to], [120, 1200, 130, -1000]);
+  assert.ok(dash.gap > 1000, "only one dash is ever visible");
+  assert.deepEqual([PULSE_MS, SPROUT_MS], [1250, 320]);
+  const on = { visible: true, live: true, scrubbing: false, reduceMotion: false };
+  assert.equal(shouldAnimate(on), true);
+  for (const off of [{ visible: false }, { live: false }, { scrubbing: true }, { reduceMotion: true }]) assert.equal(shouldAnimate({ ...on, ...off }), false);
+});

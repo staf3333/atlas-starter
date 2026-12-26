@@ -52,7 +52,13 @@ through the soil) and **Year Rings** (the year as concentric rings), drawn from 
 roots, and a legend below. Tap a branch, root or leaf for details (and to complete a branch's next action or water a
 root), pick a year, drag the slider or press **Play Year** to watch it grow, and preview a demo year when a year is
 empty. The Elevation/Year Rings choice is saved and shared with the web app. Not here yet: the poster PNG export and the
-growth and flow animations. **Life → Today** has the rest of Life: Top 3, roots, tasks due, quick task, branches and people.
+continuous root-flow animation. Growth animates like the web app: a bright **pulse** runs from a watered root's tip, up the trunk and out along every bough it
+feeds (or along the branch that finished a task), and each new leaf **sprouts** from nothing. They play when new growth
+arrives while the tree is on screen, including growth made on another tab or another device and picked up on refresh, and
+are skipped under iOS Reduce Motion, while scrubbing or playing the year, and when the tree is not visible. Built on
+Reanimated; the timing curves and pulse path come from the web's CSS and geometry.
+
+**Life → Today** has the rest of Life: Top 3, roots, tasks due, quick task, branches and people.
 
 Life shows the Top 3 (today / this week), roots (tap to water; Focus- and review-fed
 roots are automatic), tasks due today, a quick-task bar, each branch's next action, and people follow-ups. Pinning

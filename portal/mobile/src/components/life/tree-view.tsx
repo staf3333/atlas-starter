@@ -1,5 +1,6 @@
 import Slider from "@react-native-community/slider";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useIsFocused } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { buildRootToggleAction, dateAtProgress, feedsBranch, lastTouchedLabel, nextAction, rootStatuses, shortDate } from "atlas-life/analytics";
 import { branchFocusStats, effectiveBranchLastTouched, formatBranchFocusLabel } from "atlas-life/focus-link";
@@ -8,15 +9,17 @@ import { ElevationTree, YearRings } from "@/components/life/tree-scene";
 import { Text } from "@/components/text";
 import { Button, Card, Chip, Eyebrow, Notice } from "@/components/ui";
 import { newId } from "@/lib/ids";
+import { growthOf, growthSince, hasGrowth, PULSE_MS, shouldAnimate, type Growth, type TreePulse } from "@/lib/tree-motion";
+import { useReduceMotion } from "@/lib/use-reduce-motion";
 import { rootLevels, sameNode, TREE_PALETTE, treeSetup, treeYears, type TreeNode } from "@/lib/life-tree";
 import { radius, space, useLifeColor, useTheme } from "@/theme";
 
 const PLAY_MS = 9000;
 const VIEWS: [TreeViewKind, string][] = [["elevation", "Elevation"], ["year_rings", "Year Rings"]];
 
-type Props = { data: LifeData; focus: LifeFocusSummary | null; today: string; act: (action: LifeAction) => Promise<string | null> };
+type Props = { data: LifeData; focus: LifeFocusSummary | null; today: string; act: (action: LifeAction) => Promise<string | null>; /** False while another Life tab is showing; growth that happens meanwhile plays when the tree returns. */ active?: boolean };
 
-export function TreeView({ data, focus, today, act }: Props) {
+export function TreeView({ data, focus, today, act, active: shown = true }: Props) {
   const t = useTheme();
   const tint = useLifeColor();
   const [view, setView] = useState<TreeViewKind>(data.settings.default_tree_view);
@@ -26,6 +29,13 @@ export function TreeView({ data, focus, today, act }: Props) {
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<TreeNode | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [pulse, setPulse] = useState<TreePulse | null>(null);
+  const [sprouting, setSprouting] = useState<ReadonlySet<string>>(new Set());
+  const seen = useRef<Growth | null>(null);
+  const expiry = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const focused = useIsFocused();
+  const reduceMotion = useReduceMotion();
+  const visible = shown && focused;
 
   // A default changed in Settings or on another device moves the open tree with it.
   useEffect(() => setView(data.settings.default_tree_view), [data.settings.default_tree_view]);
@@ -56,17 +66,36 @@ export function TreeView({ data, focus, today, act }: Props) {
     return () => { if (frame.current !== null) cancelAnimationFrame(frame.current); };
   }, [playing, end]);
 
+  // New completions and waterings send a pulse up the tree and sprout their leaves. The comparison only advances while the
+  // tree is on screen, so growth made on another tab (or another device, after a refresh) plays when you come back to it.
+  useEffect(() => {
+    if (!visible) return;
+    const before = seen.current;
+    seen.current = growthOf(data);
+    if (!before) return;
+    const grown = growthSince(before, data);
+    if (!hasGrowth(grown)) return;
+    setPulse(current => ({ key: (current?.key ?? 0) + 1, branchIds: grown.branchIds, rootIds: grown.rootIds }));
+    setSprouting(new Set(grown.taskIds));
+    // Once played, forget it, so scrubbing or switching tabs never replays a stale pulse.
+    if (expiry.current) clearTimeout(expiry.current);
+    expiry.current = setTimeout(() => { setPulse(null); setSprouting(new Set()); expiry.current = null; }, PULSE_MS + 200);
+  }, [visible, data]);
+  useEffect(() => () => { if (expiry.current) clearTimeout(expiry.current); }, []);
+
+  const animate = shouldAnimate({ visible, live, scrubbing: playing, reduceMotion });
+
   const choose = (next: TreeViewKind) => {
     setView(next);
     if (next !== data.settings.default_tree_view) void act({ action: "update_settings", settings: { ...data.settings, default_tree_view: next } });
   };
   const pickYear = (next: number) => { setYear(next); setScrub(null); setPlaying(false); setSelected(null); };
-  const select = (node: TreeNode) => setSelected(current => (sameNode(current, node) ? null : node));
+  const select = useCallback((node: TreeNode) => setSelected(current => (sameNode(current, node) ? null : node)), []);
   const run = async (action: LifeAction) => setMessage(await act(action));
 
   const mode = t.scheme;
   const palette = TREE_PALETTE[mode];
-  const scene = { model, levels, progress, mode, active: selected, selectedId: selected?.id ?? null, onSelect: select };
+  const scene = { model, levels, progress, mode, active: selected, selectedId: selected?.id ?? null, onSelect: select, pulse: animate ? pulse : null, sprouting: animate ? sprouting : undefined };
   const grownEvents = model.branches.flatMap(item => item.events).filter(event => event.at <= progress);
   const blossoms = grownEvents.filter(event => event.milestone).length;
 

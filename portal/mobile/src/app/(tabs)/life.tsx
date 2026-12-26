@@ -63,7 +63,7 @@ export default function Life() {
         {message && <Notice tone="bad">{message}</Notice>}
         <TabStrip active={tab} onChange={setTab} tabs={[{ key: "tree", label: "Tree" }, { key: "today", label: "Today" }]} />
 
-        {tab === "tree" && <TreeView data={view} focus={focus ?? null} today={today} act={act} />}
+        <View style={{ display: tab === "tree" ? "flex" : "none" }}><TreeView data={view} focus={focus ?? null} today={today} act={act} active={tab === "tree"} /></View>
 
         {tab === "today" && <>
         <Section title="Top 3">

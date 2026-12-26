@@ -5,17 +5,23 @@
  */
 import { memo, useId, useMemo } from "react";
 import Svg, { ClipPath, Circle, Defs, G, Line, LinearGradient, Path, RadialGradient, Rect, Stop, Text as SvgText } from "react-native-svg";
-import type { TreeModel } from "atlas-life/analytics";
+import { feedsBranch, type TreeModel } from "atlas-life/analytics";
 import {
   ELEVATION_COMPACT, RINGS, arcPath, canopyArc, elevationBranches, elevationRoots, leafPath, pointAt, polar, ribbon, ringRadius,
   ringSpines, rootlets, sectorAngle, slice, smoothPath, starPath, twigs, type Twig
 } from "atlas-life/tree-geometry";
 import { LIFE_COLORS, type LifeColor } from "atlas-life/types";
+import { PulsePath, Sprout } from "@/components/life/tree-effects";
 import { related, TREE_PALETTE, type RootLevel, type TreeNode } from "@/lib/life-tree";
+import { flowPoints, pathLength, type TreePulse } from "@/lib/tree-motion";
 import { numFamily } from "@/theme/fonts";
 
 type Mode = "dark" | "light";
-type Props = { model: TreeModel; levels: Record<string, RootLevel>; progress: number; mode: Mode; active?: TreeNode | null; selectedId?: string | null; onSelect: (node: TreeNode) => void };
+type Props = {
+  model: TreeModel; levels: Record<string, RootLevel>; progress: number; mode: Mode; active?: TreeNode | null; selectedId?: string | null; onSelect: (node: TreeNode) => void;
+  /** The growth to celebrate: a pulse up the tree and a sprout for each new leaf. Only passed while effects should play. */
+  pulse?: TreePulse | null; sprouting?: ReadonlySet<string>;
+};
 
 const DRY: RootLevel = { level: 0, dry: true, flowing: false };
 const SAPLING = 0.1;
@@ -26,7 +32,7 @@ const countLeaves = (items: Twig[]) => items.reduce((sum, twig) => sum + twig.le
 const degrees = (radians: number) => (radians * 180) / Math.PI;
 const HIT = "transparent";
 
-function Foliage({ items, color, mode, branchId, scale, selectedId, onSelect }: { items: Twig[]; color: string; mode: Mode; branchId: string; scale: number; selectedId?: string | null; onSelect: (node: TreeNode) => void }) {
+function Foliage({ items, color, mode, branchId, scale, selectedId, onSelect, sprouting }: { items: Twig[]; color: string; mode: Mode; branchId: string; scale: number; selectedId?: string | null; onSelect: (node: TreeNode) => void; sprouting?: ReadonlySet<string> }) {
   const palette = TREE_PALETTE[mode];
   return <>
     {items.map(twig => <Path key={twig.id} d={twig.path} fill="none" stroke={color} strokeOpacity={0.75} strokeWidth={1.25 * scale} strokeLinecap="round" />)}
@@ -36,21 +42,23 @@ function Foliage({ items, color, mode, branchId, scale, selectedId, onSelect }: 
         <G key={event.id} transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)})`} onPress={() => onSelect({ kind: "leaf", id: event.id, branchId })}>
           <Circle r={14 * scale} fill={HIT} />
           {selectedId === event.id && <Circle r={(star ? 17 : 13) * scale} fill="none" stroke={palette.ink} strokeWidth={1} strokeDasharray="2 3" />}
-          {star ? <>
-            <Circle r={13 * scale} fill={color} opacity={mode === "dark" ? 0.2 : 0.14} />
-            <Path d={starPath(11 * scale)} fill={color} />
-            <Circle r={2.6 * scale} fill={palette.core} />
-          </> : <G transform={`rotate(${degrees(angle).toFixed(1)}) scale(${(size * scale).toFixed(3)})`}>
-            <Path d={leafPath(13)} fill={color} fillOpacity={0.86} />
-            <Path d="M2 0H10" stroke={palette.bg} strokeWidth={0.7} strokeOpacity={0.6} />
-          </G>}
+          <Sprout animate={sprouting?.has(event.id) ?? false}>
+            {star ? <>
+              <Circle r={13 * scale} fill={color} opacity={mode === "dark" ? 0.2 : 0.14} />
+              <Path d={starPath(11 * scale)} fill={color} />
+              <Circle r={2.6 * scale} fill={palette.core} />
+            </> : <G transform={`rotate(${degrees(angle).toFixed(1)}) scale(${(size * scale).toFixed(3)})`}>
+              <Path d={leafPath(13)} fill={color} fillOpacity={0.86} />
+              <Path d="M2 0H10" stroke={palette.bg} strokeWidth={0.7} strokeOpacity={0.6} />
+            </G>}
+          </Sprout>
         </G>
       );
     }))}
   </>;
 }
 
-export const ElevationTree = memo(function ElevationTree({ model, levels, progress, mode, active, selectedId, onSelect }: Props) {
+export const ElevationTree = memo(function ElevationTree({ model, levels, progress, mode, active, selectedId, onSelect, pulse, sprouting }: Props) {
   const layout = ELEVATION_COMPACT;
   const palette = TREE_PALETTE[mode];
   const count = model.branches.length;
@@ -60,6 +68,19 @@ export const ElevationTree = memo(function ElevationTree({ model, levels, progre
   const foliage = useMemo(() => model.branches.map((item, index) => twigs(item.events, strands[index], { min: 17, max: 48 })), [model.branches, strands]);
   const capillaries = useMemo(() => model.roots.map((item, index) => rootlets(item.monthly, roots[index], 24)), [model.roots, roots]);
   const trunk = Math.max(9, 74 / Math.max(3, count));
+  // Each pulse runs from a watered root's tip, up the trunk, to every branch it feeds; a finished task pulses its own bough.
+  const pulses = useMemo(() => {
+    if (!pulse) return [];
+    const make = (root: number | null, above: number, tint: LifeColor) => {
+      const points = flowPoints(root === null ? null : roots[root], strands[above], progress);
+      return { d: smoothPath(points), length: pathLength(points), color: tint };
+    };
+    return [
+      ...model.roots.flatMap(({ root }, below) => pulse.rootIds.includes(root.id)
+        ? model.branches.flatMap(({ branch }, above) => (feedsBranch(root, branch.id) ? [make(below, above, root.color)] : [])) : []),
+      ...model.branches.flatMap(({ branch }, above) => (pulse.branchIds.includes(branch.id) ? [make(null, above, branch.color)] : []))
+    ];
+  }, [pulse, model, roots, strands, progress]);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const num = numFamily(400), numBold = numFamily(700);
 
@@ -142,7 +163,7 @@ export const ElevationTree = memo(function ElevationTree({ model, levels, progre
                 return 1.1 + Math.max(1.6, bough * (1 - out) ** 1.05 * (1 - 0.3 * out));
               })} />
             </G>
-            <Foliage items={visible} color={color} mode={mode} branchId={branch.id} scale={scale} selectedId={selectedId} onSelect={onSelect} />
+            <Foliage items={visible} color={color} mode={mode} branchId={branch.id} scale={scale} selectedId={selectedId} onSelect={onSelect} sprouting={sprouting} />
             <G pointerEvents="none">
               <Circle cx={tip.x} cy={tip.y - 15} r={13} fill={palette.bg} stroke={color} strokeWidth={1.4} />
               <SvgText x={tip.x} y={tip.y - 10} textAnchor="middle" fill={palette.ink} fontFamily={numBold} fontSize={14}>{index + 1}</SvgText>
@@ -150,13 +171,14 @@ export const ElevationTree = memo(function ElevationTree({ model, levels, progre
           </G>
         );
       })}
+      {pulse && pulses.map((item, index) => <PulsePath key={`${pulse.key}-${index}`} d={item.d} length={item.length} color={mode === "dark" ? palette.core : treeColor(item.color, mode)} />)}
     </Svg>
   );
 });
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export const YearRings = memo(function YearRings({ model, levels, progress, mode, active, selectedId, onSelect }: Props) {
+export const YearRings = memo(function YearRings({ model, levels, progress, mode, active, selectedId, onSelect, pulse, sprouting }: Props) {
   const layout = RINGS;
   const palette = TREE_PALETTE[mode];
   const c = layout.center;
@@ -170,6 +192,15 @@ export const YearRings = memo(function YearRings({ model, levels, progress, mode
     const peak = Math.max(1, ...months);
     return months.map(value => value / peak);
   }, [model.branches]);
+  const pulses = useMemo(() => {
+    if (!pulse) return [];
+    return model.branches.flatMap(({ branch }, index) => {
+      const hit = pulse.branchIds.includes(branch.id) || model.roots.some(({ root }) => pulse.rootIds.includes(root.id) && feedsBranch(root, branch.id));
+      if (!hit) return [];
+      const points = flowPoints(null, spines[index], progress);
+      return [{ d: smoothPath(points), length: pathLength(points), color: branch.color }];
+    });
+  }, [pulse, model, spines, progress]);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const step = (layout.reach - layout.inner) / 12;
   const average = model.roots.length ? model.roots.reduce((sum, item) => sum + (levels[item.root.id]?.level ?? 0), 0) / model.roots.length : 0;
@@ -220,7 +251,7 @@ export const YearRings = memo(function YearRings({ model, levels, progress, mode
               <Circle cx={tip.x} cy={tip.y} r={18} fill={palette.bg} stroke={color} strokeWidth={1.8} />
               <SvgText x={tip.x} y={tip.y + 7} textAnchor="middle" fill={palette.ink} fontFamily={numBold} fontSize={20}>{index + 1}</SvgText>
             </G>
-            <Foliage items={visible} color={color} mode={mode} branchId={branch.id} scale={scale} selectedId={selectedId} onSelect={onSelect} />
+            <Foliage items={visible} color={color} mode={mode} branchId={branch.id} scale={scale} selectedId={selectedId} onSelect={onSelect} sprouting={sprouting} />
           </G>
         );
       })}
@@ -240,6 +271,7 @@ export const YearRings = memo(function YearRings({ model, levels, progress, mode
         );
       })}
       <SvgText x={c} y={c + 11} textAnchor="middle" fill={palette.ink} fontFamily={numSemi} fontSize={34}>{`${Math.round(average * 100)}%`}</SvgText>
+      {pulse && pulses.map((item, index) => <PulsePath key={`${pulse.key}-${index}`} d={item.d} length={item.length} color={mode === "dark" ? palette.core : treeColor(item.color, mode)} />)}
     </Svg>
   );
 });
