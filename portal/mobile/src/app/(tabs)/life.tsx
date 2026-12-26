@@ -5,15 +5,14 @@ import { activeBranches, buildQuickTask, buildRootToggleAction, lastTouchedLabel
 import type { Top3Scope } from "atlas-life/types";
 import { TreeView } from "@/components/life/tree-view";
 import { Button, Card, CheckRow, Chip, Notice, Screen, ScreenHeader, Section, TabStrip } from "@/components/ui";
-import { useSession } from "@/lib/session";
 import { useTheme, useLifeColor } from "@/theme";
-import { newId, useLife } from "@/lib/use-life";
+import { newId } from "@/lib/ids";
+import { useLifeStore } from "@/stores";
 
 export default function Life() {
   const t = useTheme();
   const tint = useLifeColor();
-  const { signedOut } = useSession();
-  const { view, focus, offline, loading, waiting, act, refresh } = useLife(signedOut);
+  const { view, focus, offline, loading, waiting, act, refresh } = useLifeStore();
   const [scope, setScope] = useState<Top3Scope>(parseTop3Scope(undefined));
   const [title, setTitle] = useState("");
   const [branchId, setBranchId] = useState<string | null>(null);

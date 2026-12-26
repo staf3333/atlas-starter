@@ -6,16 +6,14 @@ import { TOPIC_PRESETS, type LearningItem, type LearningPriority } from "atlas-l
 import { Button, Card, Chip, Eyebrow, Notice, Screen, ScreenHeader, Section } from "@/components/ui";
 import { newId } from "@/lib/ids";
 import { buildAdd, buildDelete, buildPriority, buildStatus, nextPriority, openableUrl } from "@/lib/learn-engine";
-import { useSession } from "@/lib/session";
 import { useTheme } from "@/theme";
-import { useLearn } from "@/lib/use-learn";
+import { useLearnStore } from "@/stores";
 
 const TIERS: { key: LearningPriority; label: string }[] = [{ key: "now", label: "Now" }, { key: "next", label: "Next" }, { key: "variation", label: "Variation" }];
 
 export default function Learn() {
   const t = useTheme();
-  const { signedOut } = useSession();
-  const { items, offline, loading, waiting, commit, refresh } = useLearn(signedOut);
+  const { items, offline, loading, waiting, commit, refresh } = useLearnStore();
   const [pickId, setPickId] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);

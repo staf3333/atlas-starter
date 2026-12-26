@@ -5,17 +5,15 @@ import { formatCategoryLabel, getDeckCategories, loadBundledDeck, type DrillCard
 import { answerCurrentCard, createDrillSession, getSessionProgress, summarizeSession, type DrillSessionSize, type DrillSessionState } from "atlas-drills/engine";
 import { summarizeStats } from "atlas-drills/stats";
 import { Button, Chip, Eyebrow, Headline, Meter, Notice, Screen, ScreenHeader, Section } from "@/components/ui";
-import { useSession } from "@/lib/session";
 import { useTheme } from "@/theme";
-import { useDrills } from "@/lib/use-drills";
+import { useDrillsStore } from "@/stores";
 
 const ALL = "all";
 const SIZES: DrillSessionSize[] = [10, 20, "all"];
 
 export default function Drills() {
   const t = useTheme();
-  const { signedOut } = useSession();
-  const { stats, offline, loading, waiting, record, refresh } = useDrills(signedOut);
+  const { stats, offline, loading, waiting, record, refresh } = useDrillsStore();
   const deck = useMemo<readonly DrillCard[]>(() => loadBundledDeck(), []);
   const byId = useMemo(() => new Map(deck.map(card => [card.id, card])), [deck]);
   const categories = useMemo(() => getDeckCategories(deck), [deck]);

@@ -9,6 +9,7 @@ import { JetBrainsMono_400Regular, JetBrainsMono_500Medium, JetBrainsMono_600Sem
 import { SignIn } from "@/components/sign-in";
 import { PrivacyProvider } from "@/lib/privacy";
 import { SessionProvider, useSession } from "@/lib/session";
+import { AppData } from "@/stores";
 import { ThemeProvider, useTheme } from "@/theme";
 
 void SplashScreen.preventAutoHideAsync();
@@ -19,7 +20,7 @@ function Gate() {
   if (state === "loading") return <View style={{ flex: 1, backgroundColor: t.canvas }} />;
   if (state === "signed-out") return <SignIn />;
   // A fresh epoch after (re)pairing remounts the tabs so every screen reloads with the new token.
-  return <Stack key={epoch} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.canvas } }} />;
+  return <AppData key={epoch}><Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.canvas } }} /></AppData>;
 }
 
 function Shell() {

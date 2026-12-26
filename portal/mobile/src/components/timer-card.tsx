@@ -1,18 +1,17 @@
 import { StyleSheet, View } from "react-native";
-import type { FocusSettings } from "atlas-focus/types";
 import { Text } from "@/components/text";
 import { Button, Card, Chip, Eyebrow, Headline } from "@/components/ui";
-import type { FocusState } from "@/lib/focus";
 import { formatClock, modeLabel, remainingMs } from "@/lib/timer-engine";
-import { useTimer } from "@/lib/use-timer";
+import { useFocusStore } from "@/stores";
 import { space, useTheme } from "@/theme";
 
-type Props = { settings: FocusSettings; onSaved: (state: FocusState) => void; onSignedOut: () => void };
-
-export function TimerCard({ settings, onSaved, onSignedOut }: Props) {
+/** The running timer. It lives in the app-level Focus store, so this card is just a view of it. */
+export function TimerCard() {
   const t = useTheme();
-  const { snap, now, banner, waiting, alertsOff, toggle, reset, complete, choose } = useTimer(settings, onSaved, onSignedOut);
-  if (!snap) return null;
+  const { state, timer } = useFocusStore();
+  const { snap, now, banner, waiting, alertsOff, toggle, reset, complete, choose } = timer;
+  const settings = state?.data.settings;
+  if (!snap || !settings) return null;
 
   const focus = snap.mode === "focus";
   const startLabel = snap.status === "running" ? "Pause" : snap.status === "paused" ? "Resume" : "Start";

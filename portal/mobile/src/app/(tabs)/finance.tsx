@@ -9,7 +9,7 @@ import { categoryRows, initialMonth, limitGroups, monthsOf, netWorthTrend, paceF
 import { usePrivacy } from "@/lib/privacy";
 import { useSession } from "@/lib/session";
 import { useSchemeColor, useTheme } from "@/theme";
-import { useFinance } from "@/lib/use-finance";
+import { useFinanceStore } from "@/stores";
 import { useFinanceSection } from "@/lib/use-finance-section";
 import { FlowsView } from "@/components/finance/flows-view";
 import { PlanView } from "@/components/finance/plan-view";
@@ -23,7 +23,7 @@ export default function Finance() {
   const scheme = useSchemeColor();
   const { signedOut } = useSession();
   const { hidden, toggle, money } = usePrivacy();
-  const { state, savedAt, offline, unreadable, loading, refresh } = useFinance(signedOut);
+  const { state, savedAt, offline, unreadable, loading, refresh } = useFinanceStore();
   // `/finance?tab=transactions` opens that view directly (deep links, notifications later).
   const params = useLocalSearchParams<{ tab?: string; open?: string }>();
   const [tab, setTab] = useState<Tab>(TABS.includes(params.tab as Tab) ? (params.tab as Tab) : "spending");

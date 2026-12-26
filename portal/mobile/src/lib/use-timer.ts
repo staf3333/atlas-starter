@@ -13,19 +13,24 @@ import { timerStore } from "./timer-store";
 
 const makeId = () => `sess-${randomUUID().slice(0, 12)}`;
 
-export function useTimer(settings: FocusSettings, onSaved: (state: FocusState) => void, onSignedOut: () => void) {
+/**
+ * The Focus timer. `settings` is null until the server's Focus data has loaded; the timer waits for it before hydrating, so
+ * it can live at the app level (mounted from the start) without ever building a snapshot from the wrong durations.
+ */
+export function useTimer(settings: FocusSettings | null, onSaved: (state: FocusState) => void, onSignedOut: () => void) {
   const [snap, setSnap] = useState<TimerSnapshot | null>(null);
   const [now, setNow] = useState(Date.now());
   const [banner, setBanner] = useState<string | null>(null);
   const [waiting, setWaiting] = useState(0);
   const [alertsOff, setAlertsOff] = useState(false);
   const snapRef = useRef<TimerSnapshot | null>(null);
-  const settingsRef = useRef(settings);
+  const settingsRef = useRef<FocusSettings | null>(settings);
+  const ready = settings !== null;
   const finishedEnd = useRef<number | null>(null);
   // Callbacks go through refs so a parent re-render never re-runs hydration.
   const onSavedRef = useRef(onSaved);
   const onSignedOutRef = useRef(onSignedOut);
-  settingsRef.current = settings;
+  if (settings) settingsRef.current = settings;
   onSavedRef.current = onSaved;
   onSignedOutRef.current = onSignedOut;
 
@@ -36,7 +41,7 @@ export function useTimer(settings: FocusSettings, onSaved: (state: FocusState) =
     await timerStore.saveNotificationId(null);
     const at = notifyAt(next.status, next.targetEndAt, Date.now());
     if (at === null) return;
-    const id = await scheduleEnd(at, endNotification(next.mode, next.round, settingsRef.current.rounds_per_cycle)).catch(() => null);
+    const id = await scheduleEnd(at, endNotification(next.mode, next.round, settingsRef.current?.rounds_per_cycle ?? 4)).catch(() => null);
     await timerStore.saveNotificationId(id);
   }, []);
 
@@ -73,9 +78,11 @@ export function useTimer(settings: FocusSettings, onSaved: (state: FocusState) =
 
   /** Loads the stored timer and settles anything that ended while the app was closed. */
   const hydrate = useCallback(async () => {
+    const settings = settingsRef.current;
+    if (!settings) return;
     const at = Date.now();
-    const stored = (await timerStore.snapshot()) ?? createInitialTimerSnapshot(settingsRef.current);
-    const hydrated = hydrateTimerSnapshot(stored, settingsRef.current, at, { makeId });
+    const stored = (await timerStore.snapshot()) ?? createInitialTimerSnapshot(settings);
+    const hydrated = hydrateTimerSnapshot(stored, settings, at, { makeId });
     if (hydrated.kind === "recovered") await finish(hydrated.completion);
     else await commit(hydrated.snapshot);
     setNow(Date.now());
@@ -83,10 +90,11 @@ export function useTimer(settings: FocusSettings, onSaved: (state: FocusState) =
   }, [commit, finish, sync]);
 
   useEffect(() => {
+    if (!ready) return;
     void hydrate();
     const subscription = AppState.addEventListener("change", state => { if (state === "active") void hydrate(); });
     return () => subscription.remove();
-  }, [hydrate]);
+  }, [hydrate, ready]);
 
   // Foreground ticking; completion is idempotent per target end so a re-render can't save twice.
   useEffect(() => {
@@ -95,10 +103,10 @@ export function useTimer(settings: FocusSettings, onSaved: (state: FocusState) =
     const tick = () => {
       const at = Date.now();
       setNow(at);
-      const current = snapRef.current;
-      if (current && at >= target && finishedEnd.current !== target) {
+      const current = snapRef.current, settings = settingsRef.current;
+      if (current && settings && at >= target && finishedEnd.current !== target) {
         finishedEnd.current = target;
-        void finish(completeTimerPhase(current, settingsRef.current, { endedAtMs: target, nowMs: at, makeId }));
+        void finish(completeTimerPhase(current, settings, { endedAtMs: target, nowMs: at, makeId }));
       }
     };
     tick();
@@ -116,13 +124,13 @@ export function useTimer(settings: FocusSettings, onSaved: (state: FocusState) =
   }, [commit]);
 
   const reset = useCallback(async () => {
-    const current = snapRef.current;
-    if (current) { setBanner(null); await commit(resetPhase(current, settingsRef.current)); }
+    const current = snapRef.current, settings = settingsRef.current;
+    if (current && settings) { setBanner(null); await commit(resetPhase(current, settings)); }
   }, [commit]);
 
   const complete = useCallback(async () => {
-    const current = snapRef.current;
-    if (current) await finish(finishEarly(current, settingsRef.current, Date.now(), makeId));
+    const current = snapRef.current, settings = settingsRef.current;
+    if (current && settings) await finish(finishEarly(current, settings, Date.now(), makeId));
   }, [finish]);
 
   const choose = useCallback(async (category: string) => {

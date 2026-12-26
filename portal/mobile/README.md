@@ -3,6 +3,16 @@
 Expo + React Native + TypeScript client for Atlas. It talks to the `/api/native/*` routes in `portal/web`
 using a device token, never Easy Auth cookies. Focus, Life, Drills and Learn are wired, and Finance is read-only so far.
 
+## Data stores
+
+Each workspace's data lives in an **app-level store** (`src/stores/`), mounted once by `AppData` for the signed-in app:
+`useFocusStore` (Focus data plus the running timer), `useLifeStore`, `useDrillsStore`, `useLearnStore` and
+`useFinanceStore` (the Finance core payload). Screens read the store; they do not run the data hooks themselves (a test
+enforces this). Two reasons: several screens will show the same data (Home and its workspace), and they must share one
+cache, one pending-write queue and one set of optimistic updates; and the Focus timer has to keep running, saving and
+scheduling its notification while another screen is showing. All five load once at launch and refresh when the app returns
+to the foreground. Heavier Finance sections (review, flows) stay lazy and are loaded by the screens that need them.
+
 ## Look and feel
 
 The app uses the web app's design language: the **Dark Swiss Instrument** and **Swiss Daylight** palettes, Plus Jakarta Sans
