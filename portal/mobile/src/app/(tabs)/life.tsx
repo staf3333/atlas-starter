@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, RefreshControl, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { activeBranches, buildQuickTask, buildRootToggleAction, lastTouchedLabel, localDateKey, nextAction, openTasks, parseTop3Scope, peopleGroups, resolvedTop3, rootStatuses, todayTasks } from "atlas-life/analytics";
 import type { Top3Scope } from "atlas-life/types";
-import { Button, CheckRow, Chip, Section } from "@/components/ui";
+import { Button, Card, CheckRow, Chip, Notice, Screen, ScreenHeader, Section } from "@/components/ui";
 import { useSession } from "@/lib/session";
-import { useTheme, useLifeColor } from "@/lib/theme";
+import { useTheme, useLifeColor } from "@/theme";
 import { newId, useLife } from "@/lib/use-life";
 
 export default function Life() {
@@ -24,15 +24,13 @@ export default function Life() {
 
   if (!view) {
     return (
-      <SafeAreaView style={[s.screen, { backgroundColor: t.bg }]}>
-        <View style={s.content}>
-          <Text style={[s.title, { color: t.fg }]}>Life</Text>
-          {loading ? <ActivityIndicator color={t.accent} /> : <>
-            <Text style={{ color: t.error, fontSize: 16 }}>Could not reach the Atlas server.</Text>
-            <Button label="Retry" onPress={refresh} />
-          </>}
-        </View>
-      </SafeAreaView>
+      <Screen>
+        <ScreenHeader title="Life" />
+        {loading ? <ActivityIndicator color={t.accent} /> : <>
+          <Notice tone="bad">Could not reach the Atlas server.</Notice>
+          <Button label="Retry" onPress={refresh} />
+        </>}
+      </Screen>
     );
   }
 
@@ -53,23 +51,21 @@ export default function Life() {
   };
 
   return (
-    <SafeAreaView style={[s.screen, { backgroundColor: t.bg }]}>
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled"
-        refreshControl={<RefreshControl refreshing={refreshing} tintColor={t.accent} onRefresh={async () => { setRefreshing(true); await refresh(); setRefreshing(false); }} />}>
-        <Text style={[s.title, { color: t.fg }]}>Life</Text>
+    <Screen keyboard refreshControl={<RefreshControl refreshing={refreshing} tintColor={t.accent} onRefresh={async () => { setRefreshing(true); await refresh(); setRefreshing(false); }} />}>
+        <ScreenHeader title="Life" />
         {(offline || waiting > 0) && (
-          <Text style={{ color: t.muted, fontSize: 13 }}>
+          <Text mono style={{ color: t.inkMuted, fontSize: 12 }}>
             {offline ? "Offline. " : ""}{waiting > 0 ? `${waiting} change${waiting === 1 ? "" : "s"} waiting to sync` : "Showing saved data"}
           </Text>
         )}
-        {message && <Text style={{ color: t.error, fontSize: 14 }} accessibilityLiveRegion="polite">{message}</Text>}
+        {message && <Notice tone="bad">{message}</Notice>}
 
         <Section title="Top 3">
           <View style={s.chips}>
             <Chip label="Today" selected={scope === "daily"} onPress={() => setScope("daily")} />
             <Chip label="This week" selected={scope === "weekly"} onPress={() => setScope("weekly")} />
           </View>
-          {top3.length === 0 && <Text style={{ color: t.muted }}>Nothing pinned. Pin tasks from the web app.</Text>}
+          {top3.length === 0 && <Text style={{ color: t.inkMuted }}>Nothing pinned. Pin tasks from the web app.</Text>}
           {top3.map(item => (
             <CheckRow key={item.task_id} label={item.task.title} detail={item.branch?.name} accent={item.branch ? tint(item.branch.color) : undefined}
               done={item.task.done} onPress={() => run({ action: "toggle_top3", id: item.task_id, done: !item.task.done, date: today })} />
@@ -93,16 +89,16 @@ export default function Life() {
           <Section title="Due today" hint={`${due.length}`}>
             {due.map(({ task, branch, overdue }) => (
               <CheckRow key={task.id} label={task.title} detail={overdue ? `Overdue · ${branch.name}` : branch.name}
-                accent={overdue ? t.error : tint(branch.color)} done={task.done}
+                accent={overdue ? t.negative : tint(branch.color)} done={task.done}
                 onPress={() => run({ action: "complete_task", id: task.id, done: true, date: today })} />
             ))}
           </Section>
         )}
 
         <Section title="Quick task">
-          <TextInput value={title} onChangeText={setTitle} placeholder="What needs doing?" placeholderTextColor={t.muted}
+          <TextInput value={title} onChangeText={setTitle} placeholder="What needs doing?"
             returnKeyType="done" onSubmitEditing={addTask} maxLength={200}
-            style={[s.input, { color: t.fg, borderColor: t.line, backgroundColor: t.card }]} />
+            style={[s.input, { color: t.ink, borderColor: t.borderStrong, backgroundColor: t.surfaceInput }]} />
           <View style={s.chips}>
             {branches.map(branch => (
               <Chip key={branch.id} label={branch.name} selected={branch.id === chosen} color={tint(branch.color)} onPress={() => setBranchId(branch.id)} />
@@ -118,16 +114,16 @@ export default function Life() {
           {branches.map(branch => {
             const next = nextAction(view, branch.id);
             return (
-              <View key={branch.id} style={[s.card, { borderColor: t.line, backgroundColor: t.card }]}>
+              <Card key={branch.id} style={{ gap: 4, padding: 12 }}>
                 <View style={s.cardHead}>
                   <View style={[s.dot, { backgroundColor: tint(branch.color) }]} />
-                  <Text style={{ color: t.fg, fontSize: 16, fontWeight: "600", flex: 1 }}>{branch.name}</Text>
-                  <Text style={{ color: t.muted, fontSize: 13 }}>{openTasks(view, branch.id).length} open · {lastTouchedLabel(branch.last_touched, today)}</Text>
+                  <Text style={{ color: t.ink, fontSize: 16, fontWeight: "600", flex: 1 }}>{branch.name}</Text>
+                  <Text mono style={{ color: t.inkMuted, fontSize: 11 }}>{openTasks(view, branch.id).length} open · {lastTouchedLabel(branch.last_touched, today)}</Text>
                 </View>
                 {next
                   ? <CheckRow label={next.title} detail="Next action" done={next.done} onPress={() => run({ action: "complete_task", id: next.id, done: true, date: today })} />
-                  : <Text style={{ color: t.muted }}>No open tasks.</Text>}
-              </View>
+                  : <Text style={{ color: t.inkMuted }}>No open tasks.</Text>}
+              </Card>
             );
           })}
         </Section>
@@ -136,7 +132,7 @@ export default function Life() {
           <Section title="People">
             {people.map(group => (
               <View key={group.key}>
-                <Text style={{ color: group.key === "overdue" ? t.error : t.muted, fontSize: 13, marginTop: 4 }}>{group.label}</Text>
+                <Text style={{ color: group.key === "overdue" ? t.negative : t.inkMuted, fontSize: 13, marginTop: 4 }}>{group.label}</Text>
                 {group.people.map(person => (
                   <CheckRow key={person.id} label={person.name} detail={`${person.direction === "reach_out" ? "Reach out" : "Waiting on"}${person.topic ? ` · ${person.topic}` : ""}`}
                     done={person.done} onPress={() => run({ action: "complete_person", id: person.id, date: today })} />
@@ -145,18 +141,13 @@ export default function Life() {
             ))}
           </Section>
         )}
-      </ScrollView>
-    </SafeAreaView>
+    </Screen>
   );
 }
 
 const s = StyleSheet.create({
-  screen: { flex: 1 },
-  content: { padding: 16, gap: 20, paddingBottom: 40 },
-  title: { fontSize: 28, fontWeight: "700" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  input: { minHeight: 48, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
-  card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 14, padding: 12, gap: 4 },
+  input: { minHeight: 48, borderWidth: 1, borderRadius: 4, paddingHorizontal: 12, fontSize: 16 },
   cardHead: { flexDirection: "row", alignItems: "center", gap: 8 },
-  dot: { width: 10, height: 10, borderRadius: 5 }
+  dot: { width: 10, height: 10, borderRadius: 2 }
 });

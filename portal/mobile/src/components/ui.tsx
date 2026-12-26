@@ -1,61 +1,181 @@
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useTheme } from "@/lib/theme";
+import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Text } from "@/components/text";
+import { radius, space, text as type, TOUCH, useTheme } from "@/theme";
 
-export function Button({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) {
+/** Page title with the web app's heavy rule underneath (`.nf-view-heading`). */
+export function ScreenHeader({ title, right }: { title: string; right?: ReactNode }) {
   const t = useTheme();
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled}
-      style={{ minHeight: 44, borderRadius: 12, backgroundColor: t.accent, alignItems: "center", justifyContent: "center", paddingHorizontal: 20, opacity: disabled ? 0.5 : 1 }}>
-      <Text style={{ color: "#fff", fontSize: 16, fontWeight: "600" }}>{label}</Text>
-    </Pressable>
+    <View style={[s.header, { borderBottomColor: t.ruleHeavy }]}>
+      <Text accessibilityRole="header" style={{ fontSize: 26, fontWeight: "700", letterSpacing: -0.9, lineHeight: 30, color: t.ink }}>{title}</Text>
+      {right}
+    </View>
   );
+}
+
+/** A scrolling screen on the canvas with the standard 16pt gutter. */
+export function Screen({ children, refreshControl, keyboard }: { children: ReactNode; refreshControl?: React.ReactElement<any>; keyboard?: boolean }) {
+  const t = useTheme();
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: t.canvas }}>
+      <ScrollView contentContainerStyle={s.screen} refreshControl={refreshControl as never} keyboardShouldPersistTaps={keyboard ? "handled" : undefined}>{children}</ScrollView>
+    </SafeAreaView>
+  );
+}
+
+/** Mono, uppercase, tracked label (`.eyebrow`). */
+export function Eyebrow({ children, color }: { children: ReactNode; color?: string }) {
+  const t = useTheme();
+  return <Text mono style={{ fontSize: 11, fontWeight: "600", letterSpacing: 1.3, textTransform: "uppercase", color: color ?? t.inkMuted }}>{children}</Text>;
+}
+
+/** Big mono numerals (`.nf-headline`). */
+export function Headline({ children, size = 34, color }: { children: ReactNode; size?: number; color?: string }) {
+  const t = useTheme();
+  return <Text mono style={{ fontSize: size, fontWeight: "600", letterSpacing: -size * 0.04, lineHeight: size * 1.1, color: color ?? t.ink }}>{children}</Text>;
+}
+
+/** Numbers and amounts in running text: mono, tabular, same size as the surrounding text. */
+export function Num({ children, size = type.row, color, weight = "500" }: { children: ReactNode; size?: number; color?: string; weight?: "400" | "500" | "600" | "700" }) {
+  const t = useTheme();
+  return <Text mono style={{ fontSize: size, fontWeight: weight, color: color ?? t.ink }}>{children}</Text>;
+}
+
+/** A flat bordered surface with the web's 6px corner (`.nf-card`). */
+export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {
+  const t = useTheme();
+  return <View style={[{ backgroundColor: t.surface, borderColor: t.border, borderWidth: 1, borderRadius: radius.md, padding: space.lg, gap: space.sm }, style]}>{children}</View>;
 }
 
 export function Section({ title, children, hint }: { title: string; children: ReactNode; hint?: string }) {
   const t = useTheme();
   return (
-    <View style={{ gap: 8 }}>
-      <View style={s.sectionHead}>
-        <Text style={{ color: t.muted, fontSize: 13, textTransform: "uppercase", letterSpacing: 0.8 }}>{title}</Text>
-        {hint ? <Text style={{ color: t.muted, fontSize: 13 }}>{hint}</Text> : null}
+    <View style={{ gap: space.sm }}>
+      <View style={[s.sectionHead, { borderBottomColor: t.border }]}>
+        <Eyebrow>{title}</Eyebrow>
+        {hint ? <Text mono style={{ color: t.inkMuted, fontSize: 11 }}>{hint}</Text> : null}
       </View>
       {children}
     </View>
   );
 }
 
-/** A tappable row with a checkbox, sized for thumbs (44pt minimum). */
+type Variant = "primary" | "secondary" | "ink";
+
+/** The web's three buttons: orange primary, neutral secondary, and the inverted "ink" button. */
+export function Button({ label, onPress, disabled, variant = "primary" }: { label: string; onPress: () => void; disabled?: boolean; variant?: Variant }) {
+  const t = useTheme();
+  const look = variant === "primary" ? { bg: t.accentSolid, border: t.accentSolid, fg: "#ffffff" }
+    : variant === "ink" ? { bg: t.btnInkBg, border: t.btnInkBg, fg: t.btnInkFg }
+    : { bg: t.surfaceInput, border: t.borderStrong, fg: t.ink };
+  return (
+    <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} onPress={onPress} disabled={disabled}
+      style={({ pressed }) => [s.button, { backgroundColor: pressed ? (variant === "primary" ? t.signalHover : variant === "ink" ? t.btnInkHover : t.surfaceHover) : look.bg, borderColor: look.border, opacity: disabled ? 0.48 : 1 }]}>
+      <Text style={{ color: look.fg, fontSize: type.row, fontWeight: "600" }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** A tappable row with a checkbox, sized for thumbs. */
 export function CheckRow({ label, detail, done, accent, onPress }: { label: string; detail?: string; done: boolean; accent?: string; onPress: () => void }) {
   const t = useTheme();
   return (
-    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: done }} onPress={onPress}
-      style={[s.row, { borderBottomColor: t.line }]}>
-      <View style={[s.box, { borderColor: done ? t.accent : t.muted, backgroundColor: done ? t.accent : "transparent" }]}>
-        {done ? <Text style={{ color: "#fff", fontSize: 14, fontWeight: "700" }}>✓</Text> : null}
+    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: done }} onPress={onPress} style={[s.row, { borderBottomColor: t.border }]}>
+      <View style={[s.box, { borderColor: done ? t.accentSolid : t.borderStrong, backgroundColor: done ? t.accentSolid : t.surfaceInput }]}>
+        {done ? <Text style={{ color: "#fff", fontSize: 13, fontWeight: "700" }}>✓</Text> : null}
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: done ? t.muted : t.fg, fontSize: 16, textDecorationLine: done ? "line-through" : "none" }}>{label}</Text>
-        {detail ? <Text style={{ color: accent ?? t.muted, fontSize: 13 }}>{detail}</Text> : null}
+        <Text style={{ color: done ? t.inkMuted : t.ink, fontSize: type.row, textDecorationLine: done ? "line-through" : "none" }}>{label}</Text>
+        {detail ? <Text style={{ color: accent ?? t.inkMuted, fontSize: type.small }}>{detail}</Text> : null}
       </View>
     </Pressable>
   );
 }
 
+/** A selectable filter or option: neutral at rest, orange-tinted when selected (`.category-option[aria-pressed]`). */
 export function Chip({ label, selected, color, onPress, disabled }: { label: string; selected?: boolean; color?: string; onPress?: () => void; disabled?: boolean }) {
   const t = useTheme();
   const tint = color ?? t.accent;
   return (
-    <Pressable accessibilityRole="button" accessibilityState={{ selected: !!selected, disabled: !!disabled }} onPress={onPress} disabled={disabled}
-      style={[s.chip, { borderColor: selected ? tint : t.line, backgroundColor: selected ? `${tint}22` : "transparent", opacity: disabled ? 0.6 : 1 }]}>
-      <Text style={{ color: selected ? tint : t.muted, fontSize: 14 }}>{label}</Text>
+    <Pressable accessibilityRole="button" accessibilityState={{ selected: !!selected, disabled: !!disabled }} onPress={onPress} disabled={disabled} hitSlop={4}
+      style={[s.chip, { borderColor: selected ? (color ?? t.signalBorder) : t.borderStrong, backgroundColor: selected ? (color ? `${color}22` : t.signalSoft) : t.surfaceInput, opacity: disabled ? 0.6 : 1 }]}>
+      <Text style={{ color: selected ? tint : t.inkSecondary, fontSize: type.body, fontWeight: selected ? "600" : "500" }}>{label}</Text>
     </Pressable>
   );
 }
 
+/** The web's section nav: muted labels, the active one in ink with a 2px orange underline (`.nf-navigation`). */
+export function TabStrip<K extends string>({ tabs, active, onChange }: { tabs: { key: K; label: string; badge?: number }[]; active: K; onChange: (key: K) => void }) {
+  const t = useTheme();
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[s.strip, { borderBottomColor: t.border }]} contentContainerStyle={{ gap: space.xs }}>
+      {tabs.map(tab => {
+        const on = tab.key === active;
+        return (
+          <Pressable key={tab.key} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChange(tab.key)} style={s.tab}>
+            <View style={s.tabInner}>
+              <Text style={{ color: on ? t.ink : t.inkMuted, fontSize: type.row, fontWeight: on ? "600" : "500" }}>{tab.label}</Text>
+              {tab.badge ? (
+                <View style={[s.badge, { borderColor: on ? t.signalBorder : t.borderStrong, backgroundColor: on ? t.signalSoft : t.surfaceInput }]}>
+                  <Text mono style={{ fontSize: 11, fontWeight: "600", color: on ? t.accent : t.inkSecondary }}>{tab.badge}</Text>
+                </View>
+              ) : null}
+            </View>
+            <View style={{ height: 2, borderRadius: 1, backgroundColor: on ? t.signal : "transparent" }} />
+          </Pressable>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+/** A small bordered mono status label (`.status`). */
+export function Pill({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "good" | "warning" | "bad" }) {
+  const t = useTheme();
+  const look = tone === "good" ? { bg: t.positiveSoft, border: t.positiveBorder, fg: t.positive }
+    : tone === "warning" ? { bg: t.warningSurface, border: t.warningBorder, fg: t.warning }
+    : tone === "bad" ? { bg: t.negativeSoft, border: t.negativeBorder, fg: t.negative }
+    : { bg: t.surfaceInput, border: t.borderStrong, fg: t.inkSecondary };
+  return (
+    <View style={{ alignSelf: "flex-start", paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.sm, borderWidth: 1, backgroundColor: look.bg, borderColor: look.border }}>
+      <Text mono style={{ fontSize: 11, fontWeight: "600", color: look.fg }}>{label}</Text>
+    </View>
+  );
+}
+
+/** The pace meter: a bordered inset track with a flat fill (`.nf-pace-track`). */
+export function Meter({ fraction, color, height = 14 }: { fraction: number; color: string; height?: number }) {
+  const t = useTheme();
+  return (
+    <View style={{ height, backgroundColor: t.canvas, borderColor: t.borderStrong, borderWidth: 1, borderRadius: 2, overflow: "hidden" }}>
+      <View style={{ width: `${Math.max(0, Math.min(1, fraction)) * 100}%`, height: "100%", backgroundColor: color }} />
+    </View>
+  );
+}
+
+/** A warning note in the web's amber surface (`.notice.warning`). */
+export function Notice({ children, tone = "warning" }: { children: ReactNode; tone?: "warning" | "bad" }) {
+  const t = useTheme();
+  const look = tone === "bad" ? { bg: t.negativeSoft, border: t.negativeBorder, fg: t.negative } : { bg: t.warningSurface, border: t.warningBorder, fg: t.warning };
+  return (
+    <View style={{ padding: space.md, borderRadius: radius.sm, borderWidth: 1, backgroundColor: look.bg, borderColor: look.border }}>
+      <Text style={{ color: look.fg, fontSize: type.small, lineHeight: 19 }}>{children}</Text>
+    </View>
+  );
+}
+
 const s = StyleSheet.create({
-  sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
-  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth },
-  box: { width: 24, height: 24, borderRadius: 7, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
-  chip: { minHeight: 36, paddingHorizontal: 12, borderWidth: 1, borderRadius: 18, justifyContent: "center" }
+  header: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: space.md, paddingBottom: space.md, borderBottomWidth: 1 },
+  screen: { padding: space.lg, gap: space.lg, paddingBottom: 40 },
+  sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 6, borderBottomWidth: StyleSheet.hairlineWidth },
+  button: { minHeight: TOUCH, borderRadius: radius.sm, borderWidth: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },
+  row: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 48, paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth },
+  box: { width: 22, height: 22, borderRadius: radius.sm, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  chip: { minHeight: 36, paddingHorizontal: space.md, borderWidth: 1, borderRadius: radius.sm, justifyContent: "center" },
+  strip: { flexGrow: 0, borderBottomWidth: StyleSheet.hairlineWidth },
+  tab: { minHeight: TOUCH, paddingHorizontal: space.sm, justifyContent: "flex-end" },
+  tabInner: { flexDirection: "row", alignItems: "center", gap: 6, paddingBottom: 8 },
+  badge: { minWidth: 18, height: 18, paddingHorizontal: 5, borderRadius: radius.sm, borderWidth: 1, alignItems: "center", justifyContent: "center" }
 });

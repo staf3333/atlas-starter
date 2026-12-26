@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import Svg, { Circle, Line, Path, Rect } from "react-native-svg";
-import { useTheme } from "@/lib/theme";
+import { useTheme } from "@/theme";
 
 /** A line through `values`, scaled to the box. Empty or single-point series draw nothing. */
 export function Sparkline({ values, color, width = 320, height = 72, label }: { values: number[]; color: string; width?: number; height?: number; label: string }) {
@@ -19,6 +20,7 @@ export function Sparkline({ values, color, width = 320, height = 72, label }: { 
 
 /** Several lines on one scale, with an optional dashed goal line. Draws nothing for fewer than two points. */
 export function LineChart({ lines, goal, height = 160, label }: { lines: { name: string; values: number[]; color: string }[]; goal?: number | null; height?: number; label: string }) {
+  const t = useTheme();
   const width = 320, pad = 6;
   const all = lines.flatMap(line => line.values).concat(goal != null ? [goal] : []);
   if (lines.length === 0 || lines.every(line => line.values.length < 2)) return null;
@@ -26,7 +28,7 @@ export function LineChart({ lines, goal, height = 160, label }: { lines: { name:
   const y = (v: number) => height - pad - ((v - min) / span) * (height - pad * 2);
   return (
     <Svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" accessible accessibilityLabel={label}>
-      {goal != null && <Line x1={pad} x2={width - pad} y1={y(goal)} y2={y(goal)} stroke="#888" strokeWidth={1} strokeDasharray="4 4" />}
+      {goal != null && <Line x1={pad} x2={width - pad} y1={y(goal)} y2={y(goal)} stroke={t.inkMuted} strokeWidth={1} strokeDasharray="4 4" />}
       {lines.map(line => {
         const x = (i: number) => pad + (i / (line.values.length - 1)) * (width - pad * 2);
         const path = line.values.map((v, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
@@ -49,7 +51,7 @@ export function GroupedBars({ labels, series, height = 130, label }: { labels: s
           return <Rect key={`${i}-${k}`} x={i * group + 3 + k * bar} y={height - h} width={bar - 1} height={h} rx={1.5} fill={row.color} />;
         }))}
       </Svg>
-      <View style={{ flexDirection: "row" }}>{labels.map((name, i) => <Text key={i} style={{ flex: 1, textAlign: "center", fontSize: 10, color: t.muted }} numberOfLines={1}>{name}</Text>)}</View>
+      <View style={{ flexDirection: "row" }}>{labels.map((name, i) => <Text key={i} mono style={{ flex: 1, textAlign: "center", fontSize: 10, color: t.inkMuted }} numberOfLines={1}>{name}</Text>)}</View>
     </View>
   );
 }
@@ -59,8 +61,8 @@ export function BarRow({ label, value, fraction, color }: { label: string; value
   const t = useTheme();
   return (
     <View style={s.bar} accessible accessibilityLabel={`${label} ${value}`}>
-      <View style={s.barHead}><Text style={{ color: t.fg, fontSize: 15, flex: 1 }} numberOfLines={1}>{label}</Text><Text style={{ color: t.fg, fontSize: 15 }}>{value}</Text></View>
-      <View style={[s.track, { backgroundColor: t.line }]}><View style={{ width: `${Math.max(2, Math.min(100, fraction * 100))}%`, height: 6, borderRadius: 3, backgroundColor: color }} /></View>
+      <View style={s.barHead}><Text style={{ color: t.ink, fontSize: 15, flex: 1 }} numberOfLines={1}>{label}</Text><Text mono style={{ color: t.ink, fontSize: 14, fontWeight: "500" }}>{value}</Text></View>
+      <View style={[s.track, { backgroundColor: t.surfaceInput, borderColor: t.border }]}><View style={{ width: `${Math.max(2, Math.min(100, fraction * 100))}%`, height: "100%", backgroundColor: color }} /></View>
     </View>
   );
 }
@@ -68,5 +70,5 @@ export function BarRow({ label, value, fraction, color }: { label: string; value
 const s = StyleSheet.create({
   bar: { gap: 6, paddingVertical: 4 },
   barHead: { flexDirection: "row", gap: 12, alignItems: "baseline" },
-  track: { height: 6, borderRadius: 3 }
+  track: { height: 8, borderRadius: 2, borderWidth: 1, overflow: "hidden" }
 });

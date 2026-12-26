@@ -3,6 +3,18 @@
 Expo + React Native + TypeScript client for Atlas. It talks to the `/api/native/*` routes in `portal/web`
 using a device token, never Easy Auth cookies. Focus, Life, Drills and Learn are wired, and Finance is read-only so far.
 
+## Look and feel
+
+The app uses the web app's design language: the **Dark Swiss Instrument** and **Swiss Daylight** palettes, Plus Jakarta Sans
+for text and JetBrains Mono for numerals and labels, the same 4/6/8px corners, flat bordered cards, mono tracked
+eyebrows, and the orange "signal" accent. `src/theme/tokens.ts` is generated from `portal/web/app/themes.css`, and
+`tests/theme.test.ts` parses that file and fails if either palette drifts. Shared building blocks live in
+`src/components/ui.tsx` (`Screen`, `ScreenHeader`, `Card`, `Button`, `Chip`, `TabStrip`, `Meter`, `Notice`, `Pill`,
+`Headline`) and `src/components/text.tsx` (use its `Text`, with `mono` for numerals, not React Native's).
+
+**Settings → Appearance** picks Dark, Light or System (the default, which follows iOS). The web app defaults to dark; the
+phone defaults to System. The fonts ship inside the app, so there is no network load at launch.
+
 ## Focus timer
 
 The phase logic (rounds, long breaks, recovery after the app is killed, daily rollover) is the web app's own

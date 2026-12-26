@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Pressable, View } from "react-native";
+import { router } from "expo-router";
+import { Text } from "@/components/text";
+import { TimerCard } from "@/components/timer-card";
+import { Button, Card, Eyebrow, Headline, Meter, Notice, Num, Screen, ScreenHeader, Section } from "@/components/ui";
 import { AuthError } from "@/lib/api";
 import { loadFocus, logSession, todayMinutes, type FocusState } from "@/lib/focus";
-import { useTheme } from "@/lib/theme";
 import { useSession } from "@/lib/session";
-import { Button } from "@/components/ui";
-import { TimerCard } from "@/components/timer-card";
+import { space, useTheme } from "@/theme";
 
 type View_ = { kind: "loading" } | { kind: "offline" } | { kind: "focus"; state: FocusState };
 
 export default function Home() {
-  const theme = useTheme();
-  const { signedOut, signIn } = useSession();
+  const t = useTheme();
+  const { signedOut } = useSession();
   const [view, setView] = useState<View_>({ kind: "loading" });
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -32,39 +33,46 @@ export default function Home() {
     setBusy(false);
   };
 
-  const s = styles(theme);
+  const settingsLink = (
+    <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={() => router.push("/settings")} style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "flex-end" }}>
+      <Text style={{ color: t.accent, fontSize: 14, fontWeight: "600" }}>Settings</Text>
+    </Pressable>
+  );
+
   return (
-    <SafeAreaView style={s.screen}>
-      <ScrollView contentContainerStyle={s.content}>
-        {view.kind === "loading" && <ActivityIndicator color={theme.accent} />}
-        {view.kind === "offline" && (<>
-          <Text style={s.title}>Atlas</Text>
-          <Text style={s.error}>Could not reach the Atlas server.</Text>
-          <Button label="Retry" onPress={refresh} />
-        </>)}
-        {view.kind === "focus" && (<>
-          <Text style={s.title}>Focus</Text>
-          <Text style={s.big}>{todayMinutes(view.state.data.sessions)} / {view.state.data.settings.daily_goal_minutes} min today</Text>
+    <Screen>
+      <ScreenHeader title="Focus" right={settingsLink} />
+      {view.kind === "loading" && <ActivityIndicator color={t.accent} />}
+      {view.kind === "offline" && <>
+        <Notice tone="bad">Could not reach the Atlas server.</Notice>
+        <Button label="Retry" onPress={refresh} />
+      </>}
+      {view.kind === "focus" && (() => {
+        const done = todayMinutes(view.state.data.sessions), goal = view.state.data.settings.daily_goal_minutes;
+        return <>
+          <Card>
+            <Eyebrow>Today</Eyebrow>
+            <View style={{ flexDirection: "row", alignItems: "baseline", gap: 8 }}>
+              <Headline>{done}</Headline>
+              <Num size={16} color={t.inkMuted}>/ {goal} min</Num>
+            </View>
+            <Meter fraction={goal > 0 ? done / goal : 0} color={done >= goal ? t.positive : t.signal} />
+          </Card>
           <TimerCard settings={view.state.data.settings} onSaved={onSaved} onSignedOut={signedOut} />
-          <Button label={failed ? "Save failed, retry" : "Log 25 min manually"} onPress={() => log(view.state)} disabled={busy} />
-          <Text style={s.heading}>Recent</Text>
-          {view.state.data.sessions.slice(0, 5).map(x => (
-            <View key={x.id} style={s.row}><Text style={s.fg}>{x.date} · {x.duration_minutes} min · {x.category}</Text></View>
-          ))}
-          <Pressable onPress={signIn} accessibilityRole="button" style={s.link}><Text style={s.muted}>Re-pair this device</Text></Pressable>
-        </>)}
-      </ScrollView>
-    </SafeAreaView>
+          <Button variant="secondary" label={failed ? "Save failed, retry" : "Log 25 min manually"} onPress={() => log(view.state)} disabled={busy} />
+          <Section title="Recent">
+            {view.state.data.sessions.slice(0, 5).map(x => (
+              <View key={x.id} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: t.border, gap: space.md }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: t.ink, fontSize: 15 }}>{x.category}</Text>
+                  <Text mono style={{ color: t.inkMuted, fontSize: 12 }}>{x.date}</Text>
+                </View>
+                <Num>{x.duration_minutes} min</Num>
+              </View>
+            ))}
+          </Section>
+        </>;
+      })()}
+    </Screen>
   );
 }
-
-const styles = (t: ReturnType<typeof useTheme>) => StyleSheet.create({
-  screen: { flex: 1, backgroundColor: t.bg },
-  content: { padding: 16, gap: 12 },
-  title: { color: t.fg, fontSize: 28, fontWeight: "700" },
-  big: { color: t.fg, fontSize: 40, fontWeight: "600", marginVertical: 8 },
-  heading: { color: t.muted, fontSize: 13, textTransform: "uppercase", letterSpacing: 0.8, marginTop: 20 },
-  row: { paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.line },
-  fg: { color: t.fg, fontSize: 16 }, muted: { color: t.muted, fontSize: 16 }, error: { color: t.error, fontSize: 16 },
-  link: { minHeight: 44, justifyContent: "center", marginTop: 12 }
-});

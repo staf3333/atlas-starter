@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { formatCategoryLabel, getDeckCategories, loadBundledDeck, type DrillCard } from "atlas-drills/deck";
 import { answerCurrentCard, createDrillSession, getSessionProgress, summarizeSession, type DrillSessionSize, type DrillSessionState } from "atlas-drills/engine";
 import { summarizeStats } from "atlas-drills/stats";
-import { Button, Chip, Section } from "@/components/ui";
+import { Button, Chip, Eyebrow, Headline, Meter, Notice, Screen, ScreenHeader, Section } from "@/components/ui";
 import { useSession } from "@/lib/session";
-import { useTheme } from "@/lib/theme";
+import { useTheme } from "@/theme";
 import { useDrills } from "@/lib/use-drills";
 
 const ALL = "all";
@@ -25,14 +25,12 @@ export default function Drills() {
   const [revealed, setRevealed] = useState(false);
 
   const s = styles(t);
-  const shell = (body: React.ReactNode) => (
-    <SafeAreaView style={s.screen}><ScrollView contentContainerStyle={s.content}>{body}</ScrollView></SafeAreaView>
-  );
+  const shell = (body: React.ReactNode) => <Screen>{body}</Screen>;
 
   if (!stats) {
     return shell(<>
-      <Text style={s.title}>Drills</Text>
-      {loading ? <ActivityIndicator color={t.accent} /> : <><Text style={{ color: t.error, fontSize: 16 }}>Could not reach the Atlas server.</Text><Button label="Retry" onPress={refresh} /></>}
+      <ScreenHeader title="Drills" />
+      {loading ? <ActivityIndicator color={t.accent} /> : <><Notice tone="bad">Could not reach the Atlas server.</Notice><Button label="Retry" onPress={refresh} /></>}
     </>);
   }
 
@@ -44,29 +42,29 @@ export default function Drills() {
   };
 
   const sync = (offline || waiting > 0) && (
-    <Text style={{ color: t.muted, fontSize: 13 }}>{offline ? "Offline. " : ""}{waiting > 0 ? `${waiting} answer${waiting === 1 ? "" : "s"} waiting to sync` : "Showing saved data"}</Text>
+    <Text mono style={{ color: t.inkMuted, fontSize: 12 }}>{offline ? "Offline. " : ""}{waiting > 0 ? `${waiting} answer${waiting === 1 ? "" : "s"} waiting to sync` : "Showing saved data"}</Text>
   );
 
   // Finished session.
   if (session?.completed) {
     const summary = summarizeSession(session);
     return shell(<>
-      <Text style={s.title}>Session complete</Text>
+      <ScreenHeader title="Session complete" />
       {sync}
-      <Text style={s.big}>{summary.firstTryAccuracyPct}%</Text>
-      <Text style={{ color: t.muted, fontSize: 16 }}>first-try accuracy · {summary.firstTryGotItCount} of {summary.totalUnique} cards · {summary.totalAnswers} answers</Text>
+      <Headline size={56}>{summary.firstTryAccuracyPct}%</Headline>
+      <Text style={{ color: t.inkMuted, fontSize: 16 }}>first-try accuracy · {summary.firstTryGotItCount} of {summary.totalUnique} cards · {summary.totalAnswers} answers</Text>
       {summary.missedCards.length > 0 && (
         <Section title="Needs another look">
           {summary.missedCards.map(missed => (
             <View key={missed.cardId} style={s.row}>
-              <Text style={{ color: t.fg, fontSize: 16 }}>{byId.get(missed.cardId)?.front ?? missed.cardId}</Text>
-              <Text style={{ color: t.muted, fontSize: 13 }}>missed {missed.misses}×</Text>
+              <Text style={{ color: t.ink, fontSize: 16 }}>{byId.get(missed.cardId)?.front ?? missed.cardId}</Text>
+              <Text style={{ color: t.inkMuted, fontSize: 13 }}>missed {missed.misses}×</Text>
             </View>
           ))}
         </Section>
       )}
       <Button label="Drill again" onPress={() => { setSession(createDrillSession(deck, stats, { category, size })); setRevealed(false); }} />
-      <Pressable onPress={() => setSession(null)} accessibilityRole="button" style={s.link}><Text style={{ color: t.muted, fontSize: 16 }}>Back to setup</Text></Pressable>
+      <Pressable onPress={() => setSession(null)} accessibilityRole="button" style={s.link}><Text style={{ color: t.inkMuted, fontSize: 16 }}>Back to setup</Text></Pressable>
     </>);
   }
 
@@ -76,23 +74,23 @@ export default function Drills() {
     const progress = getSessionProgress(session);
     return shell(<>
       <View style={s.head}>
-        <Text style={{ color: t.muted, fontSize: 13 }}>{progress.clearedCount} / {progress.totalUnique} cleared{progress.isRetryCard ? " · retry" : ""}</Text>
-        <Pressable onPress={() => setSession(null)} accessibilityRole="button" style={s.link}><Text style={{ color: t.muted }}>End</Text></Pressable>
+        <Eyebrow>{progress.clearedCount} / {progress.totalUnique} cleared{progress.isRetryCard ? " · retry" : ""}</Eyebrow>
+        <Pressable onPress={() => setSession(null)} accessibilityRole="button" style={s.link}><Text style={{ color: t.inkMuted }}>End</Text></Pressable>
       </View>
-      <View style={[s.bar, { backgroundColor: t.line }]}><View style={{ width: `${progress.pct}%`, height: 4, borderRadius: 2, backgroundColor: t.accent }} /></View>
+      <Meter fraction={progress.pct / 100} color={t.signal} height={8} />
       {sync}
       <Pressable onPress={() => setRevealed(true)} disabled={revealed} accessibilityRole="button" accessibilityLabel={revealed ? "Answer shown" : "Reveal answer"}
-        style={[s.card, { borderColor: t.line, backgroundColor: t.card }]}>
-        <Text style={{ color: t.muted, fontSize: 13, textTransform: "uppercase", letterSpacing: 0.8 }}>{card ? formatCategoryLabel(card.category) : ""}</Text>
-        <Text style={{ color: t.fg, fontSize: 22, fontWeight: "600" }}>{card?.front}</Text>
+        style={[s.card, { borderColor: t.border, backgroundColor: t.surface }]}>
+        <Eyebrow>{card ? formatCategoryLabel(card.category) : ""}</Eyebrow>
+        <Text style={{ color: t.ink, fontSize: 22, fontWeight: "600" }}>{card?.front}</Text>
         {revealed
-          ? <Text style={{ color: t.fg, fontSize: 18, lineHeight: 26 }}>{card?.back}</Text>
-          : <Text style={{ color: t.muted, fontSize: 16 }}>Tap to reveal</Text>}
+          ? <Text style={{ color: t.ink, fontSize: 18, lineHeight: 26 }}>{card?.back}</Text>
+          : <Text style={{ color: t.inkMuted, fontSize: 16 }}>Tap to reveal</Text>}
       </Pressable>
       {revealed ? (
         <View style={s.answers}>
-          <Pressable accessibilityRole="button" onPress={() => answer("missed")} style={[s.answer, { borderColor: t.error }]}><Text style={{ color: t.error, fontSize: 17, fontWeight: "600" }}>Missed</Text></Pressable>
-          <Pressable accessibilityRole="button" onPress={() => answer("got_it")} style={[s.answer, { backgroundColor: t.accent, borderColor: t.accent }]}><Text style={{ color: "#fff", fontSize: 17, fontWeight: "600" }}>Got it</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => answer("missed")} style={[s.answer, { borderColor: t.negativeBorder, backgroundColor: t.negativeSoft }]}><Text style={{ color: t.negative, fontSize: 17, fontWeight: "600" }}>Missed</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => answer("got_it")} style={[s.answer, { backgroundColor: t.accentSolid, borderColor: t.accentSolid }]}><Text style={{ color: "#fff", fontSize: 17, fontWeight: "600" }}>Got it</Text></Pressable>
         </View>
       ) : <Button label="Reveal" onPress={() => setRevealed(true)} />}
     </>);
@@ -102,10 +100,10 @@ export default function Drills() {
   const summary = summarizeStats(deck, stats);
   const count = category === ALL ? deck.length : categories.find(c => c.name === category)?.count ?? 0;
   return shell(<>
-    <Text style={s.title}>Drills</Text>
+    <ScreenHeader title="Drills" />
     {sync}
-    <Text style={s.big}>{summary.accuracyPct === null ? "—" : `${summary.accuracyPct}%`}</Text>
-    <Text style={{ color: t.muted, fontSize: 16 }}>{summary.seenCards} of {summary.totalCards} seen · {summary.masteredCards} mastered</Text>
+    <Headline size={56}>{summary.accuracyPct === null ? "—" : `${summary.accuracyPct}%`}</Headline>
+    <Text style={{ color: t.inkMuted, fontSize: 16 }}>{summary.seenCards} of {summary.totalCards} seen · {summary.masteredCards} mastered</Text>
     <Section title="Category">
       <View style={s.chips}>
         <Chip label={`All · ${deck.length}`} selected={category === ALL} onPress={() => setCategory(ALL)} />
@@ -120,16 +118,11 @@ export default function Drills() {
 }
 
 const styles = (t: ReturnType<typeof useTheme>) => StyleSheet.create({
-  screen: { flex: 1, backgroundColor: t.bg },
-  content: { padding: 16, gap: 16, paddingBottom: 40 },
-  title: { color: t.fg, fontSize: 28, fontWeight: "700" },
-  big: { color: t.fg, fontSize: 56, fontWeight: "600" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   link: { minHeight: 44, justifyContent: "center", paddingHorizontal: 4 },
-  bar: { height: 4, borderRadius: 2 },
-  card: { minHeight: 240, borderWidth: StyleSheet.hairlineWidth, borderRadius: 18, padding: 20, gap: 14, justifyContent: "center" },
+  card: { minHeight: 240, borderWidth: 1, borderRadius: 6, padding: 20, gap: 14, justifyContent: "center" },
   answers: { flexDirection: "row", gap: 12 },
-  answer: { flex: 1, minHeight: 56, borderWidth: 1.5, borderRadius: 14, alignItems: "center", justifyContent: "center" },
-  row: { paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.line, gap: 2 }
+  answer: { flex: 1, minHeight: 56, borderWidth: 1, borderRadius: 4, alignItems: "center", justifyContent: "center" },
+  row: { paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border, gap: 2 }
 });

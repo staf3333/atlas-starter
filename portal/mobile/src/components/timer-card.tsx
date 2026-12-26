@@ -1,9 +1,11 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import type { FocusSettings } from "atlas-focus/types";
+import { Text } from "@/components/text";
+import { Button, Card, Chip, Eyebrow, Headline } from "@/components/ui";
 import type { FocusState } from "@/lib/focus";
 import { formatClock, modeLabel, remainingMs } from "@/lib/timer-engine";
-import { useTheme } from "@/lib/theme";
 import { useTimer } from "@/lib/use-timer";
+import { space, useTheme } from "@/theme";
 
 type Props = { settings: FocusSettings; onSaved: (state: FocusState) => void; onSignedOut: () => void };
 
@@ -18,53 +20,31 @@ export function TimerCard({ settings, onSaved, onSignedOut }: Props) {
   const showFinish = snap.status !== "idle" && (focus || snap.status === "running");
 
   return (
-    <View style={[s.card, { borderColor: t.line }]}>
-      <Text style={[s.mode, { color: t.muted }]}>{modeLabel(snap.mode)} · round {Math.min(rounds + (focus ? 1 : 0), settings.rounds_per_cycle)} of {settings.rounds_per_cycle}</Text>
-      <Text style={[s.clock, { color: t.fg }]} accessibilityRole="timer">{formatClock(remainingMs(snap, now))}</Text>
+    <Card style={{ gap: space.md }}>
+      <Eyebrow>{modeLabel(snap.mode)} · round {Math.min(rounds + (focus ? 1 : 0), settings.rounds_per_cycle)} of {settings.rounds_per_cycle}</Eyebrow>
+      <View accessibilityRole="timer"><Headline size={64}>{formatClock(remainingMs(snap, now))}</Headline></View>
 
       {focus && snap.status === "idle" && (
         <View style={s.chips}>
-          {settings.categories.map(name => (
-            <Pressable key={name} onPress={() => choose(name)} accessibilityRole="button" accessibilityState={{ selected: name === snap.category }}
-              style={[s.chip, { borderColor: name === snap.category ? t.accent : t.line }]}>
-              <Text style={{ color: name === snap.category ? t.accent : t.muted, fontSize: 14 }}>{name}</Text>
-            </Pressable>
-          ))}
+          {settings.categories.map(name => <Chip key={name} label={name} selected={name === snap.category} onPress={() => choose(name)} />)}
         </View>
       )}
-      {focus && snap.status !== "idle" && <Text style={{ color: t.muted }}>{snap.category}</Text>}
+      {focus && snap.status !== "idle" && <Text style={{ color: t.inkSecondary, fontSize: 14 }}>{snap.category}</Text>}
 
       <View style={s.row}>
-        <Pressable accessibilityRole="button" onPress={toggle} style={[s.primary, { backgroundColor: t.accent }]}>
-          <Text style={s.primaryText}>{startLabel}</Text>
-        </Pressable>
-        {snap.status !== "idle" && (
-          <Pressable accessibilityRole="button" onPress={reset} style={[s.secondary, { borderColor: t.line }]}>
-            <Text style={{ color: t.fg, fontWeight: "600" }}>Reset</Text>
-          </Pressable>
-        )}
-        {showFinish && (
-          <Pressable accessibilityRole="button" onPress={complete} style={[s.secondary, { borderColor: t.line }]}>
-            <Text style={{ color: t.fg, fontWeight: "600" }}>{focus ? "Finish" : "Skip"}</Text>
-          </Pressable>
-        )}
+        <View style={{ flex: 1 }}><Button label={startLabel} onPress={toggle} /></View>
+        {snap.status !== "idle" && <Button variant="secondary" label="Reset" onPress={reset} />}
+        {showFinish && <Button variant="secondary" label={focus ? "Finish" : "Skip"} onPress={complete} />}
       </View>
 
-      {banner && <Text style={{ color: t.accent }}>{banner}</Text>}
-      {alertsOff && <Text style={{ color: t.muted, fontSize: 13 }}>Notifications are off, so you won't be alerted when time is up. Enable them in Settings.</Text>}
-      {waiting > 0 && <Text style={{ color: t.muted, fontSize: 13 }}>{waiting} session{waiting === 1 ? "" : "s"} waiting to sync</Text>}
-    </View>
+      {banner && <Text style={{ color: t.accent, fontSize: 14 }}>{banner}</Text>}
+      {alertsOff && <Text style={{ color: t.inkMuted, fontSize: 13 }}>Notifications are off, so you won't be alerted when time is up. Enable them in Settings.</Text>}
+      {waiting > 0 && <Text mono style={{ color: t.inkMuted, fontSize: 12 }}>{waiting} session{waiting === 1 ? "" : "s"} waiting to sync</Text>}
+    </Card>
   );
 }
 
 const s = StyleSheet.create({
-  card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 16, padding: 16, gap: 12 },
-  mode: { fontSize: 13, textTransform: "uppercase", letterSpacing: 0.8 },
-  clock: { fontSize: 72, fontWeight: "200", fontVariant: ["tabular-nums"] },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { minHeight: 36, paddingHorizontal: 12, borderWidth: 1, borderRadius: 18, justifyContent: "center" },
-  row: { flexDirection: "row", gap: 8 },
-  primary: { flex: 1, minHeight: 48, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  primaryText: { color: "#fff", fontSize: 17, fontWeight: "600" },
-  secondary: { minHeight: 48, paddingHorizontal: 16, borderWidth: 1, borderRadius: 12, alignItems: "center", justifyContent: "center" }
+  row: { flexDirection: "row", gap: 8 }
 });

@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { pickMealItem } from "atlas-learn/picker";
 import { TOPIC_PRESETS, type LearningItem, type LearningPriority } from "atlas-learn/types";
-import { Button, Chip, Section } from "@/components/ui";
+import { Button, Card, Chip, Eyebrow, Notice, Screen, ScreenHeader, Section } from "@/components/ui";
 import { newId } from "@/lib/ids";
 import { buildAdd, buildDelete, buildPriority, buildStatus, nextPriority, openableUrl } from "@/lib/learn-engine";
 import { useSession } from "@/lib/session";
-import { useTheme } from "@/lib/theme";
+import { useTheme } from "@/theme";
 import { useLearn } from "@/lib/use-learn";
 
 const TIERS: { key: LearningPriority; label: string }[] = [{ key: "now", label: "Now" }, { key: "next", label: "Next" }, { key: "variation", label: "Variation" }];
@@ -28,12 +28,12 @@ export default function Learn() {
   const pick = pickId ? queued.find(item => item.id === pickId) ?? null : null;
   const s = styles(t);
 
-  const shell = (body: React.ReactNode) => <SafeAreaView style={s.screen}><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">{body}</ScrollView></SafeAreaView>;
+  const shell = (body: React.ReactNode) => <Screen keyboard>{body}</Screen>;
 
   if (!items) {
     return shell(<>
-      <Text style={s.title}>Learn</Text>
-      {loading ? <ActivityIndicator color={t.accent} /> : <><Text style={{ color: t.error, fontSize: 16 }}>Could not reach the Atlas server.</Text><Button label="Retry" onPress={refresh} /></>}
+      <ScreenHeader title="Learn" />
+      {loading ? <ActivityIndicator color={t.accent} /> : <><Notice tone="bad">Could not reach the Atlas server.</Notice><Button label="Retry" onPress={refresh} /></>}
     </>);
   }
 
@@ -57,10 +57,10 @@ export default function Learn() {
   };
 
   const row = (item: LearningItem) => (
-    <View key={item.id} style={[s.item, { borderBottomColor: t.line }]}>
+    <View key={item.id} style={[s.item, { borderBottomColor: t.border }]}>
       <Pressable accessibilityRole="button" onPress={() => setExpanded(expanded === item.id ? null : item.id)} style={s.itemMain}>
-        <Text style={{ color: item.status === "done" ? t.muted : t.fg, fontSize: 16 }}>{item.title}</Text>
-        <Text style={{ color: t.muted, fontSize: 13 }}>{item.topic} · {item.kind === "youtube" ? "Video" : "Article"}{item.reason ? ` · ${item.reason}` : ""}</Text>
+        <Text style={{ color: item.status === "done" ? t.inkMuted : t.ink, fontSize: 16 }}>{item.title}</Text>
+        <Text style={{ color: t.inkMuted, fontSize: 13 }}>{item.topic} · {item.kind === "youtube" ? "Video" : "Article"}{item.reason ? ` · ${item.reason}` : ""}</Text>
       </Pressable>
       {expanded === item.id && (
         <View style={s.chips}>
@@ -71,32 +71,32 @@ export default function Learn() {
                 <Chip label={`Move to ${nextPriority(item.priority)}`} onPress={() => void commit(buildPriority(item, nextPriority(item.priority), newId("req")))} />
               </>
             : <Chip label="Requeue" onPress={() => void commit(buildStatus(item, "queued", newId("req"), at()))} />}
-          <Chip label="Delete" color={t.error} onPress={() => confirmDelete(item)} />
+          <Chip label="Delete" color={t.negative} onPress={() => confirmDelete(item)} />
         </View>
       )}
     </View>
   );
 
   return shell(<>
-    <Text style={s.title}>Learn</Text>
-    {(offline || waiting > 0) && <Text style={{ color: t.muted, fontSize: 13 }}>{offline ? "Offline. " : ""}{waiting > 0 ? `${waiting} change${waiting === 1 ? "" : "s"} waiting to sync` : "Showing saved data"}</Text>}
-    {message && <Text style={{ color: t.error, fontSize: 14 }} accessibilityLiveRegion="polite">{message}</Text>}
+    <ScreenHeader title="Learn" />
+    {(offline || waiting > 0) && <Text mono style={{ color: t.inkMuted, fontSize: 12 }}>{offline ? "Offline. " : ""}{waiting > 0 ? `${waiting} change${waiting === 1 ? "" : "s"} waiting to sync` : "Showing saved data"}</Text>}
+    {message && <Notice tone="bad">{message}</Notice>}
 
-    <View style={[s.card, { borderColor: t.line, backgroundColor: t.card }]}>
-      <Text style={{ color: t.muted, fontSize: 13, textTransform: "uppercase", letterSpacing: 0.8 }}>Meal pick</Text>
+    <Card style={{ gap: 10 }}>
+      <Eyebrow>Meal pick</Eyebrow>
       {pick ? <>
-        <Text style={{ color: t.fg, fontSize: 20, fontWeight: "600" }}>{pick.title}</Text>
-        <Text style={{ color: t.muted }}>{pick.topic} · {pick.priority}{pick.reason ? ` · ${pick.reason}` : ""}</Text>
+        <Text style={{ color: t.ink, fontSize: 20, fontWeight: "600" }}>{pick.title}</Text>
+        <Text style={{ color: t.inkMuted }}>{pick.topic} · {pick.priority}{pick.reason ? ` · ${pick.reason}` : ""}</Text>
         <View style={s.chips}><Chip label="Open" onPress={() => open(pick)} /><Chip label="Done" onPress={() => markDone(pick)} /></View>
-      </> : <Text style={{ color: t.muted }}>{queued.length ? "Something quick to learn, weighted toward Now." : "Your queue is empty. Add a link below."}</Text>}
+      </> : <Text style={{ color: t.inkMuted }}>{queued.length ? "Something quick to learn, weighted toward Now." : "Your queue is empty. Add a link below."}</Text>}
       <Button label={pick ? "Another" : "Pick for me"} disabled={queued.length === 0} onPress={() => setPickId(pickMealItem(queued, { excludeId: pickId })?.id ?? null)} />
-    </View>
+    </Card>
 
     <Section title="Add a link">
       {!adding ? <Button label="Add link" onPress={() => setAdding(true)} /> : <>
-        <TextInput value={form.url} onChangeText={url => setForm({ ...form, url })} placeholder="https://" placeholderTextColor={t.muted} autoCapitalize="none" autoCorrect={false} keyboardType="url" style={s.input} />
-        <TextInput value={form.title} onChangeText={title => setForm({ ...form, title })} placeholder="Title" placeholderTextColor={t.muted} maxLength={200} style={s.input} />
-        <TextInput value={form.reason} onChangeText={reason => setForm({ ...form, reason })} placeholder="Why? (optional)" placeholderTextColor={t.muted} maxLength={400} style={s.input} />
+        <TextInput value={form.url} onChangeText={url => setForm({ ...form, url })} placeholder="https://" autoCapitalize="none" autoCorrect={false} keyboardType="url" style={s.input} />
+        <TextInput value={form.title} onChangeText={title => setForm({ ...form, title })} placeholder="Title" maxLength={200} style={s.input} />
+        <TextInput value={form.reason} onChangeText={reason => setForm({ ...form, reason })} placeholder="Why? (optional)" maxLength={400} style={s.input} />
         <View style={s.chips}>{TOPIC_PRESETS.map(topic => <Chip key={topic} label={topic} selected={form.topic === topic} onPress={() => setForm({ ...form, topic })} />)}</View>
         <View style={s.chips}>{TIERS.map(tier => <Chip key={tier.key} label={tier.label} selected={form.priority === tier.key} onPress={() => setForm({ ...form, priority: tier.key })} />)}</View>
         <View style={s.chips}><Button label="Save" onPress={submit} /><Chip label="Cancel" onPress={() => { setAdding(false); setMessage(null); }} /></View>
@@ -118,12 +118,8 @@ export default function Learn() {
 }
 
 const styles = (t: ReturnType<typeof useTheme>) => StyleSheet.create({
-  screen: { flex: 1, backgroundColor: t.bg },
-  content: { padding: 16, gap: 20, paddingBottom: 40 },
-  title: { color: t.fg, fontSize: 28, fontWeight: "700" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" },
-  input: { minHeight: 48, borderWidth: 1, borderColor: t.line, borderRadius: 12, paddingHorizontal: 12, fontSize: 16, color: t.fg, backgroundColor: t.card },
-  card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 16, padding: 16, gap: 10 },
+  input: { minHeight: 48, borderWidth: 1, borderColor: t.borderStrong, borderRadius: 4, paddingHorizontal: 12, fontSize: 16, color: t.ink, backgroundColor: t.surfaceInput },
   item: { paddingVertical: 8, gap: 8, borderBottomWidth: StyleSheet.hairlineWidth },
   itemMain: { minHeight: 44, justifyContent: "center", gap: 2 }
 });

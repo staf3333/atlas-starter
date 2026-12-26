@@ -2,6 +2,7 @@
 import type { FinanceData, HistoricalPeriod, HistoryFlows as MaybeHistoryFlows } from "atlas-finance/data";
 import { bankFlows, budgetFlows, buildMobileFlowStages, comparisonPeriods, type MobileFlowModel } from "atlas-finance/flows";
 import { chartColor, dateLabel, monthLabel } from "atlas-finance/format";
+import { dark, light } from "../theme/tokens";
 
 type HistoryFlows = NonNullable<MaybeHistoryFlows>;
 
@@ -78,10 +79,7 @@ export function flowsModel(data: FinanceData, history: HistoryFlows, key: string
 }
 
 /** The web app's nine theme colors (themes.css), for flow items that name one as `var(--chart-N)` or by legacy hex. */
-export const CHART_PALETTE = {
-  dark: ["#5c9ce6", "#a0a7b2", "#45b686", "#e2a93b", "#56b6c2", "#c788a8", "#e86335", "#7da0c4", "#8c959c"],
-  light: ["#366fb3", "#666c74", "#1f6f50", "#9e6a0a", "#2c7a84", "#9a5578", "#d14b1d", "#4f7296", "#78756c"]
-} as const;
+export const CHART_PALETTE = { dark: dark.chart, light: light.chart } as const;
 
 export function flowColor(color: string, scheme: "dark" | "light", negative = "#c62828"): string {
   const resolved = chartColor(color);
